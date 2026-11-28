@@ -1,0 +1,50 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "StadiumName": "Name_1",
+  "UserId": "UserId_1",
+  "UserFullName": "FullName_1",
+  "StartTime": "2026-12-20T07:00:00Z",
+  "EndTime": "2026-12-22T05:00:00Z",
+  "TotalPrice": 82.8,
+  "PrepaymentAmount": 33.4,
+  "AmenitiesPrice": 96.6,
+  "BookingType": "BookingType_1",
+  "RefundAmount": 47.5,
+  "CancellationReason": "CancellationReason_1",
+  "CancelledAt": "2026-12-25T23:00:00Z",
+  "PaymentStatus": "Status_1",
+  "WorkstationNumbers": [
+    2,
+    42
+  ],
+  "Amenities": [
+    "AmenityType_1",
+    "AmenityType_2"
+  ],
+  "Status": "Status_1",
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "StadiumName": "",
+  "UserId": "UserId_1",
+  "UserFullName": "",
+  "StartTime": "2026-12-20T07:00:00Z",
+  "EndTime": "2026-12-22T05:00:00Z",
+  "TotalPrice": 82.8,
+  "PrepaymentAmount": 33.4,
+  "AmenitiesPrice": 96.6,
+  "BookingType": "BookingType_1",
+  "RefundAmount": null,
+  "CancellationReason": null,
+  "CancelledAt": null,
+  "PaymentStatus": null,
+  "WorkstationNumbers": [],
+  "Amenities": [],
+  "Status": "Status_1",
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}

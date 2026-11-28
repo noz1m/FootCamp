@@ -1,0 +1,39 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "StadiumName": "Name_1",
+  "UserId": "UserId_1",
+  "UserFullName": "FullName_1",
+  "Rating": 6,
+  "Comment": "Comment_1",
+  "BookingId": "00000328-0001-0000-0000-000000000000",
+  "PcQualityRating": 7,
+  "AtmosphereRating": 10,
+  "OwnerResponse": "OwnerResponse_1",
+  "OwnerRespondedAt": "2027-01-03T09:00:00Z",
+  "PhotoUrls": [
+    "PhotoUrl_1",
+    "PhotoUrl_2"
+  ],
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "UpdatedAt": "2026-12-19T10:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "StadiumName": "",
+  "UserId": "UserId_1",
+  "UserFullName": "",
+  "Rating": 6,
+  "Comment": null,
+  "BookingId": null,
+  "PcQualityRating": null,
+  "AtmosphereRating": null,
+  "OwnerResponse": null,
+  "OwnerRespondedAt": null,
+  "PhotoUrls": [],
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "UpdatedAt": null
+}

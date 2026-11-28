@@ -1,0 +1,45 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Icon": "Icon_1",
+  "IsPhysical": false,
+  "CreatedAt": "<now>",
+  "Stadiums": []
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "Name": null,
+  "Icon": null,
+  "IsPhysical": true,
+  "CreatedAt": "<now>",
+  "Stadiums": []
+}
+### dest-before
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "Name": "Name_3",
+  "Icon": "Icon_3",
+  "IsPhysical": false,
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "Stadiums": []
+}
+### update-nulls
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "Name": "Name_3",
+  "Icon": "Icon_3",
+  "IsPhysical": false,
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "Stadiums": []
+}
+### update-full
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "Name": "Name_2",
+  "Icon": "Icon_2",
+  "IsPhysical": true,
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "Stadiums": []
+}

@@ -1,0 +1,20 @@
+### full
+{
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "StadiumName": "Name_1",
+  "Address": "Address_1",
+  "VenueType": "VenueType_1",
+  "PricePerHour": 24.9,
+  "PhotoUrl": "PhotoUrl_2",
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}
+### nulls
+{
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "StadiumName": null,
+  "Address": null,
+  "VenueType": null,
+  "PricePerHour": 0,
+  "PhotoUrl": null,
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}

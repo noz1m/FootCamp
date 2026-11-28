@@ -1,0 +1,16 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Icon": "Icon_1",
+  "IsPhysical": false,
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Icon": null,
+  "IsPhysical": false,
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}

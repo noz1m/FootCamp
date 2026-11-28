@@ -1,0 +1,32 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "MatchId": "0000006f-0001-0000-0000-000000000000",
+  "MatchTime": "2027-01-10T21:00:00Z",
+  "UserId": "UserId_1",
+  "UserFullName": "FullName_1",
+  "MatchTitle": "Title_1",
+  "UserAvatarUrl": "AvatarUrl_1",
+  "Type": "Type_1",
+  "Status": "Status_1",
+  "Team": 46,
+  "Role": "Role_1",
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "ResponsedAt": "2026-12-12T10:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "MatchId": "0000006f-0001-0000-0000-000000000000",
+  "MatchTime": "0001-01-01T00:00:00",
+  "UserId": "UserId_1",
+  "UserFullName": "",
+  "MatchTitle": null,
+  "UserAvatarUrl": null,
+  "Type": "Type_1",
+  "Status": "Status_1",
+  "Team": null,
+  "Role": null,
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "ResponsedAt": null
+}

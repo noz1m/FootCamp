@@ -1,0 +1,18 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "Stadium": null,
+  "PhotoUrl": "PhotoUrl_1",
+  "IsPrimary": false,
+  "CreatedAt": "<now>"
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "Stadium": null,
+  "PhotoUrl": "PhotoUrl_1",
+  "IsPrimary": false,
+  "CreatedAt": "<now>"
+}

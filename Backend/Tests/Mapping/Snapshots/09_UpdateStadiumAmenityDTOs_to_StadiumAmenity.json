@@ -1,0 +1,45 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "00000000-0000-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": null,
+  "Description": "Description_1",
+  "AdditionalPrice": 27.5
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "00000000-0000-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": null,
+  "Description": null,
+  "AdditionalPrice": 0
+}
+### dest-before
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "StadiumId": "00000362-0003-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": "AmenityType_3",
+  "Description": "Description_3",
+  "AdditionalPrice": 1
+}
+### update-nulls
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "StadiumId": "00000362-0003-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": "AmenityType_3",
+  "Description": "Description_3",
+  "AdditionalPrice": 1
+}
+### update-full
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "StadiumId": "00000362-0003-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": "AmenityType_3",
+  "Description": "Description_2",
+  "AdditionalPrice": 11.8
+}

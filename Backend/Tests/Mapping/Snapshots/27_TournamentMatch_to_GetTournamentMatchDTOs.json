@@ -1,0 +1,44 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "Bracket": "Bracket_1",
+  "Round": 38,
+  "Position": 29,
+  "Player1Id": "Player1Id_1",
+  "Player1FullName": "FullName_1",
+  "Player2Id": "Player2Id_1",
+  "Player2FullName": "FullName_1",
+  "Score1": 41,
+  "Score2": 42,
+  "Player1Kills": 4,
+  "Player1Deaths": 36,
+  "Player1Assists": 12,
+  "Player2Kills": 3,
+  "Player2Deaths": 29,
+  "Player2Assists": 37,
+  "WinnerId": "WinnerId_1",
+  "Status": "Status_1",
+  "PlayedAt": "2027-01-04T16:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "Bracket": "Bracket_1",
+  "Round": 38,
+  "Position": 29,
+  "Player1Id": null,
+  "Player1FullName": null,
+  "Player2Id": null,
+  "Player2FullName": null,
+  "Score1": null,
+  "Score2": null,
+  "Player1Kills": null,
+  "Player1Deaths": null,
+  "Player1Assists": null,
+  "Player2Kills": null,
+  "Player2Deaths": null,
+  "Player2Assists": null,
+  "WinnerId": null,
+  "Status": "Status_1",
+  "PlayedAt": null
+}

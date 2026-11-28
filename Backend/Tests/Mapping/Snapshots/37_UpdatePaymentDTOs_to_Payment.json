@@ -1,0 +1,85 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "BookingId": "00000000-0000-0000-0000-000000000000",
+  "Booking": null,
+  "UserId": null,
+  "User": null,
+  "Amount": 0,
+  "PaymentMethod": null,
+  "TransactionId": "TransactionId_1",
+  "Status": "Status_1",
+  "CreatedAt": "<now>",
+  "CompletedAt": null,
+  "RefundedAmount": null,
+  "RefundTransactionId": null,
+  "RefundedAt": null
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "BookingId": "00000000-0000-0000-0000-000000000000",
+  "Booking": null,
+  "UserId": null,
+  "User": null,
+  "Amount": 0,
+  "PaymentMethod": null,
+  "TransactionId": null,
+  "Status": null,
+  "CreatedAt": "<now>",
+  "CompletedAt": null,
+  "RefundedAmount": null,
+  "RefundTransactionId": null,
+  "RefundedAt": null
+}
+### dest-before
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "BookingId": "000002c4-0003-0000-0000-000000000000",
+  "Booking": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "Amount": 16.3,
+  "PaymentMethod": "PaymentMethod_3",
+  "TransactionId": "TransactionId_3",
+  "Status": "Status_3",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "CompletedAt": "2026-12-14T12:00:00Z",
+  "RefundedAmount": 62,
+  "RefundTransactionId": "RefundTransactionId_3",
+  "RefundedAt": "2027-01-02T11:00:00Z"
+}
+### update-nulls
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "BookingId": "000002c4-0003-0000-0000-000000000000",
+  "Booking": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "Amount": 16.3,
+  "PaymentMethod": "PaymentMethod_3",
+  "TransactionId": "TransactionId_3",
+  "Status": "Status_3",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "CompletedAt": "2026-12-14T12:00:00Z",
+  "RefundedAmount": 62,
+  "RefundTransactionId": "RefundTransactionId_3",
+  "RefundedAt": "2027-01-02T11:00:00Z"
+}
+### update-full
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "BookingId": "000002c4-0003-0000-0000-000000000000",
+  "Booking": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "Amount": 16.3,
+  "PaymentMethod": "PaymentMethod_3",
+  "TransactionId": "TransactionId_2",
+  "Status": "Status_2",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "CompletedAt": "2026-12-14T12:00:00Z",
+  "RefundedAmount": 62,
+  "RefundTransactionId": "RefundTransactionId_3",
+  "RefundedAt": "2027-01-02T11:00:00Z"
+}

@@ -1,0 +1,71 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "MatchId": "0000006f-0001-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Format": "Format_1",
+  "Status": "Status_1",
+  "WinnerId": "WinnerId_1",
+  "WinnerFullName": "FullName_1",
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "CompletedAt": "2026-12-25T18:00:00Z",
+  "Matches": [
+    {
+      "Id": "00000205-0002-0000-0000-000000000000",
+      "Bracket": "Bracket_2",
+      "Round": 24,
+      "Position": 49,
+      "Player1Id": "Player1Id_2",
+      "Player1FullName": "FullName_2",
+      "Player2Id": "Player2Id_2",
+      "Player2FullName": "FullName_2",
+      "Score1": 30,
+      "Score2": 29,
+      "Player1Kills": 42,
+      "Player1Deaths": 9,
+      "Player1Assists": 49,
+      "Player2Kills": 38,
+      "Player2Deaths": 6,
+      "Player2Assists": 47,
+      "WinnerId": "WinnerId_2",
+      "Status": "Status_2",
+      "PlayedAt": "2027-01-12T04:00:00Z"
+    },
+    {
+      "Id": "0000027c-0001-0000-0000-000000000000",
+      "Bracket": "Bracket_1",
+      "Round": 38,
+      "Position": 29,
+      "Player1Id": "Player1Id_1",
+      "Player1FullName": "FullName_1",
+      "Player2Id": "Player2Id_1",
+      "Player2FullName": "FullName_1",
+      "Score1": 41,
+      "Score2": 42,
+      "Player1Kills": 4,
+      "Player1Deaths": 36,
+      "Player1Assists": 12,
+      "Player2Kills": 3,
+      "Player2Deaths": 29,
+      "Player2Assists": 37,
+      "WinnerId": "WinnerId_1",
+      "Status": "Status_1",
+      "PlayedAt": "2027-01-04T16:00:00Z"
+    }
+  ],
+  "Standings": []
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "MatchId": "0000006f-0001-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Format": "Format_1",
+  "Status": "Status_1",
+  "WinnerId": null,
+  "WinnerFullName": null,
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "CompletedAt": null,
+  "Matches": [],
+  "Standings": []
+}

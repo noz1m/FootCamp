@@ -1,0 +1,28 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "ReporterId": "ReporterId_1",
+  "ReporterFullName": "FullName_1",
+  "EntityType": "EntityType_1",
+  "EntityId": "EntityId_1",
+  "Reason": "Reason_1",
+  "Description": "Description_1",
+  "Status": "Status_1",
+  "AdminResponse": "AdminResponse_1",
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "ResolvedAt": "2026-12-30T06:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "ReporterId": "ReporterId_1",
+  "ReporterFullName": "",
+  "EntityType": "EntityType_1",
+  "EntityId": "EntityId_1",
+  "Reason": "Reason_1",
+  "Description": null,
+  "Status": "Status_1",
+  "AdminResponse": null,
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "ResolvedAt": null
+}

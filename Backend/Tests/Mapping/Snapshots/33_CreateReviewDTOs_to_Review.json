@@ -1,0 +1,38 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": null,
+  "User": null,
+  "BookingId": "00000328-0001-0000-0000-000000000000",
+  "Booking": null,
+  "Rating": 6,
+  "Comment": "Comment_1",
+  "PcQualityRating": 7,
+  "AtmosphereRating": 10,
+  "OwnerResponse": null,
+  "OwnerRespondedAt": null,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "Photos": []
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": null,
+  "User": null,
+  "BookingId": null,
+  "Booking": null,
+  "Rating": 6,
+  "Comment": null,
+  "PcQualityRating": null,
+  "AtmosphereRating": null,
+  "OwnerResponse": null,
+  "OwnerRespondedAt": null,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "Photos": []
+}

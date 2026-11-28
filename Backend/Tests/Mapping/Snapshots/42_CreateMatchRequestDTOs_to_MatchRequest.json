@@ -1,0 +1,30 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "MatchId": "0000006f-0001-0000-0000-000000000000",
+  "Match": null,
+  "UserId": null,
+  "User": null,
+  "Type": "request",
+  "Status": null,
+  "InvitedById": null,
+  "Team": null,
+  "Role": null,
+  "CreatedAt": "<now>",
+  "ResponsedAt": null
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "MatchId": "0000006f-0001-0000-0000-000000000000",
+  "Match": null,
+  "UserId": null,
+  "User": null,
+  "Type": "request",
+  "Status": null,
+  "InvitedById": null,
+  "Team": null,
+  "Role": null,
+  "CreatedAt": "<now>",
+  "ResponsedAt": null
+}

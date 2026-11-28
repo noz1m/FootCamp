@@ -1,0 +1,95 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "00000000-0000-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": null,
+  "User": null,
+  "BookingId": null,
+  "Booking": null,
+  "Rating": 6,
+  "Comment": "Comment_1",
+  "PcQualityRating": 7,
+  "AtmosphereRating": 10,
+  "OwnerResponse": null,
+  "OwnerRespondedAt": null,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "Photos": []
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "00000000-0000-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": null,
+  "User": null,
+  "BookingId": null,
+  "Booking": null,
+  "Rating": 0,
+  "Comment": null,
+  "PcQualityRating": null,
+  "AtmosphereRating": null,
+  "OwnerResponse": null,
+  "OwnerRespondedAt": null,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "Photos": []
+}
+### dest-before
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "StadiumId": "00000362-0003-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "BookingId": "000002c4-0003-0000-0000-000000000000",
+  "Booking": null,
+  "Rating": 34,
+  "Comment": "Comment_3",
+  "PcQualityRating": 25,
+  "AtmosphereRating": 17,
+  "OwnerResponse": "OwnerResponse_3",
+  "OwnerRespondedAt": "2026-12-14T22:00:00Z",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "UpdatedAt": "2026-12-15T06:00:00Z",
+  "Photos": []
+}
+### update-nulls
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "StadiumId": "00000362-0003-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "BookingId": "000002c4-0003-0000-0000-000000000000",
+  "Booking": null,
+  "Rating": 34,
+  "Comment": "Comment_3",
+  "PcQualityRating": 25,
+  "AtmosphereRating": 17,
+  "OwnerResponse": "OwnerResponse_3",
+  "OwnerRespondedAt": "2026-12-14T22:00:00Z",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "UpdatedAt": "2026-12-15T06:00:00Z",
+  "Photos": []
+}
+### update-full
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "StadiumId": "00000362-0003-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "BookingId": "000002c4-0003-0000-0000-000000000000",
+  "Booking": null,
+  "Rating": 15,
+  "Comment": "Comment_2",
+  "PcQualityRating": 17,
+  "AtmosphereRating": 32,
+  "OwnerResponse": "OwnerResponse_3",
+  "OwnerRespondedAt": "2026-12-14T22:00:00Z",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "UpdatedAt": "2026-12-15T06:00:00Z",
+  "Photos": []
+}

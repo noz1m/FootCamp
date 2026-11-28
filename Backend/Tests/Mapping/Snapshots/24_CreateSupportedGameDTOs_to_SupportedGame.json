@@ -1,0 +1,20 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ClubId": "00000000-0000-0000-0000-000000000000",
+  "Club": null,
+  "GameName": "GameName_1",
+  "GameIcon": "GameIcon_1",
+  "IsInstalled": true,
+  "CreatedAt": "<now>"
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ClubId": "00000000-0000-0000-0000-000000000000",
+  "Club": null,
+  "GameName": "GameName_1",
+  "GameIcon": null,
+  "IsInstalled": true,
+  "CreatedAt": "<now>"
+}

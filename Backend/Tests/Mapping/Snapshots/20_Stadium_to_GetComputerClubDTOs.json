@@ -1,0 +1,108 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "OwnerId": "OwnerId_1",
+  "OwnerFullName": "FullName_1",
+  "Name": "Name_1",
+  "Description": "Description_1",
+  "Address": "Address_1",
+  "City": "City_1",
+  "Latitude": 83.1,
+  "Longitude": 83.7,
+  "PricePerHour": 24.9,
+  "FullVenuePricePerHour": 88.4,
+  "DiscountPercentage": 14,
+  "FreeCancellationHours": 38,
+  "RefundPercentage": 7,
+  "TotalPCs": 32,
+  "AvailablePCs": 1,
+  "VIPZoneAvailable": false,
+  "ConsoleZoneAvailable": true,
+  "IsActive": false,
+  "IsApproved": false,
+  "AverageRating": 10.5,
+  "TotalReviews": 2,
+  "PhotoUrls": [
+    "PhotoUrl_1",
+    "PhotoUrl_2"
+  ],
+  "Games": [
+    {
+      "Id": "0000027c-0001-0000-0000-000000000000",
+      "ClubId": "000000e8-0001-0000-0000-000000000000",
+      "GameName": "GameName_1",
+      "GameIcon": "GameIcon_1",
+      "IsInstalled": true
+    },
+    {
+      "Id": "00000205-0002-0000-0000-000000000000",
+      "ClubId": "000000ef-0002-0000-0000-000000000000",
+      "GameName": "GameName_2",
+      "GameIcon": "GameIcon_2",
+      "IsInstalled": false
+    }
+  ],
+  "Amenities": [
+    {
+      "Id": "0000027c-0001-0000-0000-000000000000",
+      "StadiumId": "000003c6-0001-0000-0000-000000000000",
+      "AmenityType": "AmenityType_1",
+      "Description": "Description_1",
+      "AdditionalPrice": 27.5
+    },
+    {
+      "Id": "00000205-0002-0000-0000-000000000000",
+      "StadiumId": "00000236-0002-0000-0000-000000000000",
+      "AmenityType": "AmenityType_2",
+      "Description": "Description_2",
+      "AdditionalPrice": 11.8
+    }
+  ],
+  "Schedules": [
+    {
+      "Id": "0000027c-0001-0000-0000-000000000000",
+      "StadiumId": "000003c6-0001-0000-0000-000000000000",
+      "DayOfWeek": 40,
+      "OpenTime": "18:00:00",
+      "CloseTime": "00:00:00"
+    },
+    {
+      "Id": "00000205-0002-0000-0000-000000000000",
+      "StadiumId": "00000236-0002-0000-0000-000000000000",
+      "DayOfWeek": 45,
+      "OpenTime": "06:00:00",
+      "CloseTime": "16:00:00"
+    }
+  ],
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "OwnerId": "OwnerId_1",
+  "OwnerFullName": "",
+  "Name": "Name_1",
+  "Description": "Description_1",
+  "Address": "Address_1",
+  "City": "City_1",
+  "Latitude": 83.1,
+  "Longitude": 83.7,
+  "PricePerHour": 24.9,
+  "FullVenuePricePerHour": null,
+  "DiscountPercentage": 14,
+  "FreeCancellationHours": 38,
+  "RefundPercentage": 7,
+  "TotalPCs": 0,
+  "AvailablePCs": 0,
+  "VIPZoneAvailable": false,
+  "ConsoleZoneAvailable": false,
+  "IsActive": false,
+  "IsApproved": false,
+  "AverageRating": 0,
+  "TotalReviews": 0,
+  "PhotoUrls": [],
+  "Games": [],
+  "Amenities": [],
+  "Schedules": [],
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}

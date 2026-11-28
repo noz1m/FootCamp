@@ -1,0 +1,18 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Icon": "Icon_1",
+  "IsPhysical": false,
+  "CreatedAt": "<now>",
+  "Stadiums": []
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "Name": "Name_1",
+  "Icon": null,
+  "IsPhysical": false,
+  "CreatedAt": "<now>",
+  "Stadiums": []
+}

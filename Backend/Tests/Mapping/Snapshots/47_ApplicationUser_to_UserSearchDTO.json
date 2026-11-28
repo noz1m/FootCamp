@@ -1,0 +1,12 @@
+### full
+{
+  "Id": "Id_1",
+  "FullName": "FullName_1",
+  "AvatarUrl": "AvatarUrl_1"
+}
+### nulls
+{
+  "Id": "Id_1",
+  "FullName": "FullName_1",
+  "AvatarUrl": null
+}

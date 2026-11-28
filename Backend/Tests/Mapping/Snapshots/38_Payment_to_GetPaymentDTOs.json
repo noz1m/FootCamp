@@ -1,0 +1,34 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "BookingId": "00000328-0001-0000-0000-000000000000",
+  "UserId": "UserId_1",
+  "UserFullName": "FullName_1",
+  "Amount": 13.5,
+  "PaymentMethod": "PaymentMethod_1",
+  "TransactionId": "TransactionId_1",
+  "CheckoutUrl": null,
+  "Status": "Status_1",
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "CompletedAt": "2026-12-25T18:00:00Z",
+  "RefundedAmount": 39.7,
+  "RefundTransactionId": "RefundTransactionId_1",
+  "RefundedAt": "2027-01-03T00:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "BookingId": "00000328-0001-0000-0000-000000000000",
+  "UserId": "UserId_1",
+  "UserFullName": "",
+  "Amount": 13.5,
+  "PaymentMethod": "PaymentMethod_1",
+  "TransactionId": null,
+  "CheckoutUrl": null,
+  "Status": "Status_1",
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "CompletedAt": null,
+  "RefundedAmount": null,
+  "RefundTransactionId": null,
+  "RefundedAt": null
+}

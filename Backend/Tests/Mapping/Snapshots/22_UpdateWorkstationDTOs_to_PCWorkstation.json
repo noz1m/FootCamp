@@ -1,0 +1,105 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ClubId": "00000000-0000-0000-0000-000000000000",
+  "Club": null,
+  "WorkstationNumber": 2,
+  "WorkstationType": "WorkstationType_1",
+  "Cpu": "Cpu_1",
+  "Gpu": "Gpu_1",
+  "RamGb": 34,
+  "MonitorSize": 12.2,
+  "MonitorHz": 5,
+  "Peripherals": "Peripherals_1",
+  "PricePerHour": 24.9,
+  "IsAvailable": false,
+  "PositionX": 41,
+  "PositionY": 40,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "BookingPCs": []
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ClubId": "00000000-0000-0000-0000-000000000000",
+  "Club": null,
+  "WorkstationNumber": 0,
+  "WorkstationType": null,
+  "Cpu": null,
+  "Gpu": null,
+  "RamGb": null,
+  "MonitorSize": null,
+  "MonitorHz": null,
+  "Peripherals": null,
+  "PricePerHour": 0,
+  "IsAvailable": true,
+  "PositionX": 0,
+  "PositionY": 0,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "BookingPCs": []
+}
+### dest-before
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "ClubId": "00000104-0003-0000-0000-000000000000",
+  "Club": null,
+  "WorkstationNumber": 17,
+  "WorkstationType": "WorkstationType_3",
+  "Cpu": "Cpu_3",
+  "Gpu": "Gpu_3",
+  "RamGb": 25,
+  "MonitorSize": 39.2,
+  "MonitorHz": 44,
+  "Peripherals": "Peripherals_3",
+  "PricePerHour": 48,
+  "IsAvailable": true,
+  "PositionX": 41,
+  "PositionY": 40,
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "UpdatedAt": "2026-12-15T06:00:00Z",
+  "BookingPCs": []
+}
+### update-nulls
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "ClubId": "00000104-0003-0000-0000-000000000000",
+  "Club": null,
+  "WorkstationNumber": 17,
+  "WorkstationType": "WorkstationType_3",
+  "Cpu": "Cpu_3",
+  "Gpu": "Gpu_3",
+  "RamGb": 25,
+  "MonitorSize": 39.2,
+  "MonitorHz": 44,
+  "Peripherals": "Peripherals_3",
+  "PricePerHour": 48,
+  "IsAvailable": true,
+  "PositionX": 41,
+  "PositionY": 40,
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "UpdatedAt": "2026-12-15T06:00:00Z",
+  "BookingPCs": []
+}
+### update-full
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "ClubId": "00000104-0003-0000-0000-000000000000",
+  "Club": null,
+  "WorkstationNumber": 42,
+  "WorkstationType": "WorkstationType_2",
+  "Cpu": "Cpu_2",
+  "Gpu": "Gpu_2",
+  "RamGb": 31,
+  "MonitorSize": 25.7,
+  "MonitorHz": 27,
+  "Peripherals": "Peripherals_2",
+  "PricePerHour": 38.4,
+  "IsAvailable": true,
+  "PositionX": 41,
+  "PositionY": 42,
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "UpdatedAt": "2026-12-15T06:00:00Z",
+  "BookingPCs": []
+}

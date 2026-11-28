@@ -1,0 +1,18 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "00000000-0000-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": "AmenityType_1",
+  "Description": "Description_1",
+  "AdditionalPrice": 27.5
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "00000000-0000-0000-0000-000000000000",
+  "Stadium": null,
+  "AmenityType": "AmenityType_1",
+  "Description": null,
+  "AdditionalPrice": 27.5
+}

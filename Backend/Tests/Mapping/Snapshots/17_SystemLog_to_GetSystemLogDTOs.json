@@ -1,0 +1,22 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "UserId": "UserId_1",
+  "Method": "Method_1",
+  "Path": "Path_1",
+  "StatusCode": 39,
+  "DurationMs": 592,
+  "IpAddress": "IpAddress_1",
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "UserId": null,
+  "Method": "Method_1",
+  "Path": "Path_1",
+  "StatusCode": 39,
+  "DurationMs": 592,
+  "IpAddress": null,
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}

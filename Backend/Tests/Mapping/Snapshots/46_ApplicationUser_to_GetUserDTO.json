@@ -1,0 +1,26 @@
+### full
+{
+  "Id": "Id_1",
+  "FullName": "FullName_1",
+  "Email": "Email_1",
+  "PhoneNumber": "PhoneNumber_1",
+  "Role": null,
+  "EmailConfirmed": false,
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "LastLoginAt": "2027-01-02T22:00:00Z",
+  "AvatarUrl": "AvatarUrl_1",
+  "IsBlocked": true
+}
+### nulls
+{
+  "Id": "Id_1",
+  "FullName": "FullName_1",
+  "Email": null,
+  "PhoneNumber": null,
+  "Role": null,
+  "EmailConfirmed": false,
+  "CreatedAt": "2027-01-06T14:00:00Z",
+  "LastLoginAt": null,
+  "AvatarUrl": null,
+  "IsBlocked": true
+}

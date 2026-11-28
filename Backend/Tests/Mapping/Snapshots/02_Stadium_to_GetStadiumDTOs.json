@@ -1,0 +1,97 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "OwnerId": "OwnerId_1",
+  "OwnerFullName": "FullName_1",
+  "Name": "Name_1",
+  "Description": "Description_1",
+  "Address": "Address_1",
+  "City": "City_1",
+  "PricePerHour": 24.9,
+  "Capacity": 4,
+  "Facilities": "Facilities_1",
+  "Latitude": 83.1,
+  "Longitude": 83.7,
+  "IsActive": false,
+  "IsApproved": false,
+  "ModerationComment": "ModerationComment_1",
+  "SportTypeId": "000002ae-0001-0000-0000-000000000000",
+  "SportTypeName": "Name_1",
+  "VenueType": "VenueType_1",
+  "FullVenuePricePerHour": 88.4,
+  "DiscountPercentage": 14,
+  "FreeCancellationHours": 38,
+  "RefundPercentage": 7,
+  "DistanceKm": null,
+  "AverageRating": 10.5,
+  "TotalReviews": 2,
+  "PhotoUrls": [
+    "PhotoUrl_1",
+    "PhotoUrl_2"
+  ],
+  "Amenities": [
+    {
+      "Id": "0000027c-0001-0000-0000-000000000000",
+      "StadiumId": "000003c6-0001-0000-0000-000000000000",
+      "AmenityType": "AmenityType_1",
+      "Description": "Description_1",
+      "AdditionalPrice": 27.5
+    },
+    {
+      "Id": "00000205-0002-0000-0000-000000000000",
+      "StadiumId": "00000236-0002-0000-0000-000000000000",
+      "AmenityType": "AmenityType_2",
+      "Description": "Description_2",
+      "AdditionalPrice": 11.8
+    }
+  ],
+  "Schedules": [
+    {
+      "Id": "0000027c-0001-0000-0000-000000000000",
+      "StadiumId": "000003c6-0001-0000-0000-000000000000",
+      "DayOfWeek": 40,
+      "OpenTime": "18:00:00",
+      "CloseTime": "00:00:00"
+    },
+    {
+      "Id": "00000205-0002-0000-0000-000000000000",
+      "StadiumId": "00000236-0002-0000-0000-000000000000",
+      "DayOfWeek": 45,
+      "OpenTime": "06:00:00",
+      "CloseTime": "16:00:00"
+    }
+  ],
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "OwnerId": "OwnerId_1",
+  "OwnerFullName": "",
+  "Name": "Name_1",
+  "Description": "Description_1",
+  "Address": "Address_1",
+  "City": "City_1",
+  "PricePerHour": 24.9,
+  "Capacity": 4,
+  "Facilities": null,
+  "Latitude": 83.1,
+  "Longitude": 83.7,
+  "IsActive": false,
+  "IsApproved": false,
+  "ModerationComment": null,
+  "SportTypeId": null,
+  "SportTypeName": null,
+  "VenueType": "VenueType_1",
+  "FullVenuePricePerHour": null,
+  "DiscountPercentage": 14,
+  "FreeCancellationHours": 38,
+  "RefundPercentage": 7,
+  "DistanceKm": null,
+  "AverageRating": 0,
+  "TotalReviews": 0,
+  "PhotoUrls": [],
+  "Amenities": [],
+  "Schedules": [],
+  "CreatedAt": "2027-01-06T14:00:00Z"
+}

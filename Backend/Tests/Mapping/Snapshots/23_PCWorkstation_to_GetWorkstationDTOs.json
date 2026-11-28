@@ -1,0 +1,34 @@
+### full
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "ClubId": "000000e8-0001-0000-0000-000000000000",
+  "WorkstationNumber": 2,
+  "WorkstationType": "WorkstationType_1",
+  "Cpu": "Cpu_1",
+  "Gpu": "Gpu_1",
+  "RamGb": 34,
+  "MonitorSize": 12.2,
+  "MonitorHz": 5,
+  "Peripherals": "Peripherals_1",
+  "PricePerHour": 24.9,
+  "IsAvailable": false,
+  "PositionX": 41,
+  "PositionY": 40
+}
+### nulls
+{
+  "Id": "0000027c-0001-0000-0000-000000000000",
+  "ClubId": "000000e8-0001-0000-0000-000000000000",
+  "WorkstationNumber": 2,
+  "WorkstationType": "WorkstationType_1",
+  "Cpu": null,
+  "Gpu": null,
+  "RamGb": null,
+  "MonitorSize": null,
+  "MonitorHz": null,
+  "Peripherals": null,
+  "PricePerHour": 24.9,
+  "IsAvailable": false,
+  "PositionX": 41,
+  "PositionY": 40
+}

@@ -1,0 +1,30 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ReporterId": null,
+  "Reporter": null,
+  "EntityType": "EntityType_1",
+  "EntityId": "EntityId_1",
+  "Reason": "Reason_1",
+  "Description": "Description_1",
+  "Status": null,
+  "AdminResponse": null,
+  "ResolvedById": null,
+  "CreatedAt": "<now>",
+  "ResolvedAt": null
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ReporterId": null,
+  "Reporter": null,
+  "EntityType": "EntityType_1",
+  "EntityId": "EntityId_1",
+  "Reason": "Reason_1",
+  "Description": null,
+  "Status": null,
+  "AdminResponse": null,
+  "ResolvedById": null,
+  "CreatedAt": "<now>",
+  "ResolvedAt": null
+}

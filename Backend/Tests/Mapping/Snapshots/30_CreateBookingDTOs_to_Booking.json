@@ -1,0 +1,46 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": null,
+  "User": null,
+  "StartTime": "2026-12-20T07:00:00Z",
+  "EndTime": "2026-12-22T05:00:00Z",
+  "TotalPrice": 0,
+  "PrepaymentAmount": 33.4,
+  "AmenitiesPrice": 0,
+  "BookingType": "BookingType_1",
+  "RefundAmount": null,
+  "CancellationReason": null,
+  "CancelledAt": null,
+  "Status": null,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "Payment": null,
+  "BookingPCs": [],
+  "BookingAmenities": []
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "StadiumId": "000003c6-0001-0000-0000-000000000000",
+  "Stadium": null,
+  "UserId": null,
+  "User": null,
+  "StartTime": "2026-12-20T07:00:00Z",
+  "EndTime": "2026-12-22T05:00:00Z",
+  "TotalPrice": 0,
+  "PrepaymentAmount": 33.4,
+  "AmenitiesPrice": 0,
+  "BookingType": "BookingType_1",
+  "RefundAmount": null,
+  "CancellationReason": null,
+  "CancelledAt": null,
+  "Status": null,
+  "CreatedAt": "<now>",
+  "UpdatedAt": null,
+  "Payment": null,
+  "BookingPCs": [],
+  "BookingAmenities": []
+}

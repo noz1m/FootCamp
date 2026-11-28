@@ -1,0 +1,75 @@
+### full
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "MatchId": "00000000-0000-0000-0000-000000000000",
+  "Match": null,
+  "UserId": null,
+  "User": null,
+  "Type": "request",
+  "Status": "Status_1",
+  "InvitedById": null,
+  "Team": null,
+  "Role": null,
+  "CreatedAt": "<now>",
+  "ResponsedAt": null
+}
+### nulls
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "MatchId": "00000000-0000-0000-0000-000000000000",
+  "Match": null,
+  "UserId": null,
+  "User": null,
+  "Type": "request",
+  "Status": "Status_1",
+  "InvitedById": null,
+  "Team": null,
+  "Role": null,
+  "CreatedAt": "<now>",
+  "ResponsedAt": null
+}
+### dest-before
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "MatchId": "00000319-0003-0000-0000-000000000000",
+  "Match": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "Type": "Type_3",
+  "Status": "Status_3",
+  "InvitedById": "InvitedById_3",
+  "Team": 41,
+  "Role": "Role_3",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "ResponsedAt": "2026-12-23T16:00:00Z"
+}
+### update-nulls
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "MatchId": "00000319-0003-0000-0000-000000000000",
+  "Match": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "Type": "Type_3",
+  "Status": "Status_2",
+  "InvitedById": "InvitedById_3",
+  "Team": 41,
+  "Role": "Role_3",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "ResponsedAt": "2026-12-23T16:00:00Z"
+}
+### update-full
+{
+  "Id": "0000018e-0003-0000-0000-000000000000",
+  "MatchId": "00000319-0003-0000-0000-000000000000",
+  "Match": null,
+  "UserId": "UserId_3",
+  "User": null,
+  "Type": "Type_3",
+  "Status": "Status_2",
+  "InvitedById": "InvitedById_3",
+  "Team": 41,
+  "Role": "Role_3",
+  "CreatedAt": "2026-12-13T10:00:00Z",
+  "ResponsedAt": "2026-12-23T16:00:00Z"
+}
