@@ -9,7 +9,7 @@ namespace IntegrationTests.Support;
 public class ApiClient(HttpClient http)
 {
     public const string AdminEmail = "nozimqoziev@gmail.com";   // из DefaultUsers (сиды)
-    public const string AdminPassword = "Nozimjanov@2005";
+    public const string AdminPassword = "Integration@Admin1"; // только для тестовой БД (Seed:AdminPassword в ApiFactory)
     public const string Password = "Pass@123";
 
     public HttpClient Http { get; } = http;

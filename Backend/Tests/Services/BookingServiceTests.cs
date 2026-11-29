@@ -68,7 +68,7 @@ public class BookingServiceTests
     private BookingService CreateService(string? userId = UserId, params string[] roles) => new(
         bookings.Object, stadiums.Object, schedules.Object, blockedTimes.Object, amenities.Object,
         workstations.Object, gateway.Object, notifications.Object, TestFactory.HttpContextFor(userId, roles),
-        NullLogger<BookingService>.Instance, TestFactory.Mapper);
+        NullLogger<BookingService>.Instance, TestFactory.Mapper, Infrastructure.Helpers.NoopVenueBookingLock.Instance);
 
     private CreateBookingDTOs Request(int hours = 2, decimal prepayment = 0, List<Guid>? amenityIds = null) => new()
     {

@@ -19,6 +19,7 @@ import {
   Pagination,
   Stat,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function PlayerProfilePage() {
   const { userId = '' } = useParams();
@@ -42,7 +43,7 @@ export function PlayerProfilePage() {
     enabled: Boolean(userId),
   });
 
-  useDocumentTitle(statsQuery.data?.fullName ?? 'Профиль игрока');
+  useDocumentTitle(statsQuery.data?.fullName ?? tr('Профиль игрока'));
 
   if (statsQuery.isLoading) return <PageLoader />;
   if (statsQuery.error || !statsQuery.data) {
@@ -68,22 +69,22 @@ export function PlayerProfilePage() {
               <Badge tone="info">ELO {Math.round(stats.eloRating)}</Badge>
             </div>
             <p className="mt-1 text-sm text-ink-500">
-              Турниров выиграно: {stats.tournamentsWon} • Встреч посещено: {stats.meetingsJoined}
+              {tr('Турниров выиграно:')}{' '}{stats.tournamentsWon} {tr('• Встреч посещено:')}{' '}{stats.meetingsJoined}
             </p>
           </div>
         </CardBody>
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Win Rate" value={formatPercent(stats.winRate)} hint={`${stats.wins} побед / ${stats.losses} поражений`} icon={<Trophy className="size-4 text-amber-500" />} />
-        <Stat label="Средний KDA" value={stats.averageKda !== null && stats.averageKda !== undefined ? formatNumber(stats.averageKda, 2) : '—'} hint={`Учтено матчей: ${stats.kdaMatches}`} icon={<Crosshair className="size-4 text-brand-600" />} />
-        <Stat label="Часы игры" value={`${formatNumber(stats.hoursPlayed, 1)} ч`} icon={<Clock className="size-4 text-sky-600" />} />
-        <Stat label="Сыграно матчей" value={stats.matchesPlayed} icon={<Gamepad2 className="size-4 text-ink-500" />} />
+        <Stat label="Win Rate" value={formatPercent(stats.winRate)} hint={tr('{0} побед / {1} поражений', stats.wins, stats.losses)} icon={<Trophy className="size-4 text-amber-500" />} />
+        <Stat label={tr('Средний KDA')} value={stats.averageKda !== null && stats.averageKda !== undefined ? formatNumber(stats.averageKda, 2) : '—'} hint={tr('Учтено матчей: {0}', stats.kdaMatches)} icon={<Crosshair className="size-4 text-accent-ink" />} />
+        <Stat label={tr('Часы игры')} value={tr('{0} ч', formatNumber(stats.hoursPlayed, 1))} icon={<Clock className="size-4 text-sky-600" />} />
+        <Stat label={tr('Сыграно матчей')} value={stats.matchesPlayed} icon={<Gamepad2 className="size-4 text-ink-500" />} />
       </div>
 
       {stats.favoriteGames.length > 0 && (
         <Card>
-          <CardHeader title="Любимые игры" />
+          <CardHeader title={tr('Любимые игры')} />
           <CardBody className="flex flex-wrap gap-2">
             {stats.favoriteGames.map((g) => (
               <Badge key={g.gameName} tone="info">
@@ -96,7 +97,7 @@ export function PlayerProfilePage() {
 
       {achievements.length > 0 && (
         <Card>
-          <CardHeader title="Достижения и бейджи" />
+          <CardHeader title={tr('Достижения и бейджи')} />
           <CardBody className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {achievements.map((a) => {
               const pct = Math.min(100, Math.round((a.progress / Math.max(1, a.target)) * 100));
@@ -107,10 +108,10 @@ export function PlayerProfilePage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Award className={`size-5 ${a.isEarned ? 'text-brand-600' : 'text-ink-400'}`} />
+                      <Award className={`size-5 ${a.isEarned ? 'text-accent-ink' : 'text-ink-400'}`} />
                       <p className="text-sm font-semibold text-ink-900">{a.title}</p>
                     </div>
-                    {a.isEarned && <Badge tone="success">Получено</Badge>}
+                    {a.isEarned && <Badge tone="success">{tr('Получено')}</Badge>}
                   </div>
                   <p className="mt-1 text-xs text-ink-600">{a.description}</p>
                   <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
@@ -127,10 +128,10 @@ export function PlayerProfilePage() {
       )}
 
       <Card>
-        <CardHeader title="История турнирных матчей" />
+        <CardHeader title={tr('История турнирных матчей')} />
         <CardBody>
           {!historyQuery.data || historyQuery.data.items.length === 0 ? (
-            <EmptyState title="Матчей пока нет" />
+            <EmptyState title={tr('Матчей пока нет')} />
           ) : (
             <div className="space-y-4">
               <div className="divide-y divide-ink-100">
@@ -138,17 +139,17 @@ export function PlayerProfilePage() {
                   <div key={h.tournamentMatchId} className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
                     <div>
                       <p className="text-sm font-medium text-ink-900">
-                        {h.tournamentName} {h.gameName ? `(${h.gameName})` : ''} — Раунд {h.round}
+                        {h.tournamentName} {h.gameName ? `(${h.gameName})` : ''} {tr('— Раунд')}{' '}{h.round}
                       </p>
                       <p className="text-xs text-ink-500">
-                        Против {h.opponentFullName ?? 'Соперник'} • {formatDateTime(h.playedAt)}
+                        {tr('Против')}{' '}{h.opponentFullName ?? tr('Соперник')} • {formatDateTime(h.playedAt)}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold text-ink-900">
                         {h.playerScore ?? 0} : {h.opponentScore ?? 0}
                       </span>
-                      <Badge tone={h.result === 'win' ? 'success' : 'danger'}>{h.result === 'win' ? 'Победа' : 'Поражение'}</Badge>
+                      <Badge tone={h.result === 'win' ? 'success' : 'danger'}>{h.result === 'win' ? tr('Победа') : tr('Поражение')}</Badge>
                     </div>
                   </div>
                 ))}

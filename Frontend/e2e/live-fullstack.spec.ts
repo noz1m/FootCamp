@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 
+// Учётные данные — только из окружения, не из репозитория: E2E_EMAIL=… E2E_PASSWORD=… npx playwright test
+const E2E_EMAIL = process.env.E2E_EMAIL ?? '';
+const E2E_PASSWORD = process.env.E2E_PASSWORD ?? '';
+
 test.describe('Live Full-Stack E2E (Frontend + .NET API + PostgreSQL)', () => {
   test('navigates all public & authenticated pages with zero console or 5xx errors', async ({ page }) => {
+    test.skip(!E2E_EMAIL || !E2E_PASSWORD, 'Set E2E_EMAIL and E2E_PASSWORD (admin account) to run the live test');
     const pageErrors: string[] = [];
     const serverErrors: string[] = [];
 
@@ -17,32 +22,40 @@ test.describe('Live Full-Stack E2E (Frontend + .NET API + PostgreSQL)', () => {
       }
     });
 
-    // 1. Главная страница (площадки) + переключение на карту
+    // 1. Gate → Спорт → площадки + переключение на карту
     await page.goto('/');
+    await page.getByRole('link', { name: /Войти в Спорт/ }).click();
+    const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+    await nav.getByRole('link', { name: 'Площадки' }).click();
     await expect(page.getByRole('heading', { name: 'Спортивные площадки' })).toBeVisible();
     await page.getByRole('button', { name: 'Карта' }).click();
     await page.waitForTimeout(400);
     await page.getByRole('button', { name: 'Список' }).click();
 
-    // 2. Публичные разделы: клубы, встречи, рейтинг
-    const nav = page.getByRole('navigation', { name: 'Основная навигация' });
-    await nav.getByRole('link', { name: 'Компьютерные клубы' }).click();
-    await expect(page.getByRole('heading', { name: 'Компьютерные клубы' })).toBeVisible();
-
     await nav.getByRole('link', { name: 'Встречи', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Открытые встречи и игры' })).toBeVisible();
 
-    await nav.getByRole('link', { name: 'Рейтинг', exact: true }).click();
+    // 2. Переключатель вселенной → Киберспорт: клубы, лобби, рейтинг
+    await page.getByRole('tab', { name: 'Киберспорт' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-universe', 'esports');
+    await nav.getByRole('link', { name: 'Клубы' }).click();
+    await expect(page.getByRole('heading', { name: 'Компьютерные клубы' })).toBeVisible();
+
+    await nav.getByRole('link', { name: 'Лобби', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Открытые встречи и игры' })).toBeVisible();
+
+    await nav.getByRole('link', { name: 'ELO и ранги', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Рейтинг киберспортсменов' })).toBeVisible();
 
     // 3. Реальный вход через API + httpOnly refresh cookie
     await page.getByRole('link', { name: 'Войти' }).click();
     await expect(page.getByRole('heading', { name: 'Вход в StadiumHub' })).toBeVisible();
-    await page.getByLabel(/Email/i).fill('nozimqoziev@gmail.com');
-    await page.getByLabel(/Пароль/i).fill('Nozimjanov@2005');
+    await page.getByLabel(/Email/i).fill(E2E_EMAIL);
+    await page.getByLabel(/Пароль/i).fill(E2E_PASSWORD);
     await page.getByRole('button', { name: 'Войти' }).click();
 
-    await expect(page).toHaveURL(/\/$/);
+    // после входа — обратно на страницу, откуда пришли (returnUrl)
+    await expect(page).toHaveURL(/\/esports\/cs2\/rankings/);
     await expect(page.getByRole('link', { name: /Уведомления/i })).toBeVisible({ timeout: 10_000 });
 
     // 4. Перезагрузка страницы — проверка восстановления сессии по httpOnly cookie

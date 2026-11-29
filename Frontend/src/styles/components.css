@@ -1,0 +1,1799 @@
+/*
+ * StadiumHub — компоненты Design System (раздел 3) поверх tokens.css.
+ * Только токены. Где в DS нет нужного токена — алиас на ближайший существующий с пометкой TODO: token.
+ */
+
+@layer components {
+/* ============ АЛИАСЫ (не новые цвета — переназначение существующих токенов) ============ */
+[data-universe='sport'] {
+  --r-ctl: 14px; /* поля и мелкие контролы (макет: 14px) */
+  --r-sm: 10px;
+  --r-full: 999px;
+  --chip-active-bg: var(--primary);
+  --chip-active-fg: var(--on-primary);
+}
+[data-universe='esports'] {
+  /* esports-темы называют поверхности иначе (panel/raised/line) — сводим к общим именам */
+  --surface: var(--panel);
+  --surface-2: var(--raised);
+  --ink-2: var(--ink-soft);
+  --rule: var(--line-2);
+  --rule-soft: var(--line);
+  --header-bg: rgba(7, 9, 12, 0.88);
+  --ticker-bg: var(--deep);
+  --ticker-fg: var(--ink);
+  --hero-bg: #07090c;
+  --hero-fg: #edf0f3;
+  --hero-soft: #c8cfd7;
+  --hero-accent: var(--primary);
+  --hero-btn-bg: var(--primary);
+  --hero-btn-fg: #07090c;
+  --glass-card: rgba(14, 18, 23, 0.82);
+  --inv-bg: #EDF0F3;
+  --inv-fg: #07090C;
+  --r-ctl: 0px;
+  --r-sm: 0px;
+  --r-full: 0px;
+  --chip-active-bg: var(--primary);
+  --chip-active-fg: var(--on-primary);
+}
+[data-mode='light'][data-universe='esports']:not(.gate) {
+  --header-bg: rgba(243, 244, 246, 0.92);
+  --glass-card: rgba(255, 255, 255, 0.9);
+  --inv-bg: #0D1117;
+  --inv-fg: #F3F4F6;
+}
+
+/* ============ LAYOUT ============ */
+.sh-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.font-display,
+.display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-style: var(--display-style);
+  text-transform: var(--display-case);
+  letter-spacing: var(--display-track);
+}
+
+/* ============ 3.4 КНОПКИ ============ */
+.btn {
+  --btn-h: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap-min);
+  height: var(--btn-h);
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  clip-path: var(--shape-btn);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn-sm {
+  padding: 0 16px;
+  font-size: var(--fs-small);
+}
+.btn-lg {
+  --btn-h: 56px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, #ffffff);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+/* инверсная «таблетка» (макет: «Присоединиться», «Я в игре») */
+.btn-invert {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+.btn-invert:hover {
+  background: color-mix(in srgb, var(--inv-bg) 88%, var(--primary));
+}
+.btn-secondary:hover {
+  background: var(--surface-2);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  padding-inline: 12px;
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+.btn-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  border-color: var(--status-danger);
+}
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--status-danger) 22%, transparent);
+}
+/* на тёмном hero (sport) */
+.btn-hero {
+  background: var(--hero-btn-bg);
+  color: var(--hero-btn-fg);
+}
+.btn-hero:hover {
+  background: color-mix(in srgb, var(--hero-btn-bg) 86%, var(--hero-fg));
+}
+.btn-hero-secondary {
+  background: transparent;
+  color: var(--hero-fg);
+  border-color: color-mix(in srgb, var(--hero-fg) 30%, transparent);
+  backdrop-filter: blur(8px);
+}
+.btn-hero-secondary:hover {
+  background: color-mix(in srgb, var(--hero-fg) 12%, transparent);
+}
+
+[data-universe='esports'] .btn {
+  --btn-h: 46px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-universe='esports'] .btn-lg {
+  --btn-h: 56px;
+  font-size: 16px;
+}
+[data-universe='esports'] .btn-secondary,
+[data-universe='esports'] .btn-hero-secondary {
+  border-width: 1px;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+[data-universe='esports'] .btn-ghost {
+  background: var(--raised);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  padding-inline: 16px;
+}
+[data-universe='esports'] .btn-ghost:hover {
+  background: var(--line);
+}
+[data-universe='esports'] .btn-danger {
+  border-width: 1px;
+}
+
+/* ============ 3.6 КАРТОЧКА ============ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-card);
+  clip-path: var(--shape-card);
+}
+[data-universe='esports'] .card {
+  border: 1px solid var(--line);
+}
+.card-match-top[data-live='true'] {
+  border-color: var(--primary);
+}
+
+/* ============ 3.5 ЧИПЫ ============ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-chip);
+  color: var(--ink-2);
+  background: transparent;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+button.chip,
+a.chip {
+  cursor: pointer;
+}
+button.chip:hover,
+a.chip:hover {
+  border-color: var(--accent-ink);
+}
+.chip[aria-pressed='true'],
+.chip[aria-selected='true'],
+.chip-active {
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-bg);
+  color: var(--chip-active-fg);
+  font-weight: 700;
+}
+[data-universe='esports'] .chip {
+  min-height: 36px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  border-color: var(--line-2);
+  background: var(--panel);
+  color: var(--ink-soft);
+}
+[data-universe='esports'] .chip[aria-pressed='true'],
+[data-universe='esports'] .chip[aria-selected='true'],
+[data-universe='esports'] .chip-active {
+  background: var(--inv-bg);
+  border-color: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+/* ============ 3.15 БЕЙДЖ СТАТУСА ============ */
+.status-badge {
+  --tone: var(--status-neutral);
+  --tone-bg: var(--status-neutral-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.status-badge[data-dot='false']::before {
+  display: none;
+}
+[data-universe='esports'] .status-badge {
+  border-radius: 0;
+}
+[data-universe='esports'] .status-badge::before {
+  border-radius: 0;
+}
+.status-badge[data-tone='success'] {
+  --tone: var(--status-success);
+  --tone-bg: var(--status-success-bg);
+}
+.status-badge[data-tone='warning'] {
+  --tone: var(--status-warning);
+  --tone-bg: var(--status-warning-bg);
+}
+.status-badge[data-tone='danger'] {
+  --tone: var(--status-danger);
+  --tone-bg: var(--status-danger-bg);
+}
+.status-badge[data-tone='info'] {
+  --tone: var(--status-info);
+  --tone-bg: var(--status-info-bg);
+}
+.status-badge[data-tone='primary'] {
+  --tone: var(--on-primary);
+  --tone-bg: var(--primary);
+}
+
+/* LIVE (3.7) */
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--live);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+[data-universe='esports'] .live {
+  padding: 2px 6px;
+  background: var(--live-bg);
+  color: var(--live-fg);
+  font-size: 10px;
+}
+[data-universe='esports'] .live::before {
+  display: none;
+}
+
+/* ============ 3.2 UNIVERSE SWITCH ============ */
+.universe-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.universe-switch > a,
+.universe-switch > button {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+}
+/* цель касания ≥ 44px при визуальной высоте 32px */
+.universe-switch > a::after,
+.universe-switch > button::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.universe-switch > a[aria-selected='true'],
+.universe-switch > button[aria-selected='true'] {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+[data-universe='esports'] .universe-switch {
+  border-color: var(--line-2);
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+[data-universe='esports'] .universe-switch > a,
+[data-universe='esports'] .universe-switch > button {
+  border-radius: 0;
+}
+
+/* ============ 3.3 THEME TABS ============ */
+.theme-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.theme-tabs > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.theme-tabs > a:hover {
+  color: var(--ink);
+}
+.theme-tabs > a[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--tab-acc, var(--primary));
+}
+.theme-tabs > a[data-tab='football'] { --tab-acc: #3DDC84; }
+.theme-tabs > a[data-tab='basketball'] { --tab-acc: #FF7A1A; }
+.theme-tabs > a[data-tab='volleyball'] { --tab-acc: #FFD23F; }
+.theme-tabs > a[data-tab='tennis'] { --tab-acc: #D4FF3A; }
+.theme-tabs > a[data-tab='cs2'] { --tab-acc: #FFB020; }
+.theme-tabs > a[data-tab='dota2'] { --tab-acc: #E8432E; }
+.theme-tabs .tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tab-acc);
+}
+[data-universe='esports'] .theme-tabs > a {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-universe='esports'] .theme-tabs .tab-dot {
+  border-radius: 0;
+}
+
+/* сегмент «Трава | Грунт» (3.3) */
+.surface-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+}
+.surface-switch > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+.surface-switch > a[aria-selected='true'] {
+  background: var(--hero-btn-bg);
+  color: var(--hero-btn-fg);
+}
+
+/* ============ 3.12 TICKER ============ */
+.ticker {
+  height: var(--ticker-h);
+  background: var(--ticker-bg);
+  color: var(--ticker-fg);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.ticker::-webkit-scrollbar {
+  display: none;
+}
+.ticker-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 100%;
+  font-size: var(--fs-caption);
+}
+.ticker-label {
+  color: var(--hero-accent);
+}
+[data-universe='esports'] .ticker {
+  border-bottom: 1px solid var(--line);
+}
+[data-universe='esports'] .ticker-label {
+  color: var(--primary);
+}
+
+/* ============ 3.1 HEADER ============ */
+.site-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.site-header .header-sub {
+  border-top: 1px solid color-mix(in srgb, var(--rule-soft) 70%, transparent);
+}
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.header-nav a:hover,
+.header-nav a[aria-current='page'] {
+  color: var(--ink);
+}
+.header-nav a[aria-current='page'] {
+  background: var(--surface-2);
+}
+[data-universe='esports'] .header-nav a {
+  border-radius: 0;
+}
+/* круглая иконка-кнопка (смена темы, поиск) */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+[data-universe='esports'] .icon-btn {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+/* RU | TJ — сегмент-таблетка */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+}
+.seg > button {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 12px var(--font-ui);
+  cursor: pointer;
+}
+.seg > button[aria-pressed='true'],
+.seg > button[aria-checked='true'] {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+[data-universe='esports'] .seg,
+[data-universe='esports'] .seg > button {
+  border-radius: 0;
+}
+.logo-word {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+[data-universe='esports'] .logo-word {
+  font-family: 'Tektur', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.section-nav {
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--bg);
+}
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.section-nav a[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ============ 3.14 SECTION HEADER ============ */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.section-header h2,
+.section-header h3 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+[data-universe='esports'] .section-header h2,
+[data-universe='esports'] .section-header h3 {
+  letter-spacing: 0;
+}
+/* надзаголовок секции: «ИДЁТ НАБОР», «ПЛОЩАДКИ» */
+.kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-universe='esports'] .kicker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.link-accent {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  white-space: nowrap;
+}
+.link-accent:hover {
+  color: var(--accent-ink);
+  text-decoration-color: currentColor;
+}
+[data-universe='esports'] .link-accent {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+/* ============ 3.8 HERO ============ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 480px;
+  padding: 40px;
+  border-radius: var(--radius-hero);
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
+.hero > svg.motif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.hero-title {
+  font-size: var(--fs-hero-m, var(--fs-hero));
+  line-height: 0.92;
+  margin: 12px 0 16px;
+  overflow-wrap: anywhere;
+}
+.hero-lead {
+  font-size: var(--fs-lead);
+  opacity: 0.86;
+  max-width: 560px;
+  margin: 0 0 24px;
+}
+[data-universe='esports'] .hero {
+  clip-path: var(--shape-hero);
+  border: 1px solid var(--line);
+}
+[data-universe='esports'] .hero-lead {
+  color: var(--muted);
+  opacity: 1;
+}
+@media (max-width: 639px) {
+  .hero {
+    padding: 24px;
+    min-height: 420px;
+  }
+}
+
+/* ============ ШАПКА СТРАНИЦЫ (фото-баннер в цветах hero) ============ */
+.page-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 280px;
+  margin: 24px 0 32px;
+  padding: 40px;
+  border-radius: var(--radius-hero);
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
+.page-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+/* затемнение в цвете hero: слева плотно (под текстом), справа видно фото */
+.page-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--hero-bg) 0%, color-mix(in srgb, var(--hero-bg) 88%, transparent) 38%, color-mix(in srgb, var(--hero-bg) 35%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--hero-bg) 70%, transparent) 0%, transparent 60%);
+}
+.page-title {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+.page-banner-lead {
+  margin-top: 12px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.86;
+}
+/* действия на фото — на «подложке» поверхности, чтобы обычные кнопки читались */
+.page-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  align-self: flex-start;
+  border-radius: calc(var(--radius-btn) + 6px);
+  background: var(--surface);
+  color: var(--ink);
+}
+@media (min-width: 640px) {
+  .page-banner-actions {
+    align-self: auto;
+  }
+}
+[data-universe='esports'] .page-banner {
+  clip-path: var(--shape-hero);
+  border: 1px solid var(--line);
+}
+[data-universe='esports'] .page-banner::before {
+  background:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 40%, color-mix(in srgb, var(--bg) 30%, transparent) 100%),
+    repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--bg) 30%, transparent) 3px 4px);
+}
+[data-universe='esports'] .page-banner-lead {
+  color: var(--muted);
+  opacity: 1;
+}
+[data-universe='esports'] .page-banner-actions {
+  border: 1px solid var(--line);
+}
+@media (max-width: 639px) {
+  .page-banner {
+    min-height: 200px;
+    padding: 24px;
+    margin-top: 16px;
+  }
+}
+.venue-hero {
+  min-height: 400px;
+}
+@media (max-width: 639px) {
+  .venue-hero {
+    min-height: 320px;
+  }
+}
+.page-head-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 0 24px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+@media (min-width: 640px) {
+  .page-head-compact {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+[data-universe='esports'] .page-head-compact {
+  border-bottom: 1px solid var(--line-2);
+}
+
+/* ============ ФОТО-КАРТОЧКИ ============ */
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+.media > img {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+.group:hover .media > img,
+.media:hover > img {
+  transform: scale(1.04);
+}
+/* лёгкий градиент снизу — чтобы бейджи на фото читались */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0 0;
+  z-index: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--hero-bg) 60%, transparent), transparent);
+  pointer-events: none;
+}
+/* бейджи/кнопки поверх фото — выше градиента */
+.media > :not(img) {
+  z-index: 1;
+}
+.media-strong::after {
+  inset: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--hero-bg) 92%, transparent) 0%, color-mix(in srgb, var(--hero-bg) 40%, transparent) 55%, transparent 100%);
+}
+.media .status-badge,
+.page-banner .status-badge {
+  background: var(--surface);
+}
+.sample-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hero-fg);
+  background: color-mix(in srgb, var(--hero-bg) 62%, transparent);
+  border-radius: var(--r-sm);
+}
+.photo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius-chip);
+}
+.price-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--hero-btn-fg);
+  background: var(--hero-btn-bg);
+  border-radius: var(--radius-chip);
+}
+[data-universe='esports'] .price-tag {
+  color: var(--on-primary);
+  background: var(--primary);
+}
+.lift {
+  transition:
+    transform 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+[data-universe='esports'] .lift:hover {
+  box-shadow: none;
+  border-color: var(--primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover,
+  .group:hover .media > img,
+  .media:hover > img {
+    transform: none;
+  }
+}
+
+/* дата-плашка (встречи) */
+.date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 6px 8px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 10px;
+}
+[data-universe='esports'] .date-block {
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+}
+.date-block .d {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: var(--display-weight);
+}
+.date-block .m {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* прогресс заполнения */
+.meter {
+  height: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--r-full);
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+}
+
+/* stat-карточка: акцентная полоса слева */
+.stat-card {
+  border-left: 4px solid var(--primary);
+}
+
+/* полоса статистики под hero */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: -24px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  clip-path: var(--shape-card);
+}
+@media (min-width: 768px) {
+  .stats-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+[data-universe='esports'] .stats-strip {
+  border: 1px solid var(--line);
+}
+.stats-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  border-left: 1px solid var(--rule-soft);
+}
+.stats-strip-item:first-child {
+  border-left: 0;
+}
+.stats-strip-item::before {
+  content: '';
+  width: 32px;
+  height: 3px;
+  margin-bottom: 6px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+.stats-strip-value {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* пьедестал рейтинга: 1-е место в цветах hero */
+.podium-first {
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
+[data-universe='esports'] .podium-first {
+  border-color: var(--primary);
+  box-shadow: inset 0 3px 0 var(--primary);
+}
+
+/* ============ ПОДВАЛ ============ */
+.site-footer {
+  margin-top: 80px;
+  background: var(--bg);
+  color: var(--ink-2);
+  border-top: 1px solid var(--rule-soft);
+}
+.site-footer a {
+  opacity: 0.78;
+  transition: opacity 150ms;
+}
+.site-footer a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.site-footer .footer-title {
+  margin-bottom: 14px;
+  color: var(--accent-ink);
+}
+[data-universe='esports'] .site-footer {
+  background: var(--deep);
+}
+[data-universe='esports'] .site-footer .footer-title {
+  color: var(--primary);
+}
+
+/* ============ ПОЛЯ ФОРМ ============ */
+.control {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-family: var(--font-ui);
+}
+textarea.control {
+  padding-block: 10px;
+}
+.control::placeholder {
+  color: var(--muted);
+}
+.control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.control:disabled {
+  cursor: not-allowed;
+  background: var(--surface-2);
+  opacity: 0.7;
+}
+.control[aria-invalid='true'] {
+  border-color: var(--status-danger);
+}
+[data-universe='esports'] .control {
+  background: var(--deep);
+  border-color: var(--line-2);
+}
+[data-universe='esports'] .control:focus {
+  border-color: var(--primary);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--primary);
+}
+[data-universe='esports'] select.control option {
+  background: var(--panel);
+}
+
+/* ============ 3.15 МЕСТО ПК / СЛОТ ============ */
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 8px;
+  border: 1.5px solid var(--status-success);
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.seat:hover:not(:disabled) {
+  background: var(--status-success-bg);
+}
+.seat[data-state='busy'] {
+  border-color: transparent;
+  background: var(--surface-2);
+  color: var(--muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.seat[data-state='selected'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.seat[data-state='maintenance'] {
+  border: 1.5px dashed var(--status-warning);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ============ 1.4 АНИМАЦИЯ СМЕНЫ ВСЕЛЕННОЙ (View Transitions) ============ */
+::view-transition-old(root) {
+  animation: vt-fade-out 120ms var(--ease) both;
+}
+::view-transition-new(root) {
+  animation: wipe 400ms var(--ease) 120ms both;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: vt-crossfade 150ms linear both !important;
+  }
+  ::view-transition-old(root) {
+    animation-direction: reverse !important;
+  }
+}
+@keyframes vt-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* карточки въезжают с шагом 30ms (stagger) */
+.stagger > * {
+  animation: stagger-in 160ms var(--ease) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(5) { animation-delay: 120ms; }
+.stagger > *:nth-child(6) { animation-delay: 150ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 180ms; }
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* смена подтемы — только цвета, 240ms (1.4) */
+.site-header,
+.ticker,
+.section-nav,
+.hero,
+.chip,
+.control,
+.status-badge {
+  transition:
+    background-color var(--dur-theme),
+    color var(--dur-theme),
+    border-color var(--dur-theme);
+}
+
+/* ============ 5. GATE (макет «Развилка — выбор вселенной») ============ */
+.gate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+.gate-top {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 4vw, 48px);
+}
+.gate-top .icon-btn,
+.gate-top .seg {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  clip-path: none;
+}
+.gate-top .seg > button {
+  border-radius: 999px;
+}
+.gate-halves {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+}
+.gate-half {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 560px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--bg);
+  color: var(--ink);
+}
+.gate-half + .gate-half {
+  border-left: 2px solid var(--bg);
+}
+.gate-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gate-mosaic {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  background: #07090C;
+}
+.gate-mosaic > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gate-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(11,13,12,0.97) 22%, rgba(11,13,12,0.55) 60%, rgba(11,13,12,0.35) 100%);
+}
+.gate-half[data-universe='esports'] .gate-scrim {
+  background:
+    linear-gradient(rgba(237,240,243,0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(237,240,243,0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(0deg, rgba(7,9,12,0.98) 22%, rgba(7,9,12,0.55) 60%, rgba(7,9,12,0.3) 100%);
+}
+.gate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(28px, 5vw, 64px);
+}
+.gate-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent-ink);
+}
+.gate-title {
+  margin: 0;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+.gate-half[data-universe='sport'] .gate-title {
+  font-size: clamp(56px, 7.5vw, 120px);
+  letter-spacing: -0.05em;
+}
+.gate-half[data-universe='esports'] .gate-title {
+  font-size: clamp(40px, 5.4vw, 104px);
+  overflow-wrap: normal;
+}
+.gate-lead {
+  margin: 0;
+  max-width: 460px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.gate-sports {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  max-width: 640px;
+}
+.gate-sport {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease);
+}
+.gate-sport:hover {
+  border-color: var(--dot);
+  transform: translateY(-2px);
+}
+.gate-sport .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.gate-sport-all {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.gate-games {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: 520px;
+}
+.gate-game {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--glass);
+  border: 1px solid var(--dot);
+  color: var(--ink);
+  text-decoration: none;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.gate-game:hover {
+  background: color-mix(in srgb, var(--dot) 12%, var(--panel));
+}
+.gate-game strong {
+  font-family: 'Tektur', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--dot);
+}
+.gate-game span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+@media (max-width: 767px) {
+  .gate-half {
+    min-height: 88vh;
+  }
+  .gate-half + .gate-half {
+    border-left: 0;
+    border-top: 2px solid var(--bg);
+  }
+}
+
+/* ============ HERO ГЛАВНОЙ (фото на всю ширину) ============ */
+.sh-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 640px;
+  color: var(--hero-fg);
+  background: var(--hero-bg);
+}
+.sh-hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sh-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(11,13,12,0.94) 0%, rgba(11,13,12,0.72) 42%, rgba(11,13,12,0.15) 75%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(11,13,12,0) 35%);
+}
+[data-universe='esports'] .sh-hero::before {
+  background:
+    linear-gradient(90deg, rgba(7,9,12,0.96) 0%, rgba(7,9,12,0.75) 45%, rgba(7,9,12,0.2) 80%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(7,9,12,0) 40%);
+}
+[data-universe='esports'] .sh-hero-img {
+  filter: saturate(0.8);
+}
+.sh-hero-inner {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 96px var(--container-pad) 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.sh-hero-copy {
+  flex: 1 1 560px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+.sh-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(242,244,243,0.08);
+  border: 1px solid rgba(242,244,243,0.14);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D5DAD7;
+}
+.sh-hero-pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+}
+[data-universe='esports'] .sh-hero-pill {
+  border-radius: 0;
+  background: rgba(14,18,23,0.8);
+  border-color: var(--line-2);
+  color: var(--ink-soft);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+[data-universe='esports'] .sh-hero-pill::before {
+  border-radius: 0;
+}
+.sh-hero-title {
+  margin: 0;
+  font-size: clamp(40px, 5.6vw, var(--fs-hero));
+  line-height: 0.94;
+  overflow-wrap: anywhere;
+}
+.sh-hero-title em {
+  font-style: normal;
+  color: var(--hero-accent);
+}
+.sh-hero-lead {
+  margin: 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--hero-soft);
+}
+/* стеклянная карточка «Ближайшая игра» */
+.glass-card {
+  flex: 0 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--glass-card);
+  border: 1px solid rgba(242,244,243,0.12);
+  backdrop-filter: blur(16px);
+  color: var(--hero-fg);
+}
+[data-universe='esports'] .glass-card {
+  border-radius: 0;
+  border-color: var(--line-2);
+  clip-path: var(--shape-hero);
+}
+.glass-card .muted {
+  color: #A9B1AC;
+}
+[data-universe='esports'] .glass-card .muted {
+  color: var(--muted);
+}
+.glass-card .glass-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 14px;
+  background: #F2F4F3;
+  color: #0B0D0C;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+[data-universe='esports'] .glass-card .glass-cta {
+  border-radius: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 639px) {
+  .sh-hero {
+    min-height: 560px;
+  }
+  .sh-hero-inner {
+    padding-top: 64px;
+    padding-bottom: 32px;
+  }
+}
+
+/* быстрые действия под hero */
+.quick-action {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.quick-action .qa-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.quick-action:first-child .qa-icon {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+[data-universe='esports'] .quick-action .qa-icon {
+  border-radius: 0;
+}
+/* шкала заполнения состава: одна ячейка на игрока */
+.roster {
+  display: flex;
+  gap: 3px;
+}
+.roster > span {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+.roster > span[data-on='true'] {
+  background: var(--primary);
+}
+[data-universe='esports'] .roster > span {
+  border-radius: 0;
+}
+/* «таблетки» времени / формата на карточках */
+.pill-mono {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill-mono[data-tone='accent'] {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+[data-universe='esports'] .pill-mono {
+  border-radius: 0;
+}
+/* бейджи на фото карточки площадки */
+.photo-badge {
+  position: absolute;
+  top: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(11,13,12,0.78);
+  backdrop-filter: blur(6px);
+  color: #F2F4F3;
+  font-size: 12px;
+  font-weight: 600;
+}
+[data-universe='esports'] .photo-badge {
+  border-radius: 0;
+  background: rgba(7,9,12,0.85);
+}
+.slot-pill {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-ink);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+[data-universe='esports'] .slot-pill {
+  border-radius: 0;
+}
+/* лига: большой фото-блок */
+.league-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: var(--radius-hero);
+  color: var(--hero-fg);
+  background: var(--hero-bg);
+}
+.league-card > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.league-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(11,13,12,0.96) 10%, rgba(11,13,12,0.2) 75%);
+}
+[data-universe='esports'] .league-card {
+  clip-path: var(--shape-hero);
+}
+
+/* ============ КАРТА ТАДЖИКИСТАНА ============ */
+.map-page {
+  /* экран минус лента, шапка и ряд разделов (на десктопе) */
+  height: calc(100dvh - var(--header-h) - 49px);
+  min-height: 520px;
+}
+@media (min-width: 1024px) {
+  .map-page {
+    height: calc(100dvh - var(--header-h) - 49px); /* шапка + ряд вкладок подтемы */
+  }
+}
+.map-pin-wrap {
+  background: none;
+  border: 0;
+}
+.map-pin-wrap:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+/* sport — круг (--primary), esports — квадрат со срезом (--ink): тип различим формой, не только цветом */
+.map-pin {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.map-pin[data-kind='esports'] {
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--bg);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.map-pin-wrap:hover .map-pin {
+  transform: scale(1.12);
+}
+.map-pin[data-selected='true'] {
+  border: 3px solid var(--ink);
+}
+.map-pin[data-kind='esports'][data-selected='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.map-cluster {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--primary);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.map-cluster[data-kind='esports'] {
+  border-color: var(--ink);
+  border-radius: 0;
+}
+.map-cluster[data-kind='mixed'] {
+  border-style: double;
+  border-width: 5px;
+  border-color: var(--ink);
+}
+.map-cluster[data-selected='true'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.map-pin-wrap:hover .map-cluster {
+  transform: scale(1.08);
+}
+.map-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.map-dot[data-kind='esports'] {
+  border-radius: 0;
+  background: var(--ink);
+}
+/* карточка объекта: справа поверх карты (десктоп) / нижний лист (мобильный) */
+.venue-panel {
+  position: absolute;
+  z-index: 20;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: panel-in 220ms var(--ease) both;
+}
+@media (min-width: 1024px) {
+  .venue-panel {
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: 400px;
+  }
+}
+@media (max-width: 1023px) {
+  .venue-panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    max-height: 78dvh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    animation-name: sheet-in;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+} /* @layer components */

@@ -1,0 +1,199 @@
+/* StadiumHub — tokens.css по макету-канвасу StadiumHub (2026-11-29): тёмная/светлая тема, акцент на подтему, Unbounded/Onest/Tektur. */
+/* ============ СЛОЙ 1: CORE ============ */
+:root {
+  /* spacing, шаг 4 */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  /* layout */
+  --container: 1360px;
+  --container-pad: 32px;          /* 16px на < 640px */
+  --grid-cols: 12;
+  --gutter: 24px;
+  --header-h: 64px;
+  --ticker-h: 40px;
+  --tap-min: 44px;
+
+  /* type scale (px / line-height) */
+  --fs-hero: 96px;   /* переопределяется темой */
+  --fs-h1: 56px;  --lh-h1: 1.02;
+  --fs-h2: 40px;  --lh-h2: 1.0;
+  --fs-h3: 20px;  --lh-h3: 1.3;
+  --fs-body: 16px; --lh-body: 1.55;
+  --fs-lead: 18px;
+  --fs-small: 14px;
+  --fs-caption: 13px;
+  --fs-label: 11px;    /* mono, uppercase, letter-spacing .12em */
+
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  /* статусы (общие, тёмные/светлые варианты ниже в universe) */
+  --live: #FF5A5A;
+
+  /* motion */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 150ms; --dur-theme: 240ms; --dur-gate: 420ms; --dur-universe: 520ms;
+
+  --z-header: 50; --z-overlay: 80; --z-transition: 100;
+}
+
+/* ============ СЛОЙ 2: UNIVERSE = SPORT (тёмная по умолчанию) ============ */
+[data-universe="sport"] {
+  --bg: #0B0D0C;
+  --surface: #141816;       /* карточки */
+  --surface-2: #1A1F1C;     /* подложки, занятые слоты */
+  --ink: #F2F4F3;
+  --ink-2: #C3CAC6;
+  --muted: #9BA39E;
+  --rule: #2A322E;          /* line2 */
+  --rule-soft: #1E2421;     /* line */
+
+  --font-ui: 'Onest', system-ui, sans-serif;
+  --font-display: 'Unbounded', sans-serif;
+  --display-weight: 900; --display-style: normal; --display-case: uppercase; --display-track: -0.04em;
+  --fs-hero: 96px;
+
+  --radius-card: 22px;
+  --radius-hero: 28px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --shape-btn: none;
+  --shape-card: none;
+
+  /* акцент подтемы: --acc (на тёмном) и --acc-ink (для текста на светлом) */
+  --primary: var(--acc);
+  --on-primary: #0B0D0C;
+  --accent-ink: var(--acc);
+  --accent-soft: color-mix(in srgb, var(--acc) 14%, transparent);
+
+  /* hero всегда тёмный — фото под тёмным градиентом в обеих темах */
+  --hero-bg: #0B0D0C; --hero-fg: #F2F4F3; --hero-soft: #C3CAC6;
+  --hero-accent: var(--acc);
+  --hero-btn-bg: var(--acc); --hero-btn-fg: #0B0D0C;
+  --glass: rgba(242,244,243,0.08); --glass-line: rgba(242,244,243,0.16);
+  --glass-card: rgba(20,24,22,0.72);
+
+  --header-bg: rgba(11,13,12,0.86);
+  --ticker-bg: #0B0D0C; --ticker-fg: #F2F4F3;
+  --section-rule: 0 none;
+  --inv-bg: #F2F4F3; --inv-fg: #0B0D0C;
+
+  --status-success: #3DDC84; --status-success-bg: rgba(61,220,132,.14);
+  --status-warning: #FFB020; --status-warning-bg: rgba(255,176,32,.14);
+  --status-danger:  #FF6B5B; --status-danger-bg:  rgba(255,107,91,.14);
+  --status-info:    #6EA8FF; --status-info-bg:    rgba(110,168,255,.14);
+  --status-neutral: #9BA39E; --status-neutral-bg: #1A1F1C;
+}
+/* светлая тема спорта (не затрагивает экран-развилку .gate, который всегда тёмный) */
+[data-mode="light"][data-universe="sport"]:not(.gate),
+[data-mode="light"] [data-universe="sport"]:not(.gate):not(.gate *) {
+  --bg: #F4F5F2;
+  --surface: #FFFFFF;
+  --surface-2: #ECEFEB;
+  --ink: #0E1311;
+  --ink-2: #3C4541;
+  --muted: #59625D;
+  --rule: #C9D0CB;
+  --rule-soft: #DDE2DE;
+  --accent-ink: var(--acc-ink);
+  --live: #C4162E;
+  --header-bg: rgba(244,245,242,0.9);
+  --ticker-bg: #E7EAE6; --ticker-fg: #0E1311;
+  --inv-bg: #0E1311; --inv-fg: #F4F5F2;
+
+  --status-success: #1E7A46; --status-success-bg: rgba(30,122,70,.10);
+  --status-warning: #9A6500; --status-warning-bg: rgba(242,181,68,.18);
+  --status-danger:  #B3261E; --status-danger-bg:  rgba(215,38,61,.10);
+  --status-info:    #1F5FA8; --status-info-bg:    rgba(31,95,168,.10);
+  --status-neutral: #59625D; --status-neutral-bg: #ECEFEB;
+}
+
+/* ============ СЛОЙ 2: UNIVERSE = ESPORTS (тёмная по умолчанию) ============ */
+[data-universe="esports"] {
+  --bg: #07090C;  --deep: #050608;  --panel: #0E1217;  --raised: #141920;
+  --line: #222A33; --line-2: #2A333E;
+  --ink: #EDF0F3; --ink-soft: #C8CFD7; --muted: #8E98A4;
+  --on-primary: #07090C;
+
+  --font-ui: 'Onest', system-ui, sans-serif;
+  --font-display: 'Tektur', sans-serif;
+  --display-weight: 800; --display-style: normal; --display-case: uppercase; --display-track: -0.01em;
+  --fs-hero: 92px;
+
+  --radius-card: 0px;
+  --radius-hero: 0px;
+  --radius-btn: 0px;
+  --radius-chip: 0px;
+  /* фаски 45° по двум углам (как в макете) */
+  --shape-btn:  polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --shape-card: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  --shape-hero: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  --glass: rgba(14,18,23,0.82); --glass-line: #2A333E;
+
+  --section-rule: 0 none;
+
+  --status-success: #4CC38A; --status-success-bg: rgba(76,195,138,.14);
+  --status-warning: #FFC400; --status-warning-bg: rgba(255,196,0,.14);
+  --status-danger:  #FF5A5A; --status-danger-bg:  rgba(255,90,90,.14);
+  --status-info:    #7FC8FF; --status-info-bg:    rgba(127,200,255,.14);
+  --status-neutral: var(--muted); --status-neutral-bg: var(--raised);
+}
+/* светлая тема киберспорта (из макета StadiumHub-b.html) */
+[data-mode="light"][data-universe="esports"]:not(.gate),
+[data-mode="light"] [data-universe="esports"]:not(.gate):not(.gate *) {
+  --bg: #F3F4F6;  --deep: #E6EAEF;  --panel: #FFFFFF;  --raised: #EEF1F4;
+  --line: #D5DBE2; --line-2: #C4CCD5;
+  --ink: #0D1117; --ink-soft: #38414C; --muted: #56606C;
+  --glass: rgba(255,255,255,0.88); --glass-line: #C4CCD5;
+  --live: #C02626;
+
+  --status-success: #16794B; --status-success-bg: rgba(22,121,75,.12);
+  --status-warning: #8A6A00; --status-warning-bg: rgba(255,176,32,.18);
+  --status-danger:  #C02626; --status-danger-bg:  rgba(192,38,38,.12);
+  --status-info:    #1679B8; --status-info-bg:    rgba(22,121,184,.12);
+  --status-neutral: #56606C; --status-neutral-bg: #EEF1F4;
+}
+
+/* ============ СЛОЙ 3: SPORT THEMES — только акцент ============ */
+[data-universe="sport"][data-theme="football"]     { --acc: #3DDC84; --acc-ink: #0E7A44; }
+[data-universe="sport"][data-theme="basketball"]   { --acc: #FF7A1A; --acc-ink: #B04A08; }
+[data-universe="sport"][data-theme="volleyball"]   { --acc: #FFD23F; --acc-ink: #7A5C00; }
+[data-universe="sport"][data-theme="tennis-grass"] { --acc: #D4FF3A; --acc-ink: #4E6B00; }
+[data-universe="sport"][data-theme="tennis-clay"]  { --acc: #FF6B3D; --acc-ink: #B23A12; }
+
+/* ============ СЛОЙ 3: ESPORTS THEMES ============ */
+[data-universe="esports"][data-theme="cs2"] {
+  --primary: #FFB020; --accent-ink: #FFB020;      /* HUD amber */
+  --accent-soft: rgba(255,176,32,0.14);
+  --c-hud-yellow: #FFC400;
+  --side-a: #5D79AE; --side-a-name: "CT";
+  --side-b: #C9A04A; --side-b-name: "T";
+  --live-bg: #FF5A5A; --live-fg: #07090C;
+}
+[data-universe="esports"][data-theme="dota2"] {
+  --primary: #E8432E; --accent-ink: #FF6B57;      /* Dire red; текст светлее для контраста */
+  --accent-soft: rgba(232,67,46,0.16);
+  --side-a: #4CAF6A; --side-a-name: "RADIANT";
+  --side-b: #C4352F; --side-b-name: "DIRE";
+  --live-bg: #E8432E; --live-fg: #07090C;
+}
+[data-mode="light"][data-universe="esports"][data-theme="cs2"] {
+  --accent-ink: #8A5A00;
+}
+[data-mode="light"][data-universe="esports"][data-theme="dota2"] {
+  --accent-ink: #C02626;
+}
+
+/* ============ БАЗА ============ */
+html { background: var(--bg); color: var(--ink); font-family: var(--font-ui); }
+body { margin: 0; }
+.display {
+  font-family: var(--font-display); font-weight: var(--display-weight);
+  font-style: var(--display-style); text-transform: var(--display-case);
+  letter-spacing: var(--display-track);
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; }
+html, body, .card, .btn { transition: background-color var(--dur-theme), color var(--dur-theme), border-color var(--dur-theme); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; } }

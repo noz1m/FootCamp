@@ -28,6 +28,7 @@ import {
   Textarea,
   useToast,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 type Tab = 'upcoming' | 'all' | 'past';
 
@@ -50,7 +51,7 @@ export function MyBookingsPage() {
 
   return (
     <Container className="pb-12">
-      <PageHeader title="Мои бронирования" subtitle="История бронирований, оплата, отмена и создание встреч" />
+      <PageHeader title={tr('Мои бронирования')} subtitle={tr('История бронирований, оплата, отмена и создание встреч')} />
 
       <Tabs
         value={tab}
@@ -59,9 +60,9 @@ export function MyBookingsPage() {
           setPage(1);
         }}
         items={[
-          { value: 'upcoming', label: 'Предстоящие' },
-          { value: 'all', label: 'Все' },
-          { value: 'past', label: 'Прошедшие' },
+          { value: 'upcoming', label: tr('Предстоящие') },
+          { value: 'all', label: tr('Все') },
+          { value: 'past', label: tr('Прошедшие') },
         ]}
         className="mb-6"
       />
@@ -74,11 +75,11 @@ export function MyBookingsPage() {
         <ErrorState error={error} onRetry={refetch} />
       ) : !data || data.items.length === 0 ? (
         <EmptyState
-          title="Бронирований нет"
-          description="Выберите площадку или компьютерный клуб в каталоге."
+          title={tr('Бронирований нет')}
+          description={tr('Выберите площадку или компьютерный клуб в каталоге.')}
           action={
-            <Link to="/" className="text-sm font-medium text-brand-600 hover:underline">
-              Перейти в каталог →
+            <Link to="/" className="text-sm font-medium text-accent-ink hover:underline">
+              {tr('Перейти в каталог →')}
             </Link>
           }
         />
@@ -91,7 +92,7 @@ export function MyBookingsPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       to={b.bookingType === 'specific_pcs' ? `/clubs/${b.stadiumId}` : `/stadiums/${b.stadiumId}`}
-                      className="text-base font-semibold text-ink-900 hover:text-brand-600"
+                      className="text-base font-semibold text-ink-900 hover:text-accent-ink"
                     >
                       {b.stadiumName}
                     </Link>
@@ -106,7 +107,7 @@ export function MyBookingsPage() {
                     {b.workstationNumbers.length > 0 && (
                       <span className="inline-flex items-center gap-1.5">
                         <Monitor className="size-4" />
-                        ПК: {b.workstationNumbers.map((n) => `#${n}`).join(', ')}
+                        {tr('ПК:')}{' '}{b.workstationNumbers.map((n) => `#${n}`).join(', ')}
                       </span>
                     )}
                   </div>
@@ -120,12 +121,12 @@ export function MyBookingsPage() {
                     </div>
                   )}
                   <p className="text-sm font-medium text-ink-900">
-                    Итого: {formatMoney(b.totalPrice)}
+                    {tr('Итого:')}{' '}{formatMoney(b.totalPrice)}
                     {b.prepaymentAmount > 0 && b.prepaymentAmount < b.totalPrice && (
-                      <span className="ml-2 text-xs font-normal text-ink-500">(предоплата: {formatMoney(b.prepaymentAmount)})</span>
+                      <span className="ml-2 text-xs font-normal text-ink-500">{tr('(предоплата:')}{' '}{formatMoney(b.prepaymentAmount)})</span>
                     )}
                     {b.refundAmount ? (
-                      <span className="ml-2 text-xs font-normal text-brand-700">Возврат: {formatMoney(b.refundAmount)}</span>
+                      <span className="ml-2 text-xs font-normal text-brand-700">{tr('Возврат:')}{' '}{formatMoney(b.refundAmount)}</span>
                     ) : null}
                   </p>
                 </div>
@@ -133,16 +134,16 @@ export function MyBookingsPage() {
                 <div className="flex flex-wrap gap-2">
                   {b.status === 'pending' && (
                     <Button size="sm" icon={<CreditCard className="size-4" />} onClick={() => setPaying(b)}>
-                      Оплатить
+                      {tr('Оплатить')}
                     </Button>
                   )}
                   {(b.status === 'pending' || b.status === 'confirmed') && (
                     <>
                       <Button size="sm" variant="secondary" icon={<Users className="size-4" />} onClick={() => setCreatingMeeting(b)}>
-                        Создать встречу
+                        {tr('Создать встречу')}
                       </Button>
                       <Button size="sm" variant="outline" icon={<XCircle className="size-4" />} onClick={() => setCancelling(b)}>
-                        Отменить
+                        {tr('Отменить')}
                       </Button>
                     </>
                   )}
@@ -169,7 +170,7 @@ function CancelBookingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
   const cancel = useMutation({
     mutationFn: () => bookingsApi.cancel(booking.id, reason.trim() || undefined),
     onSuccess: () => {
-      toast.success('Бронирование отменено');
+      toast.success(tr('Бронирование отменено'));
       queryClient.invalidateQueries({ queryKey: ['my-bookings'] });
       onClose();
     },
@@ -179,25 +180,25 @@ function CancelBookingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
     <Modal
       open
       onClose={onClose}
-      title="Отмена бронирования"
+      title={tr('Отмена бронирования')}
       size="sm"
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Назад
+            {tr('Назад')}
           </Button>
           <Button variant="danger" loading={cancel.isPending} onClick={() => cancel.mutate()}>
-            Отменить бронь
+            {tr('Отменить бронь')}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
         <p className="text-sm text-ink-700">
-          Вы отменяете бронирование <strong>{booking.stadiumName}</strong> на {formatDate(booking.startTime)}. Условия возврата зависят от правил владельца.
+          {tr('Вы отменяете бронирование')}{' '}<strong>{booking.stadiumName}</strong> {tr('на')}{' '}{formatDate(booking.startTime)}{tr('. Условия возврата зависят от правил владельца.')}
         </p>
-        <Field label="Причина отмены (необязательно)">
-          <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Изменились планы..." />
+        <Field label={tr('Причина отмены (необязательно)')}>
+          <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder={tr('Изменились планы...')} />
         </Field>
       </div>
     </Modal>
@@ -230,7 +231,7 @@ function PayBookingModal({ booking, onClose }: { booking: GetBookingDTOs; onClos
       });
     },
     onSuccess: () => {
-      toast.success('Оплата прошла успешно!');
+      toast.success(tr('Оплата прошла успешно!'));
       queryClient.invalidateQueries({ queryKey: ['my-bookings'] });
       queryClient.invalidateQueries({ queryKey: ['my-payments'] });
       onClose();
@@ -241,26 +242,26 @@ function PayBookingModal({ booking, onClose }: { booking: GetBookingDTOs; onClos
     <Modal
       open
       onClose={onClose}
-      title="Оплата бронирования"
+      title={tr('Оплата бронирования')}
       size="sm"
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={pay.isPending} onClick={() => pay.mutate()}>
-            Оплатить {formatMoney(Number(amount))}
+            {tr('Оплатить')}{' '}{formatMoney(Number(amount))}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <Field label="Сумма оплаты (сум)" hint={`Полная стоимость: ${formatMoney(booking.totalPrice)}`}>
+        <Field label={tr('Сумма оплаты (сум)')} hint={tr('Полная стоимость: {0}', formatMoney(booking.totalPrice))}>
           <Input type="number" min={1} max={booking.totalPrice} value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
-        <Field label="Способ оплаты">
+        <Field label={tr('Способ оплаты')}>
           <Select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
-            <option value="card">Банковская карта</option>
+            <option value="card">{tr('Банковская карта')}</option>
             <option value="paypal">PayPal</option>
             <option value="click">Click / Payme</option>
           </Select>
@@ -274,7 +275,7 @@ function CreateMeetingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
   const navigate = useNavigate();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const [title, setTitle] = useState(`Игра в ${booking.stadiumName}`);
+  const [title, setTitle] = useState(tr('Игра в {0}', booking.stadiumName));
   const [description, setDescription] = useState('');
   const [maxPlayers, setMaxPlayers] = useState('10');
   const [pricePerPlayer, setPricePerPlayer] = useState('0');
@@ -307,7 +308,7 @@ function CreateMeetingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
       return gameId ? cybersportApi.createMeeting(dto) : meetingsApi.create(dto);
     },
     onSuccess: (meeting) => {
-      toast.success('Встреча создана!');
+      toast.success(tr('Встреча создана!'));
       queryClient.invalidateQueries({ queryKey: ['my-meetings'] });
       onClose();
       navigate(`/meetings/${meeting.id}`);
@@ -318,26 +319,26 @@ function CreateMeetingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
     <Modal
       open
       onClose={onClose}
-      title="Создать встречу на основе брони"
+      title={tr('Создать встречу на основе брони')}
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={create.isPending} disabled={!title.trim()} onClick={() => create.mutate()}>
-            Создать встречу
+            {tr('Создать встречу')}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <Field label="Название встречи" required>
+        <Field label={tr('Название встречи')} required>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} />
         </Field>
         {clubGames.length > 0 && (
-          <Field label="Игра (для киберспортивной встречи)">
+          <Field label={tr('Игра (для киберспортивной встречи)')}>
             <Select value={gameId} onChange={(e) => setGameId(e.target.value)}>
-              <option value="">Без привязки к игре</option>
+              <option value="">{tr('Без привязки к игре')}</option>
               {clubGames
                 .filter((g) => g.isInstalled)
                 .map((g) => (
@@ -348,19 +349,19 @@ function CreateMeetingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
             </Select>
           </Field>
         )}
-        <Field label="Описание">
-          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Правила, формат, что взять с собой..." />
+        <Field label={tr('Описание')}>
+          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('Правила, формат, что взять с собой...')} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Макс. игроков" required>
+          <Field label={tr('Макс. игроков')} required>
             <Input type="number" min={2} max={100} value={maxPlayers} onChange={(e) => setMaxPlayers(e.target.value)} />
           </Field>
-          <Field label="Взнос с игрока (сум)">
+          <Field label={tr('Взнос с игрока (сум)')}>
             <Input type="number" min={0} value={pricePerPlayer} onChange={(e) => setPricePerPlayer(e.target.value)} />
           </Field>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Формат">
+          <Field label={tr('Формат')}>
             <Select value={tournamentFormat} onChange={(e) => setTournamentFormat(e.target.value)}>
               {Object.entries(tournamentFormats).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -369,7 +370,7 @@ function CreateMeetingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
               ))}
             </Select>
           </Field>
-          <Field label="Уровень игроков">
+          <Field label={tr('Уровень игроков')}>
             <Select value={skillLevel} onChange={(e) => setSkillLevel(e.target.value)}>
               {Object.entries(skillLevels).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -379,7 +380,7 @@ function CreateMeetingModal({ booking, onClose }: { booking: GetBookingDTOs; onC
             </Select>
           </Field>
         </div>
-        <Checkbox label="Публичная встреча (видна всем в поиске)" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
+        <Checkbox label={tr('Публичная встреча (видна всем в поиске)')} checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
       </div>
     </Modal>
   );

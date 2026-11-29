@@ -20,8 +20,6 @@ public class UserRepository(
         try
         {
             var query = userManager.Users
-                .Include(u => u.OwnedStadiums)
-                .Include(u => u.Bookings)
                 .AsQueryable();
 
             if (!string.IsNullOrEmpty(filter.Email))
@@ -65,14 +63,13 @@ public class UserRepository(
         }
     }
 
+    // Коллекции (брони, отзывы, стадионы) не грузим: GetUserDTO их не использует, а Include трёх коллекций
+    // давал декартово произведение строк на каждый запрос профиля и страницу списка пользователей.
     public async Task<ApplicationUser?> GetByIdAsync(string id)
     {
         try
         {
             return await userManager.Users
-                .Include(u => u.OwnedStadiums)
-                .Include(u => u.Bookings)
-                .Include(u => u.Reviews)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == id);
         }
@@ -88,8 +85,6 @@ public class UserRepository(
         try
         {
             return await userManager.Users
-                .Include(u => u.OwnedStadiums)
-                .Include(u => u.Bookings)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Email != null &&
                                           u.Email.ToLower() == email.ToLower());

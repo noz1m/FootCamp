@@ -34,6 +34,7 @@ import {
   useConfirm,
   useToast,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function MyPaymentsPage() {
   const [page, setPage] = useState(1);
@@ -44,7 +45,7 @@ export function MyPaymentsPage() {
 
   return (
     <Container className="pb-12">
-      <PageHeader title="История платежей" subtitle="Все операции оплаты и возвраты" />
+      <PageHeader title={tr('История платежей')} subtitle={tr('Все операции оплаты и возвраты')} />
       {isLoading ? (
         <div className="flex justify-center py-12">
           <Spinner />
@@ -52,18 +53,18 @@ export function MyPaymentsPage() {
       ) : error ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : !data || data.items.length === 0 ? (
-        <EmptyState title="Платежей пока нет" />
+        <EmptyState title={tr('Платежей пока нет')} />
       ) : (
         <Card>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-ink-100 bg-ink-50 text-xs uppercase text-ink-500">
                 <tr>
-                  <th className="px-4 py-3">Дата</th>
-                  <th className="px-4 py-3">Сумма</th>
-                  <th className="px-4 py-3">Способ</th>
-                  <th className="px-4 py-3">Статус</th>
-                  <th className="px-4 py-3">Транзакция</th>
+                  <th className="px-4 py-3">{tr('Дата')}</th>
+                  <th className="px-4 py-3">{tr('Сумма')}</th>
+                  <th className="px-4 py-3">{tr('Способ')}</th>
+                  <th className="px-4 py-3">{tr('Статус')}</th>
+                  <th className="px-4 py-3">{tr('Транзакция')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
@@ -72,7 +73,7 @@ export function MyPaymentsPage() {
                     <td className="px-4 py-3 text-ink-700">{formatDateTime(p.createdAt)}</td>
                     <td className="px-4 py-3 font-medium text-ink-900">
                       {formatMoney(p.amount)}
-                      {p.refundedAmount ? <span className="block text-xs text-sky-700">Возврат: {formatMoney(p.refundedAmount)}</span> : null}
+                      {p.refundedAmount ? <span className="block text-xs text-sky-700">{tr('Возврат:')}{' '}{formatMoney(p.refundedAmount)}</span> : null}
                     </td>
                     <td className="px-4 py-3 text-ink-600">{p.paymentMethod}</td>
                     <td className="px-4 py-3">
@@ -106,7 +107,7 @@ export function MyFavoritesPage() {
   const remove = useMutation({
     mutationFn: (stadiumId: string) => favoritesApi.remove(stadiumId),
     onSuccess: () => {
-      toast.success('Удалено из избранного');
+      toast.success(tr('Удалено из избранного'));
       queryClient.invalidateQueries({ queryKey: ['favorites'] });
       queryClient.invalidateQueries({ queryKey: queryKeys.favoriteIds });
     },
@@ -114,7 +115,7 @@ export function MyFavoritesPage() {
 
   return (
     <Container className="pb-12">
-      <PageHeader title="Избранное" subtitle="Сохранённые спортивные площадки и компьютерные клубы" />
+      <PageHeader title={tr('Избранное')} subtitle={tr('Сохранённые спортивные площадки и компьютерные клубы')} />
       {isLoading ? (
         <div className="flex justify-center py-12">
           <Spinner />
@@ -122,7 +123,7 @@ export function MyFavoritesPage() {
       ) : error ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : !data || data.items.length === 0 ? (
-        <EmptyState title="В избранном пусто" description="Нажмите на сердечко на странице площадки, чтобы сохранить её." />
+        <EmptyState title={tr('В избранном пусто')} description={tr('Нажмите на сердечко на странице площадки, чтобы сохранить её.')} />
       ) : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -136,20 +137,20 @@ export function MyFavoritesPage() {
                   </Link>
                   <CardBody className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <Link to={href} className="font-semibold text-ink-900 hover:text-brand-600">
+                      <Link to={href} className="font-semibold text-ink-900 hover:text-accent-ink">
                         {fav.stadiumName}
                       </Link>
                       <Button
                         variant="ghost"
                         size="sm"
-                        aria-label="Удалить из избранного"
+                        aria-label={tr('Удалить из избранного')}
                         onClick={() => remove.mutate(fav.stadiumId)}
                       >
                         <HeartOff className="size-4 text-ink-500" />
                       </Button>
                     </div>
                     <p className="truncate text-sm text-ink-500">{fav.address}</p>
-                    <p className="text-sm font-semibold text-brand-700">{formatMoney(fav.pricePerHour)}/ч</p>
+                    <p className="text-sm font-semibold text-brand-700">{formatMoney(fav.pricePerHour)}{tr('/ч')}</p>
                   </CardBody>
                 </Card>
               );
@@ -183,7 +184,7 @@ export function MyMeetingsPage() {
   const accept = useMutation({
     mutationFn: (id: string) => meetingsApi.acceptInvitation(id),
     onSuccess: () => {
-      toast.success('Приглашение принято');
+      toast.success(tr('Приглашение принято'));
       queryClient.invalidateQueries({ queryKey: ['my-requests'] });
       queryClient.invalidateQueries({ queryKey: ['my-meetings'] });
     },
@@ -192,14 +193,14 @@ export function MyMeetingsPage() {
   const decline = useMutation({
     mutationFn: (id: string) => meetingsApi.declineInvitation(id),
     onSuccess: () => {
-      toast.info('Приглашение отклонено');
+      toast.info(tr('Приглашение отклонено'));
       queryClient.invalidateQueries({ queryKey: ['my-requests'] });
     },
   });
 
   return (
     <Container className="pb-12">
-      <PageHeader title="Мои встречи" subtitle="Игры, в которых вы участвуете, и входящие приглашения" />
+      <PageHeader title={tr('Мои встречи')} subtitle={tr('Игры, в которых вы участвуете, и входящие приглашения')} />
       <Tabs
         value={tab}
         onChange={(v) => {
@@ -207,8 +208,8 @@ export function MyMeetingsPage() {
           setPage(1);
         }}
         items={[
-          { value: 'meetings', label: 'Мои встречи' },
-          { value: 'requests', label: 'Приглашения и заявки' },
+          { value: 'meetings', label: tr('Мои встречи') },
+          { value: 'requests', label: tr('Приглашения и заявки') },
         ]}
         className="mb-6"
       />
@@ -221,7 +222,7 @@ export function MyMeetingsPage() {
         ) : meetingsQuery.error ? (
           <ErrorState error={meetingsQuery.error} onRetry={meetingsQuery.refetch} />
         ) : !meetingsQuery.data || meetingsQuery.data.items.length === 0 ? (
-          <EmptyState title="Вы пока не участвуете во встречах" description="Присоединитесь к открытой игре или создайте встречу из бронирования." />
+          <EmptyState title={tr('Вы пока не участвуете во встречах')} description={tr('Присоединитесь к открытой игре или создайте встречу из бронирования.')} />
         ) : (
           <div className="space-y-3">
             {meetingsQuery.data.items.map((m) => (
@@ -229,18 +230,18 @@ export function MyMeetingsPage() {
                 <CardBody className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link to={`/meetings/${m.id}`} className="font-semibold text-ink-900 hover:text-brand-600">
+                      <Link to={`/meetings/${m.id}`} className="font-semibold text-ink-900 hover:text-accent-ink">
                         {m.title || m.stadiumName}
                       </Link>
                       <StatusBadge label={labelOf(meetingStatus, m.status)} />
                       {m.gameName && <Badge tone="info">{m.gameName}</Badge>}
                     </div>
                     <p className="mt-1 text-sm text-ink-500">
-                      {m.stadiumName} • {formatDateTime(m.matchTime)} • Игроки: {m.currentPlayers}/{m.maxPlayers}
+                      {m.stadiumName} • {formatDateTime(m.matchTime)} {tr('• Игроки:')}{' '}{m.currentPlayers}/{m.maxPlayers}
                     </p>
                   </div>
-                  <Link to={`/meetings/${m.id}`} className="text-sm font-medium text-brand-600 hover:underline">
-                    Открыть →
+                  <Link to={`/meetings/${m.id}`} className="text-sm font-medium text-accent-ink hover:underline">
+                    {tr('Открыть →')}
                   </Link>
                 </CardBody>
               </Card>
@@ -255,7 +256,7 @@ export function MyMeetingsPage() {
       ) : requestsQuery.error ? (
         <ErrorState error={requestsQuery.error} onRetry={requestsQuery.refetch} />
       ) : !requestsQuery.data || requestsQuery.data.items.length === 0 ? (
-        <EmptyState title="Приглашений и заявок нет" />
+        <EmptyState title={tr('Приглашений и заявок нет')} />
       ) : (
         <div className="space-y-3">
           {requestsQuery.data.items.map((r) => (
@@ -263,10 +264,10 @@ export function MyMeetingsPage() {
               <CardBody className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link to={`/meetings/${r.matchId}`} className="font-semibold text-ink-900 hover:text-brand-600">
-                      {r.matchTitle || 'Встреча'}
+                    <Link to={`/meetings/${r.matchId}`} className="font-semibold text-ink-900 hover:text-accent-ink">
+                      {r.matchTitle || tr('Встреча')}
                     </Link>
-                    <Badge tone="neutral">{r.type === 'invitation' ? 'Приглашение' : 'Заявка'}</Badge>
+                    <Badge tone="neutral">{r.type === 'invitation' ? tr('Приглашение') : tr('Заявка')}</Badge>
                     <StatusBadge label={labelOf(requestStatus, r.status)} />
                   </div>
                   <p className="mt-1 text-sm text-ink-500">{formatDateTime(r.matchTime)}</p>
@@ -274,10 +275,10 @@ export function MyMeetingsPage() {
                 {r.type === 'invitation' && r.status === 'invited' && (
                   <div className="flex gap-2">
                     <Button size="sm" icon={<Check className="size-4" />} loading={accept.isPending} onClick={() => accept.mutate(r.id)}>
-                      Принять
+                      {tr('Принять')}
                     </Button>
                     <Button size="sm" variant="outline" icon={<X className="size-4" />} loading={decline.isPending} onClick={() => decline.mutate(r.id)}>
-                      Отклонить
+                      {tr('Отклонить')}
                     </Button>
                   </div>
                 )}
@@ -305,14 +306,14 @@ export function MyReviewsPage() {
   const remove = useMutation({
     mutationFn: (id: string) => reviewsApi.remove(id),
     onSuccess: () => {
-      toast.success('Отзыв удалён');
+      toast.success(tr('Отзыв удалён'));
       queryClient.invalidateQueries({ queryKey: ['my-reviews'] });
     },
   });
 
   return (
     <Container className="pb-12">
-      <PageHeader title="Мои отзывы" />
+      <PageHeader title={tr('Мои отзывы')} />
       {isLoading ? (
         <div className="flex justify-center py-12">
           <Spinner />
@@ -320,7 +321,7 @@ export function MyReviewsPage() {
       ) : error ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : !data || data.items.length === 0 ? (
-        <EmptyState title="Вы ещё не оставляли отзывов" />
+        <EmptyState title={tr('Вы ещё не оставляли отзывов')} />
       ) : (
         <div className="space-y-4">
           {data.items.map((r) => (
@@ -328,7 +329,7 @@ export function MyReviewsPage() {
               <CardBody className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <Link to={`/stadiums/${r.stadiumId}`} className="font-semibold text-ink-900 hover:text-brand-600">
+                    <Link to={`/stadiums/${r.stadiumId}`} className="font-semibold text-ink-900 hover:text-accent-ink">
                       {r.stadiumName}
                     </Link>
                     <div className="mt-1 flex items-center gap-2">
@@ -339,9 +340,9 @@ export function MyReviewsPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    aria-label="Удалить отзыв"
+                    aria-label={tr('Удалить отзыв')}
                     onClick={async () => {
-                      const ok = await confirm({ title: 'Удалить отзыв?', danger: true, confirmText: 'Удалить' });
+                      const ok = await confirm({ title: tr('Удалить отзыв?'), danger: true, confirmText: tr('Удалить') });
                       if (ok) remove.mutate(r.id);
                     }}
                   >
@@ -351,7 +352,7 @@ export function MyReviewsPage() {
                 {r.comment && <p className="text-sm text-ink-700">{r.comment}</p>}
                 {r.ownerResponse && (
                   <div className="rounded-lg bg-brand-50/60 p-3 text-sm text-ink-700">
-                    <span className="font-medium text-brand-800">Ответ владельца: </span>
+                    <span className="font-medium text-brand-800">{tr('Ответ владельца:')}{' '}</span>
                     {r.ownerResponse}
                   </div>
                 )}
@@ -395,7 +396,7 @@ export function NotificationsPage() {
   const markAllRead = useMutation({
     mutationFn: notificationsApi.markAllRead,
     onSuccess: () => {
-      toast.success('Все уведомления отмечены прочитанными');
+      toast.success(tr('Все уведомления отмечены прочитанными'));
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: queryKeys.unreadCount });
     },
@@ -413,18 +414,18 @@ export function NotificationsPage() {
     mutationFn: notificationsApi.updateSetting,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.notificationSettings });
-      toast.success('Настройка сохранена');
+      toast.success(tr('Настройка сохранена'));
     },
   });
 
   return (
     <Container className="pb-12">
       <PageHeader
-        title="Уведомления"
+        title={tr('Уведомления')}
         actions={
           tab === 'list' && (
             <Button variant="outline" size="sm" icon={<CheckCheck className="size-4" />} loading={markAllRead.isPending} onClick={() => markAllRead.mutate()}>
-              Прочитать все
+              {tr('Прочитать все')}
             </Button>
           )
         }
@@ -434,8 +435,8 @@ export function NotificationsPage() {
         value={tab}
         onChange={setTab}
         items={[
-          { value: 'list', label: 'Лента уведомлений' },
-          { value: 'settings', label: 'Настройки каналов' },
+          { value: 'list', label: tr('Лента уведомлений') },
+          { value: 'settings', label: tr('Настройки каналов') },
         ]}
         className="mb-6"
       />
@@ -443,7 +444,7 @@ export function NotificationsPage() {
       {tab === 'list' ? (
         <div className="space-y-4">
           <Checkbox
-            label="Только непрочитанные"
+            label={tr('Только непрочитанные')}
             checked={unreadOnly}
             onChange={(e) => {
               setUnreadOnly(e.target.checked);
@@ -457,7 +458,7 @@ export function NotificationsPage() {
           ) : listQuery.error ? (
             <ErrorState error={listQuery.error} onRetry={listQuery.refetch} />
           ) : !listQuery.data || listQuery.data.items.length === 0 ? (
-            <EmptyState title="Уведомлений нет" />
+            <EmptyState title={tr('Уведомлений нет')} />
           ) : (
             <div className="space-y-2">
               {listQuery.data.items.map((n) => (
@@ -466,18 +467,18 @@ export function NotificationsPage() {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-semibold text-ink-900">{n.title}</p>
-                        {!n.isRead && <Badge tone="success">Новое</Badge>}
+                        {!n.isRead && <Badge tone="success">{tr('Новое')}</Badge>}
                       </div>
                       <p className="text-sm text-ink-700">{n.message}</p>
                       <p className="text-xs text-ink-500">{formatRelative(n.createdAt)}</p>
                     </div>
                     <div className="flex shrink-0 gap-1">
                       {!n.isRead && (
-                        <Button variant="ghost" size="sm" aria-label="Отметить прочитанным" onClick={() => markRead.mutate(n.id)}>
+                        <Button variant="ghost" size="sm" aria-label={tr('Отметить прочитанным')} onClick={() => markRead.mutate(n.id)}>
                           <Check className="size-4" />
                         </Button>
                       )}
-                      <Button variant="ghost" size="sm" aria-label="Удалить уведомление" onClick={() => remove.mutate(n.id)}>
+                      <Button variant="ghost" size="sm" aria-label={tr('Удалить уведомление')} onClick={() => remove.mutate(n.id)}>
                         <Trash2 className="size-4 text-ink-500" />
                       </Button>
                     </div>
@@ -496,14 +497,14 @@ export function NotificationsPage() {
         <ErrorState error={settingsQuery.error} onRetry={settingsQuery.refetch} />
       ) : (
         <Card>
-          <CardHeader title="Каналы уведомлений" subtitle="Выберите, какие уведомления получать в приложении и по email" />
+          <CardHeader title={tr('Каналы уведомлений')} subtitle={tr('Выберите, какие уведомления получать в приложении и по email')} />
           <CardBody className="divide-y divide-ink-100">
             {(settingsQuery.data ?? []).map((s) => (
               <div key={s.type} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-sm font-medium text-ink-900">{notificationTypes[s.type] ?? s.type}</span>
                 <div className="flex gap-6">
                   <Checkbox
-                    label="В приложении"
+                    label={tr('В приложении')}
                     checked={s.isInAppEnabled}
                     onChange={(e) => updateSetting.mutate({ ...s, isInAppEnabled: e.target.checked })}
                   />
@@ -531,7 +532,7 @@ export function MyReportsPage() {
 
   return (
     <Container className="pb-12">
-      <PageHeader title="Мои жалобы" subtitle="Статус отправленных обращений модераторам" />
+      <PageHeader title={tr('Мои жалобы')} subtitle={tr('Статус отправленных обращений модераторам')} />
       {isLoading ? (
         <div className="flex justify-center py-12">
           <Spinner />
@@ -539,7 +540,7 @@ export function MyReportsPage() {
       ) : error ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : !data || data.items.length === 0 ? (
-        <EmptyState title="Вы не отправляли жалоб" />
+        <EmptyState title={tr('Вы не отправляли жалоб')} />
       ) : (
         <div className="space-y-3">
           {data.items.map((r) => (
@@ -555,10 +556,10 @@ export function MyReportsPage() {
                 {r.description && <p className="text-sm text-ink-700">{r.description}</p>}
                 {r.adminResponse && (
                   <p className="rounded-lg bg-ink-50 p-2.5 text-sm text-ink-700">
-                    <strong>Ответ модератора:</strong> {r.adminResponse}
+                    <strong>{tr('Ответ модератора:')}</strong> {r.adminResponse}
                   </p>
                 )}
-                <p className="text-xs text-ink-500">Отправлено {formatDateTime(r.createdAt)}</p>
+                <p className="text-xs text-ink-500">{tr('Отправлено')}{' '}{formatDateTime(r.createdAt)}</p>
               </CardBody>
             </Card>
           ))}

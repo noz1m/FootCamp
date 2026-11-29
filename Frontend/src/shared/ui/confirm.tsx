@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
 import { Button } from './Button';
 import { Modal } from './Modal';
+import { tr } from '@/shared/i18n/tr';
 
 interface ConfirmOptions {
   title: string;
@@ -41,10 +42,10 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         footer={
           <>
             <Button variant="outline" onClick={() => close(false)}>
-              Отмена
+              {tr('Отмена')}
             </Button>
             <Button variant={options?.danger ? 'danger' : 'primary'} onClick={() => close(true)} autoFocus>
-              {options?.confirmText ?? 'Подтвердить'}
+              {options?.confirmText ?? tr('Подтвердить')}
             </Button>
           </>
         }

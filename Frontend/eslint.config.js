@@ -15,7 +15,7 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true, allowExportNames: ['useAuth', 'useConfirm', 'useToast', 'buttonClass'] },
+        { allowConstantExport: true, allowExportNames: ['useAuth', 'useConfirm', 'useToast', 'useTheme', 'buttonClass'] },
       ],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       // безопасность: никакого HTML из данных пользователей

@@ -6,6 +6,7 @@ import { queryKeys } from '@/shared/api/queryKeys';
 import { sportTypeNames } from '@/shared/lib/labels';
 import { Button, Card, CardBody, Checkbox, Container, Field, Input, PageHeader, Select, Textarea, useToast } from '@/shared/ui';
 import { CoordinatePicker } from '@/features/shared/VenueMap';
+import { tr } from '@/shared/i18n/tr';
 
 export function CreateStadiumPage() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ export function CreateStadiumPage() {
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [city, setCity] = useState('Ташкент');
+  const [city, setCity] = useState(tr('Ташкент'));
   const [address, setAddress] = useState('');
   const [pricePerHour, setPricePerHour] = useState('150000');
   const [capacity, setCapacity] = useState('14');
@@ -49,7 +50,7 @@ export function CreateStadiumPage() {
         longitude,
       }),
     onSuccess: (created) => {
-      toast.success('Стадион создан и отправлен на модерацию');
+      toast.success(tr('Стадион создан и отправлен на модерацию'));
       queryClient.invalidateQueries({ queryKey: queryKeys.myStadiums });
       navigate(`/owner/venues/${created.id}`, { replace: true });
     },
@@ -57,7 +58,7 @@ export function CreateStadiumPage() {
 
   return (
     <Container className="max-w-3xl pb-12">
-      <PageHeader title="Новый стадион" subtitle="Заполните данные площадки и укажите расположение на карте" />
+      <PageHeader variant="compact" title={tr('Новый стадион')} subtitle={tr('Заполните данные площадки и укажите расположение на карте')} />
       <Card>
         <CardBody>
           <form
@@ -67,13 +68,13 @@ export function CreateStadiumPage() {
             }}
             className="space-y-4"
           >
-            <Field label="Название" required>
-              <Input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Арена Чиланзар" />
+            <Field label={tr('Название')} required>
+              <Input required value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('Арена Чиланзар')} />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Вид спорта">
+              <Field label={tr('Вид спорта')}>
                 <Select value={sportTypeId} onChange={(e) => setSportTypeId(e.target.value)}>
-                  <option value="">Выберите вид спорта</option>
+                  <option value="">{tr('Выберите вид спорта')}</option>
                   {sportTypes
                     .filter((s) => s.isPhysical)
                     .map((s) => (
@@ -83,37 +84,37 @@ export function CreateStadiumPage() {
                     ))}
                 </Select>
               </Field>
-              <Field label="Город" required>
+              <Field label={tr('Город')} required>
                 <Input required value={city} onChange={(e) => setCity(e.target.value)} />
               </Field>
             </div>
-            <Field label="Адрес" required>
-              <Input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="ул. Бунедкор, 12" />
+            <Field label={tr('Адрес')} required>
+              <Input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder={tr('ул. Бунедкор, 12')} />
             </Field>
-            <Field label="Описание" required>
-              <Textarea required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Покрытие, освещение, размер поля..." />
+            <Field label={tr('Описание')} required>
+              <Textarea required value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('Покрытие, освещение, размер поля...')} />
             </Field>
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Цена за час (сум)" required>
+              <Field label={tr('Цена за час (сум)')} required>
                 <Input type="number" min={0} required value={pricePerHour} onChange={(e) => setPricePerHour(e.target.value)} />
               </Field>
-              <Field label="Вместимость (чел.)" required>
+              <Field label={tr('Вместимость (чел.)')} required>
                 <Input type="number" min={1} required value={capacity} onChange={(e) => setCapacity(e.target.value)} />
               </Field>
-              <Field label="Скидка (%)">
+              <Field label={tr('Скидка (%)')}>
                 <Input type="number" min={0} max={90} value={discountPercentage} onChange={(e) => setDiscountPercentage(e.target.value)} />
               </Field>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Бесплатная отмена за (часов)">
+              <Field label={tr('Бесплатная отмена за (часов)')}>
                 <Input type="number" min={0} value={freeCancellationHours} onChange={(e) => setFreeCancellationHours(e.target.value)} />
               </Field>
-              <Field label="Процент возврата (%)">
+              <Field label={tr('Процент возврата (%)')}>
                 <Input type="number" min={0} max={100} value={refundPercentage} onChange={(e) => setRefundPercentage(e.target.value)} />
               </Field>
             </div>
-            <Field label="Инфраструктура">
-              <Input value={facilities} onChange={(e) => setFacilities(e.target.value)} placeholder="Искусственный газон, крытый зал, LED-освещение" />
+            <Field label={tr('Инфраструктура')}>
+              <Input value={facilities} onChange={(e) => setFacilities(e.target.value)} placeholder={tr('Искусственный газон, крытый зал, LED-освещение')} />
             </Field>
             <CoordinatePicker
               latitude={latitude}
@@ -125,10 +126,10 @@ export function CreateStadiumPage() {
             />
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="outline" onClick={() => navigate('/owner')}>
-                Отмена
+                {tr('Отмена')}
               </Button>
               <Button type="submit" loading={create.isPending}>
-                Создать стадион
+                {tr('Создать стадион')}
               </Button>
             </div>
           </form>
@@ -145,7 +146,7 @@ export function CreateClubPage() {
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [city, setCity] = useState('Ташкент');
+  const [city, setCity] = useState(tr('Ташкент'));
   const [address, setAddress] = useState('');
   const [pricePerHour, setPricePerHour] = useState('25000');
   const [fullVenuePricePerHour, setFullVenuePricePerHour] = useState('');
@@ -175,7 +176,7 @@ export function CreateClubPage() {
         longitude,
       }),
     onSuccess: (created) => {
-      toast.success('Компьютерный клуб создан!');
+      toast.success(tr('Компьютерный клуб создан!'));
       queryClient.invalidateQueries({ queryKey: queryKeys.myStadiums });
       navigate(`/owner/venues/${created.id}`, { replace: true });
     },
@@ -183,7 +184,7 @@ export function CreateClubPage() {
 
   return (
     <Container className="max-w-3xl pb-12">
-      <PageHeader title="Новый компьютерный клуб" subtitle="Создайте клуб и затем добавьте рабочие места и игры" />
+      <PageHeader variant="compact" title={tr('Новый компьютерный клуб')} subtitle={tr('Создайте клуб и затем добавьте рабочие места и игры')} />
       <Card>
         <CardBody>
           <form
@@ -193,40 +194,40 @@ export function CreateClubPage() {
             }}
             className="space-y-4"
           >
-            <Field label="Название клуба" required>
+            <Field label={tr('Название клуба')} required>
               <Input required value={name} onChange={(e) => setName(e.target.value)} placeholder="CyberArena Pro" />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Город" required>
+              <Field label={tr('Город')} required>
                 <Input required value={city} onChange={(e) => setCity(e.target.value)} />
               </Field>
-              <Field label="Адрес" required>
+              <Field label={tr('Адрес')} required>
                 <Input required value={address} onChange={(e) => setAddress(e.target.value)} />
               </Field>
             </div>
-            <Field label="Описание" required>
-              <Textarea required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Железо, зоны, атмосфера..." />
+            <Field label={tr('Описание')} required>
+              <Textarea required value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('Железо, зоны, атмосфера...')} />
             </Field>
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Цена ПК / час (сум)" required>
+              <Field label={tr('Цена ПК / час (сум)')} required>
                 <Input type="number" min={0} required value={pricePerHour} onChange={(e) => setPricePerHour(e.target.value)} />
               </Field>
-              <Field label="Аренда всего зала / час">
+              <Field label={tr('Аренда всего зала / час')}>
                 <Input type="number" min={0} value={fullVenuePricePerHour} onChange={(e) => setFullVenuePricePerHour(e.target.value)} />
               </Field>
-              <Field label="Количество ПК" required>
+              <Field label={tr('Количество ПК')} required>
                 <Input type="number" min={1} required value={totalPCs} onChange={(e) => setTotalPCs(e.target.value)} />
               </Field>
             </div>
             <div className="flex flex-wrap gap-6">
-              <Checkbox label="Есть VIP-зона" checked={vipZoneAvailable} onChange={(e) => setVipZoneAvailable(e.target.checked)} />
-              <Checkbox label="Есть консольная зона (PS/Xbox)" checked={consoleZoneAvailable} onChange={(e) => setConsoleZoneAvailable(e.target.checked)} />
+              <Checkbox label={tr('Есть VIP-зона')} checked={vipZoneAvailable} onChange={(e) => setVipZoneAvailable(e.target.checked)} />
+              <Checkbox label={tr('Есть консольная зона (PS/Xbox)')} checked={consoleZoneAvailable} onChange={(e) => setConsoleZoneAvailable(e.target.checked)} />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Бесплатная отмена за (часов)">
+              <Field label={tr('Бесплатная отмена за (часов)')}>
                 <Input type="number" min={0} value={freeCancellationHours} onChange={(e) => setFreeCancellationHours(e.target.value)} />
               </Field>
-              <Field label="Процент возврата (%)">
+              <Field label={tr('Процент возврата (%)')}>
                 <Input type="number" min={0} max={100} value={refundPercentage} onChange={(e) => setRefundPercentage(e.target.value)} />
               </Field>
             </div>
@@ -241,10 +242,10 @@ export function CreateClubPage() {
             />
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="outline" onClick={() => navigate('/owner')}>
-                Отмена
+                {tr('Отмена')}
               </Button>
               <Button type="submit" loading={create.isPending}>
-                Создать клуб
+                {tr('Создать клуб')}
               </Button>
             </div>
           </form>

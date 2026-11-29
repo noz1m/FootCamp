@@ -3,16 +3,27 @@ import { cn } from '../lib/cn';
 import type { Label } from '../lib/labels';
 
 const tones = {
-  neutral: 'bg-ink-100 text-ink-700',
-  success: 'bg-brand-50 text-brand-700',
-  warning: 'bg-amber-50 text-amber-700',
-  danger: 'bg-red-50 text-red-700',
-  info: 'bg-sky-50 text-sky-700',
+  neutral: 'bg-[var(--status-neutral-bg)] text-[var(--status-neutral)]',
+  success: 'bg-[var(--status-success-bg)] text-[var(--status-success)]',
+  warning: 'bg-[var(--status-warning-bg)] text-[var(--status-warning)]',
+  danger: 'bg-[var(--status-danger-bg)] text-[var(--status-danger)]',
+  info: 'bg-[var(--status-info-bg)] text-[var(--status-info)]',
 };
 
-export function Badge({ tone = 'neutral', children, className }: { tone?: keyof typeof tones; children: ReactNode; className?: string }) {
+export function Badge({
+  tone = 'neutral',
+  dot,
+  children,
+  className,
+}: {
+  tone?: keyof typeof tones;
+  dot?: boolean;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <span className={cn('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', tones[tone], className)}>
+    <span className={cn('inline-flex items-center gap-1.5 rounded-[var(--radius-chip)] px-2.5 py-0.5 text-xs font-semibold', tones[tone], className)}>
+      {dot && <span className="size-1.5 rounded-full bg-current" aria-hidden />}
       {children}
     </span>
   );

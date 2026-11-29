@@ -21,14 +21,16 @@ import {
   Input,
   PageLoader,
   Spinner,
-  Stars,
   useToast,
 } from '@/shared/ui';
 import { FavoriteButton } from '@/features/shared/FavoriteButton';
 import { PhotoGallery } from '@/features/shared/PhotoGallery';
+import { VenueHero } from '@/features/shared/VenueHero';
+import { venueCover } from '@/shared/lib/photos';
 import { ReportModal } from '@/features/shared/ReportModal';
 import { ReviewSection } from '@/features/shared/ReviewSection';
 import { VenueMap } from '@/features/shared/VenueMap';
+import { tr } from '@/shared/i18n/tr';
 
 export function StadiumDetailPage() {
   const { id = '' } = useParams();
@@ -50,7 +52,7 @@ export function StadiumDetailPage() {
     enabled: Boolean(id),
   });
 
-  useDocumentTitle(stadium?.name ?? 'Площадка');
+  useDocumentTitle(stadium?.name ?? tr('Площадка'));
 
   const slotsQuery = useQuery({
     queryKey: queryKeys.slots(id, date),
@@ -119,7 +121,7 @@ export function StadiumDetailPage() {
       });
     },
     onSuccess: () => {
-      toast.success('Бронирование создано! Перейдите к оплате в разделе «Мои бронирования».');
+      toast.success(tr('Бронирование создано! Перейдите к оплате в разделе «Мои бронирования».'));
       queryClient.invalidateQueries({ queryKey: queryKeys.slots(id, date) });
       queryClient.invalidateQueries({ queryKey: ['my-bookings'] });
       navigate('/me/bookings');
@@ -136,67 +138,72 @@ export function StadiumDetailPage() {
   }
 
   return (
-    <Container className="space-y-8 py-6 pb-16">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {stadium.sportTypeName && (
-              <Badge tone="success">{sportTypeNames[stadium.sportTypeName.toLowerCase()] ?? stadium.sportTypeName}</Badge>
-            )}
-            {stadium.discountPercentage > 0 && <Badge tone="danger">Скидка {stadium.discountPercentage}%</Badge>}
-            {!stadium.isApproved && <Badge tone="warning">На модерации</Badge>}
-          </div>
-          <h1 className="text-2xl font-bold text-ink-900 sm:text-3xl">{stadium.name}</h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-ink-500">
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="size-4" />
+    <Container className="space-y-8 pt-6 pb-16">
+      <VenueHero
+        cover={venueCover(stadium)}
+        title={stadium.name}
+        eyebrow={
+          <>
+            {stadium.sportTypeName && <span className="photo-chip">{sportTypeNames[stadium.sportTypeName.toLowerCase()] ?? stadium.sportTypeName}</span>}
+            {stadium.discountPercentage > 0 && <Badge tone="danger">{tr('Скидка')}{' '}{stadium.discountPercentage}%</Badge>}
+            {!stadium.isApproved && <Badge tone="warning">{tr('На модерации')}</Badge>}
+          </>
+        }
+        facts={
+          <>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="size-4" aria-hidden />
               {stadium.city}, {stadium.address}
             </span>
+            <span className="mono inline-flex items-center gap-1.5">
+              ★ {stadium.averageRating > 0 ? stadium.averageRating.toFixed(1) : '—'}
+              <span className="font-sans opacity-75">· {tr('Отзывов: {0}', stadium.totalReviews)}</span>
+            </span>
             <span className="inline-flex items-center gap-1.5">
-              <Stars value={stadium.averageRating} />
-              <span>
-                {stadium.averageRating.toFixed(1)} ({stadium.totalReviews})
-              </span>
+              <Users className="size-4" aria-hidden />
+              {tr('До')}{' '}{stadium.capacity} {tr('чел.')}
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Users className="size-4" />
-              До {stadium.capacity} чел.
+            <span className="price-tag">
+              {formatMoney(stadium.pricePerHour)}
+              <span className="text-xs opacity-80">{tr('/ч')}</span>
             </span>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <FavoriteButton stadiumId={stadium.id} />
-          {status === 'authenticated' && (
-            <Button variant="ghost" icon={<Flag className="size-4" />} onClick={() => setReportOpen(true)}>
-              Пожаловаться
-            </Button>
-          )}
-        </div>
-      </div>
+          </>
+        }
+        actions={
+          <>
+            <FavoriteButton stadiumId={stadium.id} />
+            {status === 'authenticated' && (
+              <Button variant="ghost" icon={<Flag className="size-4" />} onClick={() => setReportOpen(true)}>
+                {tr('Пожаловаться')}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <PhotoGallery photos={stadium.photoUrls} alt={stadium.name} />
+          {stadium.photoUrls.length > 1 && <PhotoGallery photos={stadium.photoUrls} alt={stadium.name} />}
 
           <Card>
-            <CardHeader title="Описание" />
+            <CardHeader title={tr('Описание')} />
             <CardBody className="space-y-4">
-              <p className="whitespace-pre-line text-sm leading-relaxed text-ink-700">{stadium.description || 'Описание не указано.'}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-ink-700">{stadium.description || tr('Описание не указано.')}</p>
               {stadium.facilities && (
                 <div className="rounded-lg bg-ink-50 p-3 text-sm text-ink-700">
-                  <strong>Инфраструктура:</strong> {stadium.facilities}
+                  <strong>{tr('Инфраструктура:')}</strong> {stadium.facilities}
                 </div>
               )}
               <div className="flex items-center gap-2 text-xs text-ink-500">
-                <ShieldCheck className="size-4 text-brand-600" />
-                Бесплатная отмена за {stadium.freeCancellationHours} ч. до начала (возврат {stadium.refundPercentage}%)
+                <ShieldCheck className="size-4 text-accent-ink" />
+                {tr('Бесплатная отмена за')}{' '}{stadium.freeCancellationHours} {tr('ч. до начала (возврат')}{' '}{stadium.refundPercentage}%)
               </div>
             </CardBody>
           </Card>
 
           {stadium.schedules.length > 0 && (
             <Card>
-              <CardHeader title="Расписание работы" />
+              <CardHeader title={tr('Расписание работы')} />
               <CardBody>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {stadium.schedules
@@ -217,7 +224,7 @@ export function StadiumDetailPage() {
 
           {stadium.amenities.length > 0 && (
             <Card>
-              <CardHeader title="Дополнительные услуги" />
+              <CardHeader title={tr('Дополнительные услуги')} />
               <CardBody className="grid gap-2 sm:grid-cols-2">
                 {stadium.amenities.map((a) => (
                   <div key={a.id} className="flex items-center justify-between rounded-lg border border-ink-100 p-3 text-sm">
@@ -225,7 +232,7 @@ export function StadiumDetailPage() {
                       <p className="font-medium text-ink-900">{amenityTypes[a.amenityType] ?? a.amenityType}</p>
                       {a.description && <p className="text-xs text-ink-500">{a.description}</p>}
                     </div>
-                    <Badge tone="neutral">{a.additionalPrice > 0 ? `+${formatMoney(a.additionalPrice)}` : 'Бесплатно'}</Badge>
+                    <Badge tone="neutral">{a.additionalPrice > 0 ? `+${formatMoney(a.additionalPrice)}` : tr('Бесплатно')}</Badge>
                   </div>
                 ))}
               </CardBody>
@@ -236,20 +243,20 @@ export function StadiumDetailPage() {
 
           {meetingsQuery.data && meetingsQuery.data.items.length > 0 && (
             <Card>
-              <CardHeader title="Ближайшие открытые встречи на этой площадке" />
+              <CardHeader title={tr('Ближайшие открытые встречи на этой площадке')} />
               <CardBody className="divide-y divide-ink-100">
                 {meetingsQuery.data.items.map((m) => (
                   <div key={m.id} className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0">
                     <div>
-                      <Link to={`/meetings/${m.id}`} className="text-sm font-medium text-ink-900 hover:text-brand-600">
-                        {m.title || 'Встреча'}
+                      <Link to={`/meetings/${m.id}`} className="text-sm font-medium text-ink-900 hover:text-accent-ink">
+                        {m.title || tr('Встреча')}
                       </Link>
                       <p className="text-xs text-ink-500">
-                        {formatDateTime(m.matchTime)} • Игроки: {m.currentPlayers}/{m.maxPlayers}
+                        {formatDateTime(m.matchTime)} {tr('• Игроки:')}{' '}{m.currentPlayers}/{m.maxPlayers}
                       </p>
                     </div>
-                    <Link to={`/meetings/${m.id}`} className="text-xs font-medium text-brand-600 hover:underline">
-                      Подробнее →
+                    <Link to={`/meetings/${m.id}`} className="text-xs font-medium text-accent-ink hover:underline">
+                      {tr('Подробнее →')}
                     </Link>
                   </div>
                 ))}
@@ -263,11 +270,11 @@ export function StadiumDetailPage() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <Card>
             <CardHeader
-              title="Бронирование"
-              subtitle={`${formatMoney(stadium.pricePerHour)} / час`}
+              title={tr('Бронирование')}
+              subtitle={tr('{0} / час', formatMoney(stadium.pricePerHour))}
             />
             <CardBody className="space-y-4">
-              <Field label="Дата">
+              <Field label={tr('Дата')}>
                 <Input
                   type="date"
                   min={toLocalDateParam(new Date())}
@@ -283,14 +290,14 @@ export function StadiumDetailPage() {
               <div className="space-y-2">
                 <p className="flex items-center gap-1.5 text-sm font-medium text-ink-700">
                   <Clock className="size-4" />
-                  Доступные слоты
+                  {tr('Доступные слоты')}
                 </p>
                 {slotsQuery.isLoading ? (
                   <div className="flex justify-center py-6">
                     <Spinner />
                   </div>
                 ) : slots.length === 0 ? (
-                  <p className="rounded-lg bg-ink-50 p-3 text-xs text-ink-500">На выбранную дату нет доступных слотов.</p>
+                  <p className="rounded-lg bg-ink-50 p-3 text-xs text-ink-500">{tr('На выбранную дату нет доступных слотов.')}</p>
                 ) : (
                   <div className="grid grid-cols-3 gap-1.5">
                     {slots.map((slot) => {
@@ -303,13 +310,9 @@ export function StadiumDetailPage() {
                           type="button"
                           disabled={!slot.isAvailable}
                           onClick={() => toggleSlot(slot.startTime, slot.endTime)}
-                          className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
-                            !slot.isAvailable
-                              ? 'cursor-not-allowed border-ink-100 bg-ink-100 text-ink-400 line-through'
-                              : isSelected
-                                ? 'border-brand-600 bg-brand-600 text-white'
-                                : 'border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:bg-brand-50'
-                          }`}
+                          className="seat text-sm"
+                          data-state={!slot.isAvailable ? 'busy' : isSelected ? 'selected' : 'free'}
+                          aria-pressed={slot.isAvailable ? isSelected : undefined}
                         >
                           {formatTime(slot.startTime)}
                         </button>
@@ -321,7 +324,7 @@ export function StadiumDetailPage() {
 
               {stadium.amenities.length > 0 && (
                 <div className="space-y-2 border-t border-ink-100 pt-3">
-                  <p className="text-sm font-medium text-ink-700">Дополнительные опции</p>
+                  <p className="text-sm font-medium text-ink-700">{tr('Дополнительные опции')}</p>
                   {stadium.amenities.map((a) => (
                     <Checkbox
                       key={a.id}
@@ -340,24 +343,24 @@ export function StadiumDetailPage() {
                   <div className="flex items-center justify-between text-ink-600">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="size-4" />
-                      Время
+                      {tr('Время')}
                     </span>
                     <span className="font-medium text-ink-900">
                       {formatTime(selectedStart)} – {formatTime(selectedEnd)}
                     </span>
                   </div>
                   <div className="flex justify-between text-ink-600">
-                    <span>Аренда ({selectedSlots.length} ч.)</span>
+                    <span>{tr('Аренда (')}{selectedSlots.length} {tr('ч.)')}</span>
                     <span>{formatMoney(basePrice)}</span>
                   </div>
                   {amenitiesPrice > 0 && (
                     <div className="flex justify-between text-ink-600">
-                      <span>Доп. услуги</span>
+                      <span>{tr('Доп. услуги')}</span>
                       <span>{formatMoney(amenitiesPrice)}</span>
                     </div>
                   )}
                   <div className="flex justify-between border-t border-ink-200 pt-2 text-base font-bold text-ink-900">
-                    <span>Итого</span>
+                    <span>{tr('Итого')}</span>
                     <span>{formatMoney(totalPrice)}</span>
                   </div>
                   <div className="flex gap-2 pt-1">
@@ -368,7 +371,7 @@ export function StadiumDetailPage() {
                         prepaymentMode === 'full' ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600'
                       }`}
                     >
-                      Полная оплата
+                      {tr('Полная оплата')}
                     </button>
                     <button
                       type="button"
@@ -377,7 +380,7 @@ export function StadiumDetailPage() {
                         prepaymentMode === 'half' ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600'
                       }`}
                     >
-                      Предоплата 50%
+                      {tr('Предоплата 50%')}
                     </button>
                   </div>
                 </div>
@@ -396,14 +399,14 @@ export function StadiumDetailPage() {
                   bookMutation.mutate();
                 }}
               >
-                {selectedSlots.length > 0 ? `Забронировать (${formatMoney(prepaymentAmount)})` : 'Выберите время'}
+                {selectedSlots.length > 0 ? tr('Забронировать ({0})', formatMoney(prepaymentAmount)) : tr('Выберите время')}
               </Button>
             </CardBody>
           </Card>
         </div>
       </div>
 
-      <ReportModal open={reportOpen} onClose={() => setReportOpen(false)} entityType="stadium" entityId={stadium.id} title="Пожаловаться на площадку" />
+      <ReportModal open={reportOpen} onClose={() => setReportOpen(false)} entityType="stadium" entityId={stadium.id} title={tr('Пожаловаться на площадку')} />
     </Container>
   );
 }

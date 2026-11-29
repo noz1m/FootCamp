@@ -7,28 +7,51 @@ import { authApi, ApiError } from '@/shared/api';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { safeInternalPath } from '@/shared/lib/url';
-import { Button, Card, CardBody, Container, Field, InlineError, Input, Select, useToast } from '@/shared/ui';
+import { Button, Container, Field, InlineError, Input, Select, useToast } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
+import { themePhoto } from '@/shared/lib/photos';
+import { universeOf } from '@/shared/theme/theme';
+import { useRouteTheme } from '@/shared/theme/useRouteTheme';
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   useDocumentTitle(title);
+  const theme = useRouteTheme();
+  const sport = universeOf(theme) === 'sport';
   return (
-    <Container className="flex min-h-[75vh] items-center justify-center py-10">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-ink-900">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-ink-500">{subtitle}</p>}
+    <Container className="py-8 lg:py-12">
+      <div className="card grid overflow-hidden lg:min-h-[620px] lg:grid-cols-2">
+        {/* фото-панель в цветах hero текущей темы */}
+        <div className="page-banner !m-0 hidden !min-h-0 !rounded-none !border-0 ![clip-path:none] lg:flex">
+          <img src={themePhoto(theme)} alt="" aria-hidden className="page-banner-img" />
+          <div className="relative max-w-md">
+            <p className="label mb-4 text-hero-accent">StadiumHub</p>
+            <p className="display text-[clamp(40px,4vw,60px)] leading-[0.95]">
+              {sport ? tr('Играй чаще. Бронируй быстрее.') : tr('Твой ПК уже ждёт.')}
+            </p>
+            <ul className="mt-6 space-y-2 text-[15px] opacity-90">
+              <li>✓ {sport ? tr('Свободные слоты на сегодня — в один клик') : tr('Выбор конкретного места на схеме зала')}</li>
+              <li>✓ {tr('Онлайн-оплата и бесплатная отмена')}</li>
+              <li>✓ {sport ? tr('Открытые встречи и команды рядом') : tr('Лобби 5×5, турниры и ELO-рейтинг')}</li>
+            </ul>
+          </div>
         </div>
-        <Card>
-          <CardBody>{children}</CardBody>
-        </Card>
+        <div className="flex items-center justify-center px-5 py-10 sm:px-10">
+          <div className="w-full max-w-md space-y-6">
+            <div>
+              <h1 className="display page-title text-ink">{title}</h1>
+              {subtitle && <p className="mt-3 text-[15px] text-muted">{subtitle}</p>}
+            </div>
+            {children}
+          </div>
+        </div>
       </div>
     </Container>
   );
 }
 
 const loginSchema = z.object({
-  email: z.string().email('Введите корректный email'),
-  password: z.string().min(1, 'Введите пароль'),
+  email: z.string().email(tr('Введите корректный email')),
+  password: z.string().min(1, tr('Введите пароль')),
 });
 
 export function LoginPage() {
@@ -53,27 +76,27 @@ export function LoginPage() {
   });
 
   return (
-    <AuthShell title="Вход в StadiumHub" subtitle="Войдите, чтобы бронировать площадки и участвовать во встречах">
+    <AuthShell title={tr('Вход в StadiumHub')} subtitle={tr('Войдите, чтобы бронировать площадки и участвовать во встречах')}>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <InlineError error={serverError} />
         <Field label="Email" required error={form.formState.errors.email?.message}>
           <Input type="email" autoComplete="email" placeholder="you@example.com" {...form.register('email')} />
         </Field>
-        <Field label="Пароль" required error={form.formState.errors.password?.message}>
+        <Field label={tr('Пароль')} required error={form.formState.errors.password?.message}>
           <Input type="password" autoComplete="current-password" {...form.register('password')} />
         </Field>
         <div className="flex justify-end">
-          <Link to="/forgot-password" className="text-xs font-medium text-brand-600 hover:underline">
-            Забыли пароль?
+          <Link to="/forgot-password" className="text-xs font-medium text-accent-ink hover:underline">
+            {tr('Забыли пароль?')}
           </Link>
         </div>
         <Button type="submit" className="w-full" loading={form.formState.isSubmitting}>
-          Войти
+          {tr('Войти')}
         </Button>
         <p className="text-center text-sm text-ink-500">
-          Нет аккаунта?{' '}
-          <Link to="/register" className="font-medium text-brand-600 hover:underline">
-            Зарегистрироваться
+          {tr('Нет аккаунта?')}{' '}
+          <Link to="/register" className="font-medium text-accent-ink hover:underline">
+            {tr('Зарегистрироваться')}
           </Link>
         </p>
       </form>
@@ -82,10 +105,10 @@ export function LoginPage() {
 }
 
 const registerSchema = z.object({
-  fullName: z.string().min(2, 'Минимум 2 символа').max(100),
-  email: z.string().email('Введите корректный email'),
-  phoneNumber: z.string().min(7, 'Введите номер телефона'),
-  password: z.string().min(6, 'Минимум 6 символов'),
+  fullName: z.string().min(2, tr('Минимум 2 символа')).max(100),
+  email: z.string().email(tr('Введите корректный email')),
+  phoneNumber: z.string().min(7, tr('Введите номер телефона')),
+  password: z.string().min(6, tr('Минимум 6 символов')),
   role: z.enum(['User', 'Manager']),
 });
 
@@ -103,7 +126,7 @@ export function RegisterPage() {
     setServerError(null);
     try {
       await authApi.register(values);
-      toast.success('Регистрация прошла успешно! Подтвердите email или войдите.');
+      toast.success(tr('Регистрация прошла успешно! Подтвердите email или войдите.'));
       navigate(`/login`, { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
@@ -118,34 +141,34 @@ export function RegisterPage() {
   });
 
   return (
-    <AuthShell title="Регистрация" subtitle="Создайте аккаунт игрока или владельца площадки">
+    <AuthShell title={tr('Регистрация')} subtitle={tr('Создайте аккаунт игрока или владельца площадки')}>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <InlineError error={serverError} />
-        <Field label="Имя и фамилия" required error={form.formState.errors.fullName?.message}>
-          <Input autoComplete="name" placeholder="Иван Иванов" {...form.register('fullName')} />
+        <Field label={tr('Имя и фамилия')} required error={form.formState.errors.fullName?.message}>
+          <Input autoComplete="name" placeholder={tr('Иван Иванов')} {...form.register('fullName')} />
         </Field>
         <Field label="Email" required error={form.formState.errors.email?.message}>
           <Input type="email" autoComplete="email" placeholder="you@example.com" {...form.register('email')} />
         </Field>
-        <Field label="Телефон" required error={form.formState.errors.phoneNumber?.message}>
+        <Field label={tr('Телефон')} required error={form.formState.errors.phoneNumber?.message}>
           <Input type="tel" autoComplete="tel" placeholder="+998 90 123 45 67" {...form.register('phoneNumber')} />
         </Field>
-        <Field label="Роль" required error={form.formState.errors.role?.message}>
+        <Field label={tr('Роль')} required error={form.formState.errors.role?.message}>
           <Select {...form.register('role')}>
-            <option value="User">Пользователь (бронирование и игры)</option>
-            <option value="Manager">Владелец стадиона / компьютерного клуба</option>
+            <option value="User">{tr('Пользователь (бронирование и игры)')}</option>
+            <option value="Manager">{tr('Владелец стадиона / компьютерного клуба')}</option>
           </Select>
         </Field>
-        <Field label="Пароль" required hint="Минимум 6 символов, заглавная буква и цифра" error={form.formState.errors.password?.message}>
+        <Field label={tr('Пароль')} required hint={tr('Минимум 6 символов, заглавная буква и цифра')} error={form.formState.errors.password?.message}>
           <Input type="password" autoComplete="new-password" {...form.register('password')} />
         </Field>
         <Button type="submit" className="w-full" loading={form.formState.isSubmitting}>
-          Создать аккаунт
+          {tr('Создать аккаунт')}
         </Button>
         <p className="text-center text-sm text-ink-500">
-          Уже есть аккаунт?{' '}
-          <Link to="/login" className="font-medium text-brand-600 hover:underline">
-            Войти
+          {tr('Уже есть аккаунт?')}{' '}
+          <Link to="/login" className="font-medium text-accent-ink hover:underline">
+            {tr('Войти')}
           </Link>
         </p>
       </form>
@@ -174,14 +197,14 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <AuthShell title="Восстановление пароля" subtitle="Мы отправим инструкции на указанный email">
+    <AuthShell title={tr('Восстановление пароля')} subtitle={tr('Мы отправим инструкции на указанный email')}>
       {sent ? (
         <div className="space-y-4 text-center">
           <p className="text-sm text-ink-700">
-            Если аккаунт с адресом <strong>{email}</strong> существует, мы отправили письмо с кодом для сброса пароля.
+            {tr('Если аккаунт с адресом')}{' '}<strong>{email}</strong> {tr('существует, мы отправили письмо с кодом для сброса пароля.')}
           </p>
-          <Link to={`/reset-password?email=${encodeURIComponent(email)}`} className="block text-sm font-medium text-brand-600 hover:underline">
-            Ввести код и задать новый пароль →
+          <Link to={`/reset-password?email=${encodeURIComponent(email)}`} className="block text-sm font-medium text-accent-ink hover:underline">
+            {tr('Ввести код и задать новый пароль →')}
           </Link>
         </div>
       ) : (
@@ -191,11 +214,11 @@ export function ForgotPasswordPage() {
             <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
           </Field>
           <Button type="submit" className="w-full" loading={loading}>
-            Отправить письмо
+            {tr('Отправить письмо')}
           </Button>
           <p className="text-center text-sm">
-            <Link to="/login" className="text-brand-600 hover:underline">
-              Вернуться ко входу
+            <Link to="/login" className="text-accent-ink hover:underline">
+              {tr('Вернуться ко входу')}
             </Link>
           </p>
         </form>
@@ -205,9 +228,9 @@ export function ForgotPasswordPage() {
 }
 
 const resetSchema = z.object({
-  email: z.string().email('Введите корректный email'),
-  token: z.string().min(1, 'Введите токен из письма'),
-  newPassword: z.string().min(6, 'Минимум 6 символов'),
+  email: z.string().email(tr('Введите корректный email')),
+  token: z.string().min(1, tr('Введите токен из письма')),
+  newPassword: z.string().min(6, tr('Минимум 6 символов')),
 });
 
 export function ResetPasswordPage() {
@@ -229,7 +252,7 @@ export function ResetPasswordPage() {
     setServerError(null);
     try {
       await authApi.resetPassword(values);
-      toast.success('Пароль успешно изменён');
+      toast.success(tr('Пароль успешно изменён'));
       navigate('/login', { replace: true });
     } catch (err) {
       setServerError(err);
@@ -237,20 +260,20 @@ export function ResetPasswordPage() {
   });
 
   return (
-    <AuthShell title="Новый пароль">
+    <AuthShell title={tr('Новый пароль')}>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <InlineError error={serverError} />
         <Field label="Email" required error={form.formState.errors.email?.message}>
           <Input type="email" {...form.register('email')} />
         </Field>
-        <Field label="Токен из письма" required error={form.formState.errors.token?.message}>
+        <Field label={tr('Токен из письма')} required error={form.formState.errors.token?.message}>
           <Input {...form.register('token')} />
         </Field>
-        <Field label="Новый пароль" required error={form.formState.errors.newPassword?.message}>
+        <Field label={tr('Новый пароль')} required error={form.formState.errors.newPassword?.message}>
           <Input type="password" autoComplete="new-password" {...form.register('newPassword')} />
         </Field>
         <Button type="submit" className="w-full" loading={form.formState.isSubmitting}>
-          Сохранить пароль
+          {tr('Сохранить пароль')}
         </Button>
       </form>
     </AuthShell>
@@ -273,7 +296,7 @@ export function ConfirmEmailPage() {
     setLoading(true);
     try {
       await authApi.confirmEmail({ email: email.trim(), token: token.trim() });
-      toast.success('Email подтверждён! Теперь можно войти.');
+      toast.success(tr('Email подтверждён! Теперь можно войти.'));
       navigate('/login', { replace: true });
     } catch (err) {
       setError(err);
@@ -287,7 +310,7 @@ export function ConfirmEmailPage() {
     setResending(true);
     try {
       await authApi.resendConfirmation(email.trim());
-      toast.success('Письмо с подтверждением отправлено повторно');
+      toast.success(tr('Письмо с подтверждением отправлено повторно'));
     } catch (err) {
       toast.error(err);
     } finally {
@@ -296,20 +319,20 @@ export function ConfirmEmailPage() {
   };
 
   return (
-    <AuthShell title="Подтверждение email">
+    <AuthShell title={tr('Подтверждение email')}>
       <form onSubmit={onConfirm} className="space-y-4">
         <InlineError error={error} />
         <Field label="Email" required>
           <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
-        <Field label="Код подтверждения" required>
+        <Field label={tr('Код подтверждения')} required>
           <Input required value={token} onChange={(e) => setToken(e.target.value)} />
         </Field>
         <Button type="submit" className="w-full" loading={loading}>
-          Подтвердить
+          {tr('Подтвердить')}
         </Button>
         <Button type="button" variant="outline" className="w-full" loading={resending} onClick={onResend}>
-          Отправить письмо повторно
+          {tr('Отправить письмо повторно')}
         </Button>
       </form>
     </AuthShell>

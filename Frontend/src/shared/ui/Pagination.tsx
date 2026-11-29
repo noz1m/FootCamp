@@ -22,7 +22,7 @@ function pages(current: number, total: number): (number | '…')[] {
 
 export function Pagination({ page, totalPages, onChange, className }: PaginationProps) {
   if (totalPages <= 1) return null;
-  const item = 'flex size-9 items-center justify-center rounded-lg text-sm';
+  const item = 'flex size-9 items-center justify-center rounded-xl text-sm font-semibold cursor-pointer transition-colors';
   return (
     <nav aria-label="Страницы" className={cn('flex items-center justify-center gap-1', className)}>
       <button type="button" className={cn(item, 'hover:bg-ink-100 disabled:opacity-40')} disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Предыдущая страница">
@@ -39,7 +39,7 @@ export function Pagination({ page, totalPages, onChange, className }: Pagination
             key={p}
             onClick={() => onChange(p)}
             aria-current={p === page ? 'page' : undefined}
-            className={cn(item, p === page ? 'bg-brand-600 font-medium text-white' : 'text-ink-700 hover:bg-ink-100')}
+            className={cn(item, p === page ? 'bg-[#3DDC84] text-[#07090C]' : 'text-ink-700 hover:bg-ink-100')}
           >
             {p}
           </button>

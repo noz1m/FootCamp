@@ -29,6 +29,8 @@ import { getAccessToken } from '@/shared/auth/session';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDateTime, formatMoney, formatTime } from '@/shared/lib/format';
+import { photoKindOf, placeholderPhoto } from '@/shared/lib/photos';
+import { VenueHero } from '@/features/shared/VenueHero';
 import {
   bracketFormats,
   labelOf,
@@ -58,6 +60,7 @@ import {
   useConfirm,
   useToast,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function MeetingDetailPage() {
   const { id = '' } = useParams();
@@ -79,7 +82,7 @@ export function MeetingDetailPage() {
     enabled: Boolean(id),
   });
 
-  useDocumentTitle(meeting?.title ?? 'Встреча');
+  useDocumentTitle(meeting?.title ?? tr('Встреча'));
 
   const isCreator = Boolean(user && meeting && (meeting.creatorId === user.id || hasRole('Admin')));
   const isParticipant = Boolean(
@@ -98,7 +101,7 @@ export function MeetingDetailPage() {
   const joinMutation = useMutation({
     mutationFn: () => (meeting?.gameId ? cybersportApi.join(id) : meetingsApi.requestToJoin(id)),
     onSuccess: () => {
-      toast.success('Заявка отправлена!');
+      toast.success(tr('Заявка отправлена!'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(id) });
     },
   });
@@ -106,7 +109,7 @@ export function MeetingDetailPage() {
   const cancelMutation = useMutation({
     mutationFn: () => meetingsApi.cancel(id),
     onSuccess: () => {
-      toast.success('Встреча отменена');
+      toast.success(tr('Встреча отменена'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(id) });
     },
   });
@@ -114,7 +117,7 @@ export function MeetingDetailPage() {
   const approveReq = useMutation({
     mutationFn: (reqId: string) => meetingsApi.approveRequest(reqId),
     onSuccess: () => {
-      toast.success('Участник принят');
+      toast.success(tr('Участник принят'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(id) });
     },
   });
@@ -122,7 +125,7 @@ export function MeetingDetailPage() {
   const rejectReq = useMutation({
     mutationFn: (reqId: string) => meetingsApi.rejectRequest(reqId),
     onSuccess: () => {
-      toast.info('Заявка отклонена');
+      toast.info(tr('Заявка отклонена'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(id) });
     },
   });
@@ -131,7 +134,7 @@ export function MeetingDetailPage() {
     mutationFn: ({ participantId, role, team }: { participantId: string; role?: string | null; team?: number | null }) =>
       meetingsApi.setParticipantRole(id, participantId, { role, team }),
     onSuccess: () => {
-      toast.success('Роль участника обновлена');
+      toast.success(tr('Роль участника обновлена'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(id) });
     },
   });
@@ -148,34 +151,49 @@ export function MeetingDetailPage() {
   const tournament = tournamentQuery.data;
 
   return (
-    <Container className="space-y-6 py-6 pb-16">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
+    <Container className="space-y-6 pt-6 pb-16">
+      <VenueHero
+        cover={{
+          src: placeholderPhoto(
+            photoKindOf({ gameName: meeting.gameName, sportTypeName: meeting.sportTypeName, venueType: meeting.gameName ? 'computer_club' : 'stadium' }),
+            meeting.stadiumId,
+          ),
+          sample: false,
+        }}
+        title={meeting.title || meeting.stadiumName}
+        eyebrow={
+          <>
             <StatusBadge label={labelOf(meetingStatus, meeting.status)} />
-            {meeting.gameName && <Badge tone="info">{meeting.gameName}</Badge>}
-            {meeting.tournamentFormat && <Badge tone="neutral">{tournamentFormats[meeting.tournamentFormat] ?? meeting.tournamentFormat}</Badge>}
-            {meeting.skillLevel && <Badge tone="warning">{skillLevels[meeting.skillLevel] ?? meeting.skillLevel}</Badge>}
-            <Badge tone="neutral">{meeting.isPublic ? 'Публичная' : 'Приватная'}</Badge>
-          </div>
-          <h1 className="text-2xl font-bold text-ink-900 sm:text-3xl">{meeting.title || meeting.stadiumName}</h1>
-          <div className="flex flex-wrap gap-4 text-sm text-ink-500">
+            {meeting.gameName && <span className="photo-chip">{meeting.gameName}</span>}
+            {meeting.tournamentFormat && <span className="photo-chip">{tournamentFormats[meeting.tournamentFormat] ?? meeting.tournamentFormat}</span>}
+            {meeting.skillLevel && <span className="photo-chip">{skillLevels[meeting.skillLevel] ?? meeting.skillLevel}</span>}
+            <span className="photo-chip">{meeting.isPublic ? tr('Публичная') : tr('Приватная')}</span>
+          </>
+        }
+        facts={
+          <>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-4" />
+              <MapPin className="size-4" aria-hidden />
               {meeting.stadiumName}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="size-4" />
+              <Calendar className="size-4" aria-hidden />
               {formatDateTime(meeting.matchTime)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Users className="size-4" />
-              {meeting.currentPlayers} / {meeting.maxPlayers} игроков
+              <Users className="size-4" aria-hidden />
+              {meeting.currentPlayers} / {meeting.maxPlayers} {tr('игроков')}
             </span>
-            {meeting.pricePerPlayer > 0 && <span>Взнос: {formatMoney(meeting.pricePerPlayer)}</span>}
-          </div>
-        </div>
+            {meeting.pricePerPlayer > 0 && (
+              <span className="price-tag">
+                {tr('Взнос:')} {formatMoney(meeting.pricePerPlayer)}
+              </span>
+            )}
+          </>
+        }
+      />
 
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex flex-wrap gap-2">
           {!isParticipant && meeting.status === 'open' && (
             <Button
@@ -188,30 +206,30 @@ export function MeetingDetailPage() {
                 joinMutation.mutate();
               }}
             >
-              Присоединиться
+              {tr('Присоединиться')}
             </Button>
           )}
           {isCreator && meeting.status !== 'cancelled' && (
             <>
               <Button variant="secondary" icon={<UserPlus className="size-4" />} onClick={() => setInviteOpen(true)}>
-                Пригласить
+                {tr('Пригласить')}
               </Button>
               <Button variant="outline" icon={<Video className="size-4" />} onClick={() => setStreamOpen(true)}>
-                Трансляция
+                {tr('Трансляция')}
               </Button>
               {!tournament && (
                 <Button variant="outline" icon={<Trophy className="size-4" />} onClick={() => setTournamentOpen(true)}>
-                  Создать турнир
+                  {tr('Создать турнир')}
                 </Button>
               )}
               <Button
                 variant="danger"
                 onClick={async () => {
-                  const ok = await confirm({ title: 'Отменить встречу?', danger: true, confirmText: 'Отменить встречу' });
+                  const ok = await confirm({ title: tr('Отменить встречу?'), danger: true, confirmText: tr('Отменить встречу') });
                   if (ok) cancelMutation.mutate();
                 }}
               >
-                Отменить
+                {tr('Отменить')}
               </Button>
             </>
           )}
@@ -223,19 +241,19 @@ export function MeetingDetailPage() {
           <CardBody className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div className="flex items-center gap-2 text-sm font-medium text-brand-800">
               <Video className="size-4" />
-              Прямая трансляция встречи доступна онлайн
+              {tr('Прямая трансляция встречи доступна онлайн')}
             </div>
             <div className="flex gap-2">
               <a
                 href={meeting.streamUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700"
+                className="btn btn-primary btn-sm"
               >
-                Смотреть стрим <ExternalLink className="size-3.5" />
+                {tr('Смотреть стрим')}{' '}<ExternalLink className="size-3.5" />
               </a>
               <Button size="sm" variant="outline" icon={<QrCode className="size-4" />} onClick={() => setQrOpen(true)}>
-                QR-код
+                {tr('QR-код')}
               </Button>
             </div>
           </CardBody>
@@ -246,7 +264,7 @@ export function MeetingDetailPage() {
         <div className="space-y-6 lg:col-span-2">
           {meeting.description && (
             <Card>
-              <CardHeader title="Описание встречи" />
+              <CardHeader title={tr('Описание встречи')} />
               <CardBody>
                 <p className="whitespace-pre-line text-sm text-ink-700">{meeting.description}</p>
               </CardBody>
@@ -255,22 +273,22 @@ export function MeetingDetailPage() {
 
           {/* Участники */}
           <Card>
-            <CardHeader title={`Участники (${meeting.participants.length})`} subtitle={`Организатор: ${meeting.creatorFullName}`} />
+            <CardHeader title={tr('Участники ({0})', meeting.participants.length)} subtitle={tr('Организатор: {0}', meeting.creatorFullName)} />
             <CardBody className="divide-y divide-ink-100">
               {meeting.participants.length === 0 ? (
-                <p className="text-sm text-ink-500">Пока нет участников.</p>
+                <p className="text-sm text-ink-500">{tr('Пока нет участников.')}</p>
               ) : (
                 meeting.participants.map((p) => (
                   <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                     <div className="flex items-center gap-3">
                       <Avatar name={p.userFullName} url={p.userAvatarUrl} size="sm" />
                       <div>
-                        <Link to={`/players/${p.userId}`} className="text-sm font-medium text-ink-900 hover:text-brand-600">
+                        <Link to={`/players/${p.userId}`} className="text-sm font-medium text-ink-900 hover:text-accent-ink">
                           {p.userFullName}
                         </Link>
                         <div className="mt-0.5 flex flex-wrap gap-1.5">
                           <StatusBadge label={labelOf(requestStatus, p.status)} />
-                          {p.team && <Badge tone="info">Команда {p.team}</Badge>}
+                          {p.team && <Badge tone="info">{tr('Команда')}{' '}{p.team}</Badge>}
                           {p.role && <Badge tone="neutral">{p.role}</Badge>}
                         </div>
                       </div>
@@ -280,17 +298,17 @@ export function MeetingDetailPage() {
                       {isCreator && p.status === 'pending' && (
                         <>
                           <Button size="sm" icon={<Check className="size-4" />} onClick={() => approveReq.mutate(p.id)}>
-                            Принять
+                            {tr('Принять')}
                           </Button>
                           <Button size="sm" variant="outline" icon={<X className="size-4" />} onClick={() => rejectReq.mutate(p.id)}>
-                            Отклонить
+                            {tr('Отклонить')}
                           </Button>
                         </>
                       )}
                       {isCreator && (p.status === 'approved' || p.status === 'accepted') && (
                         <>
                           <Select
-                            aria-label="Команда"
+                            aria-label={tr('Команда')}
                             className="h-8 w-28 text-xs"
                             value={p.team ? String(p.team) : ''}
                             onChange={(e) =>
@@ -301,12 +319,12 @@ export function MeetingDetailPage() {
                               })
                             }
                           >
-                            <option value="">Без ком.</option>
-                            <option value="1">Команда 1</option>
-                            <option value="2">Команда 2</option>
+                            <option value="">{tr('Без ком.')}</option>
+                            <option value="1">{tr('Команда 1')}</option>
+                            <option value="2">{tr('Команда 2')}</option>
                           </Select>
                           <Select
-                            aria-label="Роль участника"
+                            aria-label={tr('Роль участника')}
                             className="h-8 w-28 text-xs"
                             value={p.role ?? ''}
                             onChange={(e) =>
@@ -317,7 +335,7 @@ export function MeetingDetailPage() {
                               })
                             }
                           >
-                            <option value="">Роль</option>
+                            <option value="">{tr('Роль')}</option>
                             <option value="Captain">Captain</option>
                             <option value="IGL">IGL</option>
                             <option value="Entry">Entry</option>
@@ -344,7 +362,7 @@ export function MeetingDetailPage() {
                     {tournament.name}
                   </span>
                 }
-                subtitle={`${bracketFormats[tournament.format] ?? tournament.format}${tournament.winnerFullName ? ` • Победитель: ${tournament.winnerFullName}` : ''}`}
+                subtitle={`${bracketFormats[tournament.format] ?? tournament.format}${tournament.winnerFullName ? tr(' • Победитель: {0}', tournament.winnerFullName) : ''}`}
                 action={<StatusBadge label={labelOf(tournamentStatus, tournament.status)} />}
               />
               <CardBody className="space-y-6">
@@ -353,11 +371,11 @@ export function MeetingDetailPage() {
                     <div key={tm.id} className="rounded-xl border border-ink-200 p-3 text-sm">
                       <div className="mb-2 flex items-center justify-between text-xs text-ink-500">
                         <span>
-                          Раунд {tm.round} ({tm.bracket})
+                          {tr('Раунд')}{' '}{tm.round} ({tm.bracket})
                         </span>
                         {isCreator && tm.player1Id && tm.player2Id && tm.status !== 'completed' && (
                           <Button size="sm" variant="ghost" onClick={() => setScoringMatch(tm)}>
-                            Записать счёт
+                            {tr('Записать счёт')}
                           </Button>
                         )}
                       </div>
@@ -385,15 +403,15 @@ export function MeetingDetailPage() {
 
                 {tournament.standings.length > 0 && (
                   <div>
-                    <h3 className="mb-2 text-sm font-semibold text-ink-900">Таблица лидеров турнира</h3>
+                    <h3 className="mb-2 text-sm font-semibold text-ink-900">{tr('Таблица лидеров турнира')}</h3>
                     <div className="overflow-x-auto rounded-lg border border-ink-100">
                       <table className="w-full text-left text-xs">
                         <thead className="bg-ink-50 text-ink-500">
                           <tr>
                             <th className="px-3 py-2">#</th>
-                            <th className="px-3 py-2">Игрок</th>
-                            <th className="px-3 py-2">Матчи</th>
-                            <th className="px-3 py-2">Победы</th>
+                            <th className="px-3 py-2">{tr('Игрок')}</th>
+                            <th className="px-3 py-2">{tr('Матчи')}</th>
+                            <th className="px-3 py-2">{tr('Победы')}</th>
                             <th className="px-3 py-2">Win Rate</th>
                           </tr>
                         </thead>
@@ -402,7 +420,7 @@ export function MeetingDetailPage() {
                             <tr key={s.userId}>
                               <td className="px-3 py-2 font-semibold">{s.rank}</td>
                               <td className="px-3 py-2">
-                                <Link to={`/players/${s.userId}`} className="font-medium hover:text-brand-600">
+                                <Link to={`/players/${s.userId}`} className="font-medium hover:text-accent-ink">
                                   {s.fullName}
                                 </Link>
                               </td>
@@ -427,9 +445,9 @@ export function MeetingDetailPage() {
             <MeetingChatCard meetingId={id} />
           ) : (
             <Card>
-              <CardHeader title="Чат участников" />
+              <CardHeader title={tr('Чат участников')} />
               <CardBody>
-                <p className="text-sm text-ink-500">Чат доступен только подтверждённым участникам встречи.</p>
+                <p className="text-sm text-ink-500">{tr('Чат доступен только подтверждённым участникам встречи.')}</p>
               </CardBody>
             </Card>
           )}
@@ -439,7 +457,7 @@ export function MeetingDetailPage() {
       {inviteOpen && <InviteModal meetingId={id} onClose={() => setInviteOpen(false)} />}
       {streamOpen && <StreamModal meetingId={id} currentUrl={meeting.streamUrl} onClose={() => setStreamOpen(false)} />}
       {qrOpen && <StreamQrModal meetingId={id} onClose={() => setQrOpen(false)} />}
-      {tournamentOpen && <CreateTournamentModal meetingId={id} defaultName={meeting.title ?? 'Турнир'} onClose={() => setTournamentOpen(false)} />}
+      {tournamentOpen && <CreateTournamentModal meetingId={id} defaultName={meeting.title ?? tr('Турнир')} onClose={() => setTournamentOpen(false)} />}
       {scoringMatch && <RecordScoreModal match={scoringMatch} meetingId={id} onClose={() => setScoringMatch(null)} />}
     </Container>
   );
@@ -466,8 +484,9 @@ function MeetingChatCard({ meetingId }: { meetingId: string }) {
   useEffect(() => {
     const token = getAccessToken();
     if (!token) return;
+    const hubUrl = (import.meta.env.VITE_HUB_URL as string | undefined) || '/hubs/meeting-chat';
     const connection = new HubConnectionBuilder()
-      .withUrl('/hubs/meeting-chat', { accessTokenFactory: () => getAccessToken() ?? '' })
+      .withUrl(hubUrl, { accessTokenFactory: () => getAccessToken() ?? '' })
       .withAutomaticReconnect()
       .configureLogging(LogLevel.Warning)
       .build();
@@ -519,8 +538,8 @@ function MeetingChatCard({ meetingId }: { meetingId: string }) {
   return (
     <Card className="flex h-[520px] flex-col">
       <CardHeader
-        title="Чат участников"
-        action={<Badge tone={connected ? 'success' : 'neutral'}>{connected ? 'Live' : 'Офлайн'}</Badge>}
+        title={tr('Чат участников')}
+        action={<Badge tone={connected ? 'success' : 'neutral'}>{connected ? 'Live' : tr('Офлайн')}</Badge>}
       />
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
         {historyQuery.isLoading ? (
@@ -528,20 +547,20 @@ function MeetingChatCard({ meetingId }: { meetingId: string }) {
             <Spinner />
           </div>
         ) : messages.length === 0 ? (
-          <p className="text-center text-xs text-ink-500">Сообщений пока нет. Напишите первым!</p>
+          <p className="text-center text-xs text-ink-500">{tr('Сообщений пока нет. Напишите первым!')}</p>
         ) : (
           messages.map((m) => {
             const mine = user?.id === m.userId;
             return (
               <div key={m.id} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-900'}`}>
+                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-primary text-on-primary' : 'bg-ink-100 text-ink-900'}`}>
                   {!mine && <p className="mb-0.5 text-[11px] font-semibold opacity-75">{m.userFullName}</p>}
                   <p className="break-words">{m.text}</p>
                 </div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-ink-400">
                   <span>{formatTime(m.createdAt)}</span>
                   {(mine || hasRole('Admin')) && (
-                    <button type="button" onClick={() => deleteMutation.mutate(m.id)} aria-label="Удалить сообщение" className="hover:text-red-600">
+                    <button type="button" onClick={() => deleteMutation.mutate(m.id)} aria-label={tr('Удалить сообщение')} className="hover:text-red-600">
                       <Trash2 className="size-3" />
                     </button>
                   )}
@@ -559,8 +578,8 @@ function MeetingChatCard({ meetingId }: { meetingId: string }) {
         }}
         className="flex gap-2 border-t border-ink-100 p-3"
       >
-        <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="Сообщение..." />
-        <Button type="submit" size="sm" loading={sendMutation.isPending} disabled={!text.trim()} aria-label="Отправить">
+        <Input value={text} onChange={(e) => setText(e.target.value)} placeholder={tr('Сообщение...')} />
+        <Button type="submit" size="sm" loading={sendMutation.isPending} disabled={!text.trim()} aria-label={tr('Отправить')}>
           <Send className="size-4" />
         </Button>
       </form>
@@ -584,18 +603,18 @@ function InviteModal({ meetingId, onClose }: { meetingId: string; onClose: () =>
   const invite = useMutation({
     mutationFn: (dto: { email?: string; userId?: string }) => meetingsApi.invite(meetingId, dto),
     onSuccess: () => {
-      toast.success('Приглашение отправлено');
+      toast.success(tr('Приглашение отправлено'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(meetingId) });
       setEmail('');
     },
   });
 
   return (
-    <Modal open onClose={onClose} title="Пригласить игроков">
+    <Modal open onClose={onClose} title={tr('Пригласить игроков')}>
       <div className="space-y-5">
         <div className="space-y-2">
-          <Field label="Поиск пользователя по имени">
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Введите минимум 2 символа..." />
+          <Field label={tr('Поиск пользователя по имени')}>
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr('Введите минимум 2 символа...')} />
           </Field>
           {searchQuery.data && searchQuery.data.length > 0 && (
             <div className="divide-y divide-ink-100 rounded-lg border border-ink-100">
@@ -606,7 +625,7 @@ function InviteModal({ meetingId, onClose }: { meetingId: string; onClose: () =>
                     <span className="text-sm font-medium text-ink-900">{u.fullName}</span>
                   </div>
                   <Button size="sm" variant="secondary" loading={invite.isPending} onClick={() => invite.mutate({ userId: u.id })}>
-                    Пригласить
+                    {tr('Пригласить')}
                   </Button>
                 </div>
               ))}
@@ -615,11 +634,11 @@ function InviteModal({ meetingId, onClose }: { meetingId: string; onClose: () =>
         </div>
 
         <div className="space-y-2 border-t border-ink-100 pt-4">
-          <Field label="Или пригласить по email">
+          <Field label={tr('Или пригласить по email')}>
             <div className="flex gap-2">
               <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="player@example.com" />
               <Button disabled={!email.trim()} loading={invite.isPending} onClick={() => invite.mutate({ email: email.trim() })}>
-                Отправить
+                {tr('Отправить')}
               </Button>
             </div>
           </Field>
@@ -637,7 +656,7 @@ function StreamModal({ meetingId, currentUrl, onClose }: { meetingId: string; cu
   const save = useMutation({
     mutationFn: () => meetingsApi.setStream(meetingId, { streamUrl: url.trim() || null }),
     onSuccess: () => {
-      toast.success('Ссылка на трансляцию сохранена');
+      toast.success(tr('Ссылка на трансляцию сохранена'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meeting(meetingId) });
       onClose();
     },
@@ -647,20 +666,20 @@ function StreamModal({ meetingId, currentUrl, onClose }: { meetingId: string; cu
     <Modal
       open
       onClose={onClose}
-      title="Трансляция (Twitch / YouTube)"
+      title={tr('Трансляция (Twitch / YouTube)')}
       size="sm"
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={save.isPending} onClick={() => save.mutate()}>
-            Сохранить
+            {tr('Сохранить')}
           </Button>
         </>
       }
     >
-      <Field label="URL трансляции" hint="Только https://twitch.tv/... или https://youtube.com/...">
+      <Field label={tr('URL трансляции')} hint={tr('Только https://twitch.tv/... или https://youtube.com/...')}>
         <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://twitch.tv/channel" />
       </Field>
     </Modal>
@@ -685,10 +704,10 @@ function StreamQrModal({ meetingId, onClose }: { meetingId: string; onClose: () 
   }, [meetingId]);
 
   return (
-    <Modal open onClose={onClose} title="QR-код трансляции" size="sm">
+    <Modal open onClose={onClose} title={tr('QR-код трансляции')} size="sm">
       <div className="flex flex-col items-center gap-3 py-4">
-        {qrUrl ? <img src={qrUrl} alt="QR-код стрима" className="size-56 rounded-xl border border-ink-100" /> : <Spinner />}
-        <p className="text-center text-xs text-ink-500">Отсканируйте QR-код на телефоне, чтобы открыть трансляцию матча.</p>
+        {qrUrl ? <img src={qrUrl} alt={tr('QR-код стрима')} className="size-56 rounded-xl border border-ink-100" /> : <Spinner />}
+        <p className="text-center text-xs text-ink-500">{tr('Отсканируйте QR-код на телефоне, чтобы открыть трансляцию матча.')}</p>
       </div>
     </Modal>
   );
@@ -703,7 +722,7 @@ function CreateTournamentModal({ meetingId, defaultName, onClose }: { meetingId:
   const create = useMutation({
     mutationFn: () => cybersportApi.createTournament({ matchId: meetingId, name: name.trim(), format }),
     onSuccess: () => {
-      toast.success('Турнирная сетка сформирована!');
+      toast.success(tr('Турнирная сетка сформирована!'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meetingTournament(meetingId) });
       onClose();
     },
@@ -713,24 +732,24 @@ function CreateTournamentModal({ meetingId, defaultName, onClose }: { meetingId:
     <Modal
       open
       onClose={onClose}
-      title="Создать турнирную сетку"
+      title={tr('Создать турнирную сетку')}
       size="sm"
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={create.isPending} disabled={!name.trim()} onClick={() => create.mutate()}>
-            Создать
+            {tr('Создать')}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <Field label="Название турнира" required>
+        <Field label={tr('Название турнира')} required>
           <Input value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
-        <Field label="Формат сетки" required>
+        <Field label={tr('Формат сетки')} required>
           <Select value={format} onChange={(e) => setFormat(e.target.value)}>
             {Object.entries(bracketFormats).map(([k, v]) => (
               <option key={k} value={k}>
@@ -779,7 +798,7 @@ function RecordScoreModal({
         player2Assists: num(p2a),
       }),
     onSuccess: () => {
-      toast.success('Результат матча записан');
+      toast.success(tr('Результат матча записан'));
       queryClient.invalidateQueries({ queryKey: queryKeys.meetingTournament(meetingId) });
       onClose();
     },
@@ -789,37 +808,37 @@ function RecordScoreModal({
     <Modal
       open
       onClose={onClose}
-      title="Записать счёт матча"
+      title={tr('Записать счёт матча')}
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={save.isPending} onClick={() => save.mutate()}>
-            Сохранить результат
+            {tr('Сохранить результат')}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
-          <Field label={match.player1FullName ?? 'Игрок 1'} required>
+          <Field label={match.player1FullName ?? tr('Игрок 1')} required>
             <Input type="number" min={0} value={score1} onChange={(e) => setScore1(e.target.value)} />
           </Field>
-          <Field label={match.player2FullName ?? 'Игрок 2'} required>
+          <Field label={match.player2FullName ?? tr('Игрок 2')} required>
             <Input type="number" min={0} value={score2} onChange={(e) => setScore2(e.target.value)} />
           </Field>
         </div>
-        <p className="text-xs font-medium text-ink-500">K / D / A (необязательно, для статистики шутеров)</p>
+        <p className="text-xs font-medium text-ink-500">{tr('K / D / A (необязательно, для статистики шутеров)')}</p>
         <div className="grid grid-cols-3 gap-2">
-          <Input type="number" min={0} placeholder="И1 Kills" value={p1k} onChange={(e) => setP1k(e.target.value)} />
-          <Input type="number" min={0} placeholder="И1 Deaths" value={p1d} onChange={(e) => setP1d(e.target.value)} />
-          <Input type="number" min={0} placeholder="И1 Assists" value={p1a} onChange={(e) => setP1a(e.target.value)} />
+          <Input type="number" min={0} placeholder={tr('И1 Kills')} value={p1k} onChange={(e) => setP1k(e.target.value)} />
+          <Input type="number" min={0} placeholder={tr('И1 Deaths')} value={p1d} onChange={(e) => setP1d(e.target.value)} />
+          <Input type="number" min={0} placeholder={tr('И1 Assists')} value={p1a} onChange={(e) => setP1a(e.target.value)} />
         </div>
         <div className="grid grid-cols-3 gap-2">
-          <Input type="number" min={0} placeholder="И2 Kills" value={p2k} onChange={(e) => setP2k(e.target.value)} />
-          <Input type="number" min={0} placeholder="И2 Deaths" value={p2d} onChange={(e) => setP2d(e.target.value)} />
-          <Input type="number" min={0} placeholder="И2 Assists" value={p2a} onChange={(e) => setP2a(e.target.value)} />
+          <Input type="number" min={0} placeholder={tr('И2 Kills')} value={p2k} onChange={(e) => setP2k(e.target.value)} />
+          <Input type="number" min={0} placeholder={tr('И2 Deaths')} value={p2d} onChange={(e) => setP2d(e.target.value)} />
+          <Input type="number" min={0} placeholder={tr('И2 Assists')} value={p2a} onChange={(e) => setP2a(e.target.value)} />
         </div>
       </div>
     </Modal>

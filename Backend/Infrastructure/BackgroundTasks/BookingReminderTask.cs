@@ -26,7 +26,14 @@ public class BookingReminderTask(
                 logger.LogError(ex, "Error occurred in BookingReminderTask");
             }
 
-            await Task.Delay(TimeSpan.FromHours(1), stoppingToken);
+            try
+            {
+                await Task.Delay(TimeSpan.FromHours(1), stoppingToken);
+            }
+            catch (OperationCanceledException)
+            {
+                break; // штатная остановка приложения — не ошибка (иначе хост пишет «BackgroundService failed»)
+            }
         }
     }
 

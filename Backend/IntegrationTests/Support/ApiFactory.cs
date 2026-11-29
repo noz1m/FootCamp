@@ -57,7 +57,9 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             ["RateLimiting:GlobalPermitLimit"] = "100000",
             ["Storage:Provider"] = "Local",
             ["Storage:LocalRoot"] = UploadsRoot,
-            ["Payments:Provider"] = "Sandbox"
+            ["Payments:Provider"] = "Sandbox",
+            // админ для тестов создаётся сидом с тестовым паролем (настоящий пароль в репозитории не хранится)
+            ["Seed:AdminPassword"] = ApiClient.AdminPassword
         };
         foreach (var (key, value) in settings)
             builder.UseSetting(key, value);

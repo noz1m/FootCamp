@@ -6,6 +6,7 @@ import { queryKeys } from '@/shared/api/queryKeys';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { cn } from '@/shared/lib/cn';
 import { Button, useToast } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function FavoriteButton({ stadiumId, compact = false }: { stadiumId: string; compact?: boolean }) {
   const { status } = useAuth();
@@ -30,7 +31,7 @@ export function FavoriteButton({ stadiumId, compact = false }: { stadiumId: stri
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.favoriteIds });
       queryClient.invalidateQueries({ queryKey: ['favorites'] });
-      toast.success(isFavorite ? 'Удалено из избранного' : 'Добавлено в избранное');
+      toast.success(isFavorite ? tr('Удалено из избранного') : tr('Добавлено в избранное'));
     },
   });
 
@@ -50,7 +51,7 @@ export function FavoriteButton({ stadiumId, compact = false }: { stadiumId: stri
         type="button"
         onClick={onClick}
         disabled={toggle.isPending}
-        aria-label={isFavorite ? 'Удалить из избранного' : 'Добавить в избранное'}
+        aria-label={isFavorite ? tr('Удалить из избранного') : tr('Добавить в избранное')}
         className="rounded-full bg-white/90 p-2 text-ink-700 shadow-card transition-colors hover:bg-white"
       >
         <Heart className={cn('size-4', isFavorite && 'fill-red-500 text-red-500')} />
@@ -65,7 +66,7 @@ export function FavoriteButton({ stadiumId, compact = false }: { stadiumId: stri
       loading={toggle.isPending}
       icon={<Heart className={cn('size-4', isFavorite && 'fill-red-500 text-red-500')} />}
     >
-      {isFavorite ? 'В избранном' : 'В избранное'}
+      {isFavorite ? tr('В избранном') : tr('В избранное')}
     </Button>
   );
 }

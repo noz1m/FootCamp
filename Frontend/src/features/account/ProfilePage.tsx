@@ -19,6 +19,7 @@ import {
   PageHeader,
   useToast,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function ProfilePage() {
   const { profile } = useAuth();
@@ -50,7 +51,7 @@ export function ProfilePage() {
       }),
     onSuccess: (updated) => {
       queryClient.setQueryData(queryKeys.me, updated);
-      toast.success('Профиль обновлён');
+      toast.success(tr('Профиль обновлён'));
     },
   });
 
@@ -58,14 +59,14 @@ export function ProfilePage() {
     mutationFn: (file: File) => usersApi.uploadAvatar(file),
     onSuccess: (updated) => {
       queryClient.setQueryData(queryKeys.me, updated);
-      toast.success('Аватар обновлён');
+      toast.success(tr('Аватар обновлён'));
     },
   });
 
   const changePassword = useMutation({
     mutationFn: () => authApi.changePassword({ oldPassword, newPassword, confirmPassword }),
     onSuccess: () => {
-      toast.success('Пароль успешно изменён');
+      toast.success(tr('Пароль успешно изменён'));
       setOldPassword('');
       setNewPassword('');
       setConfirmPassword('');
@@ -76,7 +77,7 @@ export function ProfilePage() {
   const onPasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) {
-      setPwError('Пароли не совпадают');
+      setPwError(tr('Пароли не совпадают'));
       return;
     }
     setPwError(null);
@@ -85,7 +86,7 @@ export function ProfilePage() {
 
   return (
     <Container className="pb-12">
-      <PageHeader title="Настройки профиля" subtitle="Управляйте личными данными, аватаром и безопасностью" />
+      <PageHeader variant="compact" title={tr('Настройки профиля')} subtitle={tr('Управляйте личными данными, аватаром и безопасностью')} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card>
@@ -97,14 +98,14 @@ export function ProfilePage() {
               <div className="mt-2 flex flex-wrap justify-center gap-1.5">
                 <Badge tone="info">{profile?.role}</Badge>
                 <Badge tone={profile?.emailConfirmed ? 'success' : 'warning'}>
-                  {profile?.emailConfirmed ? 'Email подтверждён' : 'Email не подтверждён'}
+                  {profile?.emailConfirmed ? tr('Email подтверждён') : tr('Email не подтверждён')}
                 </Badge>
               </div>
-              {profile?.createdAt && <p className="mt-2 text-xs text-ink-500">В системе с {formatDate(profile.createdAt)}</p>}
+              {profile?.createdAt && <p className="mt-2 text-xs text-ink-500">{tr('В системе с')}{' '}{formatDate(profile.createdAt)}</p>}
             </div>
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-ink-300 px-3 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50">
               <Camera className="size-4" />
-              {uploadAvatar.isPending ? 'Загрузка…' : 'Сменить аватар'}
+              {uploadAvatar.isPending ? tr('Загрузка…') : tr('Сменить аватар')}
               <input
                 type="file"
                 accept="image/*"
@@ -121,7 +122,7 @@ export function ProfilePage() {
 
         <div className="space-y-6 lg:col-span-2">
           <Card>
-            <CardHeader title="Личные данные" />
+            <CardHeader title={tr('Личные данные')} />
             <CardBody>
               <form
                 onSubmit={(e) => {
@@ -130,20 +131,20 @@ export function ProfilePage() {
                 }}
                 className="space-y-4"
               >
-                <Field label="Имя и фамилия" required>
+                <Field label={tr('Имя и фамилия')} required>
                   <Input required value={fullName} onChange={(e) => setFullName(e.target.value)} />
                 </Field>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Email" required>
                     <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
                   </Field>
-                  <Field label="Телефон">
+                  <Field label={tr('Телефон')}>
                     <Input type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />
                   </Field>
                 </div>
                 <div className="flex justify-end">
                   <Button type="submit" loading={updateProfile.isPending}>
-                    Сохранить изменения
+                    {tr('Сохранить изменения')}
                   </Button>
                 </div>
               </form>
@@ -151,18 +152,18 @@ export function ProfilePage() {
           </Card>
 
           <Card>
-            <CardHeader title="Смена пароля" />
+            <CardHeader title={tr('Смена пароля')} />
             <CardBody>
               <form onSubmit={onPasswordSubmit} className="space-y-4">
                 {pwError && <InlineError error={new Error(pwError)} />}
-                <Field label="Текущий пароль" required>
+                <Field label={tr('Текущий пароль')} required>
                   <Input type="password" required value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} />
                 </Field>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Новый пароль" required>
+                  <Field label={tr('Новый пароль')} required>
                     <Input type="password" required minLength={6} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
                   </Field>
-                  <Field label="Повторите новый пароль" required>
+                  <Field label={tr('Повторите новый пароль')} required>
                     <Input
                       type="password"
                       required
@@ -174,7 +175,7 @@ export function ProfilePage() {
                 </div>
                 <div className="flex justify-end">
                   <Button type="submit" loading={changePassword.isPending}>
-                    Обновить пароль
+                    {tr('Обновить пароль')}
                   </Button>
                 </div>
               </form>

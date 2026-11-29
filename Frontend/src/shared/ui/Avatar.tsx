@@ -9,7 +9,7 @@ export function Avatar({ name, url, size = 'md', className }: { name?: string | 
   return src ? (
     <img src={src} alt={name ?? ''} loading="lazy" className={cn('shrink-0 rounded-full object-cover', sizes[size], className)} />
   ) : (
-    <span aria-hidden className={cn('flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-800', sizes[size], className)}>
+    <span aria-hidden className={cn('flex shrink-0 items-center justify-center rounded-full bg-surface-2 font-bold text-ink', sizes[size], className)}>
       {initials(name)}
     </span>
   );

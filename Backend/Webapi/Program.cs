@@ -192,7 +192,7 @@ using (var scope = app.Services.CreateScope())
     await DefaultRoles.SeedRolesAsync(roleManager);
 
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-    await DefaultUsers.SeedUsersAsync(userManager);
+    await DefaultUsers.SeedUsersAsync(userManager, app.Configuration, app.Logger);
 
     await DefaultSportTypes.SeedSportTypesAsync(context);
 }
@@ -220,7 +220,14 @@ if (app.Configuration.GetValue("ReverseProxy:Enabled", false))
     app.UseForwardedHeaders(forwarded);
 }
 
-app.UseHttpsRedirection();
+// Редирект на HTTPS — только если у приложения есть HTTPS-эндпоинт. На профиле http и за nginx (TLS на прокси)
+// порта нет: middleware ничего не делает и лишь пишет предупреждение «Failed to determine the https port».
+var urls = app.Configuration["ASPNETCORE_URLS"] ?? app.Configuration["urls"] ?? string.Empty;
+if (urls.Contains("https://", StringComparison.OrdinalIgnoreCase) ||
+    !string.IsNullOrEmpty(app.Configuration["HTTPS_PORT"] ?? app.Configuration["ASPNETCORE_HTTPS_PORT"]))
+{
+    app.UseHttpsRedirection();
+}
 app.UseStaticFiles(); // раздача загруженных фото (/uploads/...)
 app.UseCors("Frontend");
 app.UseRateLimiter();

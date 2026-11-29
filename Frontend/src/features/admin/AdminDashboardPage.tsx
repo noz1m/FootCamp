@@ -30,6 +30,7 @@ import {
   useConfirm,
   useToast,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 type AdminTab = 'overview' | 'users' | 'stadiums' | 'reports' | 'bookings' | 'payments' | 'sports' | 'logs';
 
@@ -38,20 +39,20 @@ export function AdminDashboardPage() {
 
   return (
     <Container className="pb-16">
-      <PageHeader title="Админ-панель" subtitle="Модерация площадок, жалоб, управление пользователями и аналитика платформы" />
+      <PageHeader variant="compact" title={tr('Админ-панель')} subtitle={tr('Модерация площадок, жалоб, управление пользователями и аналитика платформы')} />
 
       <Tabs
         value={tab}
         onChange={setTab}
         items={[
-          { value: 'overview', label: 'Обзор' },
-          { value: 'users', label: 'Пользователи' },
-          { value: 'stadiums', label: 'Площадки' },
-          { value: 'reports', label: 'Жалобы' },
-          { value: 'bookings', label: 'Бронирования' },
-          { value: 'payments', label: 'Платежи' },
-          { value: 'sports', label: 'Виды спорта' },
-          { value: 'logs', label: 'Логи' },
+          { value: 'overview', label: tr('Обзор') },
+          { value: 'users', label: tr('Пользователи') },
+          { value: 'stadiums', label: tr('Площадки') },
+          { value: 'reports', label: tr('Жалобы') },
+          { value: 'bookings', label: tr('Бронирования') },
+          { value: 'payments', label: tr('Платежи') },
+          { value: 'sports', label: tr('Виды спорта') },
+          { value: 'logs', label: tr('Логи') },
         ]}
         className="mb-6"
       />
@@ -85,29 +86,29 @@ function OverviewTab() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Пользователи" value={stats.totalUsers} hint={`+${stats.newUsersLast30Days} за 30 дн. • Активных: ${stats.activeUsersLast7Days}`} />
-        <Stat label="Площадки и клубы" value={stats.totalStadiums + stats.totalComputerClubs} hint={`Клубов: ${stats.totalComputerClubs} • На модерации: ${stats.pendingStadiums}`} />
-        <Stat label="Бронирования" value={stats.totalBookings} hint={`За 30 дн.: ${stats.bookingsLast30Days}`} />
-        <Stat label="Общий доход" value={formatMoney(stats.totalRevenue)} hint={`За 30 дн.: ${formatMoney(stats.revenueLast30Days)}`} />
+        <Stat label={tr('Пользователи')} value={stats.totalUsers} hint={tr('+{0} за 30 дн. • Активных: {1}', stats.newUsersLast30Days, stats.activeUsersLast7Days)} />
+        <Stat label={tr('Площадки и клубы')} value={stats.totalStadiums + stats.totalComputerClubs} hint={tr('Клубов: {0} • На модерации: {1}', stats.totalComputerClubs, stats.pendingStadiums)} />
+        <Stat label={tr('Бронирования')} value={stats.totalBookings} hint={tr('За 30 дн.: {0}', stats.bookingsLast30Days)} />
+        <Stat label={tr('Общий доход')} value={formatMoney(stats.totalRevenue)} hint={tr('За 30 дн.: {0}', formatMoney(stats.revenueLast30Days))} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Открытые жалобы" value={stats.pendingReports} />
-        <Stat label="Всего отзывов" value={stats.totalReviews} />
-        <Stat label="Всего встреч" value={stats.totalMatches} hint={`Заблокировано юзеров: ${stats.blockedUsers}`} />
+        <Stat label={tr('Открытые жалобы')} value={stats.pendingReports} />
+        <Stat label={tr('Всего отзывов')} value={stats.totalReviews} />
+        <Stat label={tr('Всего встреч')} value={stats.totalMatches} hint={tr('Заблокировано юзеров: {0}', stats.blockedUsers)} />
       </div>
 
       {statusData.length > 0 && (
         <Card>
-          <CardHeader title="Бронирования по статусам" />
+          <CardHeader title={tr('Бронирования по статусам')} />
           <CardBody className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={statusData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e4e7ec" />
-                <XAxis dataKey="status" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#039855" radius={[6, 6, 0, 0]} name="Количество" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--rule-soft)" />
+                <XAxis dataKey="status" tick={{ fontSize: 12, fill: 'var(--muted)', fontFamily: 'var(--font-mono)' }} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--muted)', fontFamily: 'var(--font-mono)' }} />
+                <Tooltip contentStyle={{ background: 'var(--surface)', border: '1px solid var(--rule)', color: 'var(--ink)' }} cursor={{ fill: 'var(--surface-2)' }} />
+                <Bar dataKey="count" fill="var(--primary)" radius={0} name={tr('Количество')} />
               </BarChart>
             </ResponsiveContainer>
           </CardBody>
@@ -133,7 +134,7 @@ function UsersTab() {
   const blockToggle = useMutation({
     mutationFn: ({ id, isBlocked }: { id: string; isBlocked: boolean }) => (isBlocked ? usersApi.unblock(id) : usersApi.block(id)),
     onSuccess: () => {
-      toast.success('Статус пользователя обновлён');
+      toast.success(tr('Статус пользователя обновлён'));
       queryClient.invalidateQueries({ queryKey: ['admin', 'users'] });
     },
   });
@@ -141,7 +142,7 @@ function UsersTab() {
   const changeRole = useMutation({
     mutationFn: ({ id, newRole }: { id: string; newRole: string }) => usersApi.changeRole(id, newRole),
     onSuccess: () => {
-      toast.success('Роль обновлена');
+      toast.success(tr('Роль обновлена'));
       queryClient.invalidateQueries({ queryKey: ['admin', 'users'] });
     },
   });
@@ -149,12 +150,12 @@ function UsersTab() {
   return (
     <Card>
       <CardHeader
-        title="Пользователи"
+        title={tr('Пользователи')}
         action={
           <div className="flex flex-wrap gap-2">
-            <Input className="w-48" placeholder="Поиск по email..." value={email} onChange={(e) => { setEmail(e.target.value); setPage(1); }} />
+            <Input className="w-48" placeholder={tr('Поиск по email...')} value={email} onChange={(e) => { setEmail(e.target.value); setPage(1); }} />
             <Select className="w-36" value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }}>
-              <option value="">Все роли</option>
+              <option value="">{tr('Все роли')}</option>
               <option value="User">User</option>
               <option value="Manager">Manager</option>
               <option value="Admin">Admin</option>
@@ -169,7 +170,7 @@ function UsersTab() {
           </div>
         ) : !data || data.items.length === 0 ? (
           <div className="p-6">
-            <EmptyState title="Пользователи не найдены" />
+            <EmptyState title={tr('Пользователи не найдены')} />
           </div>
         ) : (
           <>
@@ -177,11 +178,11 @@ function UsersTab() {
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-ink-100 bg-ink-50 text-xs uppercase text-ink-500">
                   <tr>
-                    <th className="px-4 py-3">Имя</th>
+                    <th className="px-4 py-3">{tr('Имя')}</th>
                     <th className="px-4 py-3">Email</th>
-                    <th className="px-4 py-3">Роль</th>
-                    <th className="px-4 py-3">Статус</th>
-                    <th className="px-4 py-3">Действия</th>
+                    <th className="px-4 py-3">{tr('Роль')}</th>
+                    <th className="px-4 py-3">{tr('Статус')}</th>
+                    <th className="px-4 py-3">{tr('Действия')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ink-100">
@@ -201,7 +202,7 @@ function UsersTab() {
                         </Select>
                       </td>
                       <td className="px-4 py-3">
-                        <Badge tone={u.isBlocked ? 'danger' : 'success'}>{u.isBlocked ? 'Заблокирован' : 'Активен'}</Badge>
+                        <Badge tone={u.isBlocked ? 'danger' : 'success'}>{u.isBlocked ? tr('Заблокирован') : tr('Активен')}</Badge>
                       </td>
                       <td className="px-4 py-3">
                         <Button
@@ -210,7 +211,7 @@ function UsersTab() {
                           icon={u.isBlocked ? <CheckCircle2 className="size-3.5" /> : <Ban className="size-3.5" />}
                           onClick={() => blockToggle.mutate({ id: u.id, isBlocked: u.isBlocked })}
                         >
-                          {u.isBlocked ? 'Разблокировать' : 'Заблокировать'}
+                          {u.isBlocked ? tr('Разблокировать') : tr('Заблокировать')}
                         </Button>
                       </td>
                     </tr>
@@ -251,7 +252,7 @@ function StadiumsTab() {
   const approve = useMutation({
     mutationFn: (id: string) => adminApi.approve(id),
     onSuccess: () => {
-      toast.success('Площадка одобрена');
+      toast.success(tr('Площадка одобрена'));
       queryClient.invalidateQueries({ queryKey: ['admin', 'stadiums'] });
       queryClient.invalidateQueries({ queryKey: queryKeys.adminStats });
     },
@@ -263,7 +264,7 @@ function StadiumsTab() {
       return adminApi.reject(rejectingId, rejectReason.trim());
     },
     onSuccess: () => {
-      toast.info('Площадка отклонена');
+      toast.info(tr('Площадка отклонена'));
       setRejectingId(null);
       setRejectReason('');
       queryClient.invalidateQueries({ queryKey: ['admin', 'stadiums'] });
@@ -273,7 +274,7 @@ function StadiumsTab() {
   const remove = useMutation({
     mutationFn: (id: string) => adminApi.removeStadium(id),
     onSuccess: () => {
-      toast.success('Объект удалён');
+      toast.success(tr('Объект удалён'));
       queryClient.invalidateQueries({ queryKey: ['admin', 'stadiums'] });
     },
   });
@@ -281,12 +282,12 @@ function StadiumsTab() {
   return (
     <Card>
       <CardHeader
-        title="Модерация площадок и клубов"
+        title={tr('Модерация площадок и клубов')}
         action={
           <Select className="w-44" value={approvedFilter} onChange={(e) => { setApprovedFilter(e.target.value as 'all' | 'pending' | 'approved'); setPage(1); }}>
-            <option value="pending">На модерации</option>
-            <option value="approved">Одобренные</option>
-            <option value="all">Все объекты</option>
+            <option value="pending">{tr('На модерации')}</option>
+            <option value="approved">{tr('Одобренные')}</option>
+            <option value="all">{tr('Все объекты')}</option>
           </Select>
         }
       />
@@ -294,7 +295,7 @@ function StadiumsTab() {
         {isLoading ? (
           <Spinner />
         ) : !data || data.items.length === 0 ? (
-          <EmptyState title="Объектов нет" />
+          <EmptyState title={tr('Объектов нет')} />
         ) : (
           <div className="space-y-4">
             <div className="divide-y divide-ink-100">
@@ -303,30 +304,30 @@ function StadiumsTab() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-ink-900">{s.name}</span>
-                      <Badge tone={s.venueType === 'computer_club' ? 'info' : 'neutral'}>{s.venueType === 'computer_club' ? 'ПК-клуб' : 'Стадион'}</Badge>
-                      <Badge tone={s.isApproved ? 'success' : 'warning'}>{s.isApproved ? 'Одобрен' : 'Ожидает'}</Badge>
+                      <Badge tone={s.venueType === 'computer_club' ? 'info' : 'neutral'}>{s.venueType === 'computer_club' ? tr('ПК-клуб') : tr('Стадион')}</Badge>
+                      <Badge tone={s.isApproved ? 'success' : 'warning'}>{s.isApproved ? tr('Одобрен') : tr('Ожидает')}</Badge>
                     </div>
                     <p className="text-xs text-ink-500">
-                      {s.city}, {s.address} • Владелец: {s.ownerFullName} • {formatMoney(s.pricePerHour)}/ч
+                      {s.city}, {s.address} {tr('• Владелец:')}{' '}{s.ownerFullName} • {formatMoney(s.pricePerHour)}{tr('/ч')}
                     </p>
                   </div>
                   <div className="flex gap-2">
                     {!s.isApproved && (
                       <>
                         <Button size="sm" icon={<Check className="size-4" />} onClick={() => approve.mutate(s.id)}>
-                          Одобрить
+                          {tr('Одобрить')}
                         </Button>
                         <Button size="sm" variant="outline" icon={<X className="size-4" />} onClick={() => setRejectingId(s.id)}>
-                          Отклонить
+                          {tr('Отклонить')}
                         </Button>
                       </>
                     )}
                     <Button
                       size="sm"
                       variant="ghost"
-                      aria-label="Удалить"
+                      aria-label={tr('Удалить')}
                       onClick={async () => {
-                        const ok = await confirm({ title: `Удалить «${s.name}»?`, danger: true, confirmText: 'Удалить' });
+                        const ok = await confirm({ title: tr('Удалить «{0}»?', s.name), danger: true, confirmText: tr('Удалить') });
                         if (ok) remove.mutate(s.id);
                       }}
                     >
@@ -344,21 +345,21 @@ function StadiumsTab() {
       <Modal
         open={rejectingId !== null}
         onClose={() => setRejectingId(null)}
-        title="Отклонить объект"
+        title={tr('Отклонить объект')}
         size="sm"
         footer={
           <>
             <Button variant="outline" onClick={() => setRejectingId(null)}>
-              Отмена
+              {tr('Отмена')}
             </Button>
             <Button variant="danger" disabled={!rejectReason.trim()} loading={reject.isPending} onClick={() => reject.mutate()}>
-              Отклонить
+              {tr('Отклонить')}
             </Button>
           </>
         }
       >
-        <Field label="Причина отклонения" required>
-          <Textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder="Укажите, что нужно исправить владельцу..." />
+        <Field label={tr('Причина отклонения')} required>
+          <Textarea value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} placeholder={tr('Укажите, что нужно исправить владельцу...')} />
         </Field>
       </Modal>
     </Card>
@@ -386,7 +387,7 @@ function ReportsTab() {
       return reportsApi.resolve(resolving.id, { action, adminResponse: adminResponse.trim() || null });
     },
     onSuccess: () => {
-      toast.success('Жалоба обработана');
+      toast.success(tr('Жалоба обработана'));
       setResolving(null);
       setAdminResponse('');
       queryClient.invalidateQueries({ queryKey: ['admin', 'reports'] });
@@ -397,13 +398,13 @@ function ReportsTab() {
   return (
     <Card>
       <CardHeader
-        title="Жалобы пользователей"
+        title={tr('Жалобы пользователей')}
         action={
           <Select className="w-40" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}>
-            <option value="pending">Новые</option>
-            <option value="resolved">Решённые</option>
-            <option value="rejected">Отклонённые</option>
-            <option value="">Все</option>
+            <option value="pending">{tr('Новые')}</option>
+            <option value="resolved">{tr('Решённые')}</option>
+            <option value="rejected">{tr('Отклонённые')}</option>
+            <option value="">{tr('Все')}</option>
           </Select>
         }
       />
@@ -411,7 +412,7 @@ function ReportsTab() {
         {isLoading ? (
           <Spinner />
         ) : !data || data.items.length === 0 ? (
-          <EmptyState title="Жалоб нет" />
+          <EmptyState title={tr('Жалоб нет')} />
         ) : (
           <div className="space-y-4">
             <div className="divide-y divide-ink-100">
@@ -423,14 +424,14 @@ function ReportsTab() {
                       <span className="font-medium text-ink-900">{reportReasons[r.reason] ?? r.reason}</span>
                       <StatusBadge label={labelOf(reportStatus, r.status)} />
                     </div>
-                    <p className="mt-1 text-xs text-ink-600">{r.description || 'Без комментария'}</p>
+                    <p className="mt-1 text-xs text-ink-600">{r.description || tr('Без комментария')}</p>
                     <p className="text-xs text-ink-500">
-                      От: {r.reporterFullName} • {formatDateTime(r.createdAt)}
+                      {tr('От:')}{' '}{r.reporterFullName} • {formatDateTime(r.createdAt)}
                     </p>
                   </div>
                   {r.status === 'pending' && (
                     <Button size="sm" onClick={() => setResolving(r)}>
-                      Обработать
+                      {tr('Обработать')}
                     </Button>
                   )}
                 </div>
@@ -444,28 +445,28 @@ function ReportsTab() {
       <Modal
         open={resolving !== null}
         onClose={() => setResolving(null)}
-        title="Решение по жалобе"
+        title={tr('Решение по жалобе')}
         size="sm"
         footer={
           <>
             <Button variant="outline" onClick={() => setResolving(null)}>
-              Отмена
+              {tr('Отмена')}
             </Button>
             <Button loading={resolve.isPending} onClick={() => resolve.mutate()}>
-              Применить
+              {tr('Применить')}
             </Button>
           </>
         }
       >
         <div className="space-y-4">
-          <Field label="Действие">
+          <Field label={tr('Действие')}>
             <Select value={action} onChange={(e) => setAction(e.target.value)}>
-              <option value="delete_content">Удалить контент</option>
-              <option value="block_user">Заблокировать пользователя</option>
-              <option value="reject">Отклонить жалобу</option>
+              <option value="delete_content">{tr('Удалить контент')}</option>
+              <option value="block_user">{tr('Заблокировать пользователя')}</option>
+              <option value="reject">{tr('Отклонить жалобу')}</option>
             </Select>
           </Field>
-          <Field label="Комментарий администратора">
+          <Field label={tr('Комментарий администратора')}>
             <Textarea value={adminResponse} onChange={(e) => setAdminResponse(e.target.value)} />
           </Field>
         </div>
@@ -486,14 +487,14 @@ function BookingsTab() {
   return (
     <Card>
       <CardHeader
-        title="Все бронирования платформы"
+        title={tr('Все бронирования платформы')}
         action={
           <Select className="w-40" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}>
-            <option value="">Все статусы</option>
-            <option value="pending">Ожидает</option>
-            <option value="confirmed">Оплачено</option>
-            <option value="completed">Завершено</option>
-            <option value="cancelled">Отменено</option>
+            <option value="">{tr('Все статусы')}</option>
+            <option value="pending">{tr('Ожидает')}</option>
+            <option value="confirmed">{tr('Оплачено')}</option>
+            <option value="completed">{tr('Завершено')}</option>
+            <option value="cancelled">{tr('Отменено')}</option>
           </Select>
         }
       />
@@ -504,7 +505,7 @@ function BookingsTab() {
           </div>
         ) : !data || data.items.length === 0 ? (
           <div className="p-6">
-            <EmptyState title="Бронирований нет" />
+            <EmptyState title={tr('Бронирований нет')} />
           </div>
         ) : (
           <>
@@ -512,11 +513,11 @@ function BookingsTab() {
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-ink-100 bg-ink-50 text-xs uppercase text-ink-500">
                   <tr>
-                    <th className="px-4 py-3">Объект</th>
-                    <th className="px-4 py-3">Клиент</th>
-                    <th className="px-4 py-3">Время</th>
-                    <th className="px-4 py-3">Сумма</th>
-                    <th className="px-4 py-3">Статус</th>
+                    <th className="px-4 py-3">{tr('Объект')}</th>
+                    <th className="px-4 py-3">{tr('Клиент')}</th>
+                    <th className="px-4 py-3">{tr('Время')}</th>
+                    <th className="px-4 py-3">{tr('Сумма')}</th>
+                    <th className="px-4 py-3">{tr('Статус')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ink-100">
@@ -559,14 +560,14 @@ function PaymentsTab() {
   const refund = useMutation({
     mutationFn: (id: string) => paymentsApi.refund(id),
     onSuccess: () => {
-      toast.success('Возврат выполнен');
+      toast.success(tr('Возврат выполнен'));
       queryClient.invalidateQueries({ queryKey: ['admin', 'payments'] });
     },
   });
 
   return (
     <Card>
-      <CardHeader title="Платежи платформы" />
+      <CardHeader title={tr('Платежи платформы')} />
       <CardBody className="p-0">
         {isLoading ? (
           <div className="p-8 text-center">
@@ -574,7 +575,7 @@ function PaymentsTab() {
           </div>
         ) : !data || data.items.length === 0 ? (
           <div className="p-6">
-            <EmptyState title="Платежей нет" />
+            <EmptyState title={tr('Платежей нет')} />
           </div>
         ) : (
           <>
@@ -582,11 +583,11 @@ function PaymentsTab() {
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-ink-100 bg-ink-50 text-xs uppercase text-ink-500">
                   <tr>
-                    <th className="px-4 py-3">Дата</th>
-                    <th className="px-4 py-3">Клиент</th>
-                    <th className="px-4 py-3">Сумма</th>
-                    <th className="px-4 py-3">Статус</th>
-                    <th className="px-4 py-3">Действия</th>
+                    <th className="px-4 py-3">{tr('Дата')}</th>
+                    <th className="px-4 py-3">{tr('Клиент')}</th>
+                    <th className="px-4 py-3">{tr('Сумма')}</th>
+                    <th className="px-4 py-3">{tr('Статус')}</th>
+                    <th className="px-4 py-3">{tr('Действия')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ink-100">
@@ -605,11 +606,11 @@ function PaymentsTab() {
                             variant="outline"
                             icon={<RotateCcw className="size-3.5" />}
                             onClick={async () => {
-                              const ok = await confirm({ title: 'Выполнить возврат платежа?', danger: true, confirmText: 'Вернуть' });
+                              const ok = await confirm({ title: tr('Выполнить возврат платежа?'), danger: true, confirmText: tr('Вернуть') });
                               if (ok) refund.mutate(p.id);
                             }}
                           >
-                            Возврат
+                            {tr('Возврат')}
                           </Button>
                         )}
                       </td>
@@ -642,7 +643,7 @@ function SportTypesTab() {
   const add = useMutation({
     mutationFn: () => adminApi.createSportType({ name: name.trim(), isPhysical }),
     onSuccess: () => {
-      toast.success('Вид спорта добавлен');
+      toast.success(tr('Вид спорта добавлен'));
       setName('');
       queryClient.invalidateQueries({ queryKey: queryKeys.sportTypes });
     },
@@ -656,26 +657,26 @@ function SportTypesTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader title="Добавить вид спорта" />
+        <CardHeader title={tr('Добавить вид спорта')} />
         <CardBody className="space-y-4">
-          <Field label="Название" required>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Бадминтон, Падел..." />
+          <Field label={tr('Название')} required>
+            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('Бадминтон, Падел...')} />
           </Field>
-          <Checkbox label="Физический вид спорта (не киберспорт)" checked={isPhysical} onChange={(e) => setIsPhysical(e.target.checked)} />
+          <Checkbox label={tr('Физический вид спорта (не киберспорт)')} checked={isPhysical} onChange={(e) => setIsPhysical(e.target.checked)} />
           <Button icon={<Plus className="size-4" />} disabled={!name.trim()} loading={add.isPending} onClick={() => add.mutate()}>
-            Добавить
+            {tr('Добавить')}
           </Button>
         </CardBody>
       </Card>
 
       <Card>
-        <CardHeader title={`Виды спорта (${sports.length})`} />
+        <CardHeader title={tr('Виды спорта ({0})', sports.length)} />
         <CardBody className="divide-y divide-ink-100">
           {sports.map((s) => (
             <div key={s.id} className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0">
               <div className="flex items-center gap-2">
                 <span className="font-medium text-ink-900">{s.name}</span>
-                <Badge tone={s.isPhysical ? 'success' : 'info'}>{s.isPhysical ? 'Спорт' : 'Киберспорт'}</Badge>
+                <Badge tone={s.isPhysical ? 'success' : 'info'}>{s.isPhysical ? tr('Спорт') : tr('Киберспорт')}</Badge>
               </div>
               <Button size="sm" variant="ghost" onClick={() => remove.mutate(s.id)}>
                 <Trash2 className="size-4 text-red-600" />
@@ -702,11 +703,11 @@ function LogsTab() {
   return (
     <Card>
       <CardHeader
-        title="Системные логи API"
+        title={tr('Системные логи API')}
         action={
           <div className="flex gap-2">
             <Select className="w-28" value={method} onChange={(e) => { setMethod(e.target.value); setPage(1); }}>
-              <option value="">Метод</option>
+              <option value="">{tr('Метод')}</option>
               <option value="GET">GET</option>
               <option value="POST">POST</option>
               <option value="PUT">PUT</option>
@@ -723,7 +724,7 @@ function LogsTab() {
           </div>
         ) : !data || data.items.length === 0 ? (
           <div className="p-6">
-            <EmptyState title="Логов нет" />
+            <EmptyState title={tr('Логов нет')} />
           </div>
         ) : (
           <>
@@ -731,11 +732,11 @@ function LogsTab() {
               <table className="w-full text-left font-mono text-xs">
                 <thead className="border-b border-ink-100 bg-ink-50 text-ink-500">
                   <tr>
-                    <th className="px-4 py-2.5">Время</th>
-                    <th className="px-4 py-2.5">Метод</th>
-                    <th className="px-4 py-2.5">Путь</th>
-                    <th className="px-4 py-2.5">Статус</th>
-                    <th className="px-4 py-2.5">Длит.</th>
+                    <th className="px-4 py-2.5">{tr('Время')}</th>
+                    <th className="px-4 py-2.5">{tr('Метод')}</th>
+                    <th className="px-4 py-2.5">{tr('Путь')}</th>
+                    <th className="px-4 py-2.5">{tr('Статус')}</th>
+                    <th className="px-4 py-2.5">{tr('Длит.')}</th>
                     <th className="px-4 py-2.5">IP</th>
                   </tr>
                 </thead>

@@ -21,19 +21,19 @@ export function Field({ label, hint, error, required, className, children }: Fie
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-ink-700">
+        <label htmlFor={id} className="text-sm font-semibold text-ink-2">
           {label}
-          {required && <span className="ml-0.5 text-red-600" aria-hidden>*</span>}
+          {required && <span className="ml-0.5 text-danger" aria-hidden>*</span>}
         </label>
       )}
       {control}
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-xs text-ink-500">
+        <p id={`${id}-hint`} className="text-xs text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-red-600">
+        <p id={`${id}-error`} role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}

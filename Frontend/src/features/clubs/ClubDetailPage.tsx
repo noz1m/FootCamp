@@ -23,14 +23,16 @@ import {
   PageLoader,
   Select,
   Spinner,
-  Stars,
   useToast,
 } from '@/shared/ui';
 import { FavoriteButton } from '@/features/shared/FavoriteButton';
 import { PhotoGallery } from '@/features/shared/PhotoGallery';
+import { VenueHero } from '@/features/shared/VenueHero';
+import { venueCover } from '@/shared/lib/photos';
 import { ReportModal } from '@/features/shared/ReportModal';
 import { ReviewSection } from '@/features/shared/ReviewSection';
 import { VenueMap } from '@/features/shared/VenueMap';
+import { tr } from '@/shared/i18n/tr';
 
 export function ClubDetailPage() {
   const { id = '' } = useParams();
@@ -54,7 +56,7 @@ export function ClubDetailPage() {
     enabled: Boolean(id),
   });
 
-  useDocumentTitle(club?.name ?? 'Компьютерный клуб');
+  useDocumentTitle(club?.name ?? tr('Компьютерный клуб'));
 
   const workstationsQuery = useQuery({
     queryKey: queryKeys.workstations(id),
@@ -114,7 +116,7 @@ export function ClubDetailPage() {
       });
     },
     onSuccess: () => {
-      toast.success('Бронирование создано! Перейдите к оплате в разделе «Мои бронирования».');
+      toast.success(tr('Бронирование создано! Перейдите к оплате в разделе «Мои бронирования».'));
       queryClient.invalidateQueries({ queryKey: ['my-bookings'] });
       navigate('/me/bookings');
     },
@@ -132,60 +134,67 @@ export function ClubDetailPage() {
   const maxCol = Math.max(1, ...availability.map((p) => p.positionX + 1));
 
   return (
-    <Container className="space-y-8 py-6 pb-16">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="info">Киберспорт</Badge>
-            {club.vipZoneAvailable && <Badge tone="warning">VIP-зона</Badge>}
-            {club.consoleZoneAvailable && <Badge tone="info">Консольная зона</Badge>}
-          </div>
-          <h1 className="text-2xl font-bold text-ink-900 sm:text-3xl">{club.name}</h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-ink-500">
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="size-4" />
+    <Container className="space-y-8 pt-6 pb-16">
+      <VenueHero
+        cover={venueCover({ ...club, venueType: 'computer_club' })}
+        title={club.name}
+        eyebrow={
+          <>
+            <span className="photo-chip">{tr('Киберспорт')}</span>
+            {club.vipZoneAvailable && <span className="photo-chip">{tr('VIP-зона')}</span>}
+            {club.consoleZoneAvailable && <span className="photo-chip">{tr('Консольная зона')}</span>}
+          </>
+        }
+        facts={
+          <>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="size-4" aria-hidden />
               {club.city}, {club.address}
             </span>
+            <span className="mono inline-flex items-center gap-1.5">
+              ★ {club.averageRating > 0 ? club.averageRating.toFixed(1) : '—'}
+              <span className="font-sans opacity-75">· {tr('Отзывов: {0}', club.totalReviews)}</span>
+            </span>
             <span className="inline-flex items-center gap-1.5">
-              <Stars value={club.averageRating} />
-              <span>
-                {club.averageRating.toFixed(1)} ({club.totalReviews})
-              </span>
+              <Monitor className="size-4" aria-hidden />
+              {club.availablePCs} {tr('из')}{' '}{club.totalPCs} {tr('ПК доступны')}
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Monitor className="size-4" />
-              {club.availablePCs} из {club.totalPCs} ПК доступны
+            <span className="price-tag">
+              {tr('от')} {formatMoney(club.pricePerHour)}
+              <span className="text-xs opacity-80">{tr('/ч')}</span>
             </span>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <FavoriteButton stadiumId={club.id} />
-          {status === 'authenticated' && (
-            <Button variant="ghost" icon={<Flag className="size-4" />} onClick={() => setReportOpen(true)}>
-              Пожаловаться
-            </Button>
-          )}
-        </div>
-      </div>
+          </>
+        }
+        actions={
+          <>
+            <FavoriteButton stadiumId={club.id} />
+            {status === 'authenticated' && (
+              <Button variant="ghost" icon={<Flag className="size-4" />} onClick={() => setReportOpen(true)}>
+                {tr('Пожаловаться')}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <PhotoGallery photos={club.photoUrls} alt={club.name} />
+          {club.photoUrls.length > 1 && <PhotoGallery photos={club.photoUrls} alt={club.name} />}
 
           <Card>
-            <CardHeader title="О клубе" />
+            <CardHeader title={tr('О клубе')} />
             <CardBody className="space-y-4">
-              <p className="whitespace-pre-line text-sm text-ink-700">{club.description || 'Описание не указано.'}</p>
+              <p className="whitespace-pre-line text-sm text-ink-700">{club.description || tr('Описание не указано.')}</p>
               <div className="flex items-center gap-2 text-xs text-ink-500">
-                <ShieldCheck className="size-4 text-brand-600" />
-                Бесплатная отмена за {club.freeCancellationHours} ч. (возврат {club.refundPercentage}%)
+                <ShieldCheck className="size-4 text-accent-ink" />
+                {tr('Бесплатная отмена за')}{' '}{club.freeCancellationHours} {tr('ч. (возврат')}{' '}{club.refundPercentage}%)
               </div>
             </CardBody>
           </Card>
 
           {club.games.length > 0 && (
             <Card>
-              <CardHeader title="Установленные игры" subtitle={`Всего: ${club.games.length}`} />
+              <CardHeader title={tr('Установленные игры')} subtitle={tr('Всего: {0}', club.games.length)} />
               <CardBody className="flex flex-wrap gap-2">
                 {club.games.map((g) => {
                   const icon = safeMediaUrl(g.gameIcon);
@@ -196,7 +205,7 @@ export function ClubDetailPage() {
                         g.isInstalled ? 'border-ink-200 bg-white text-ink-900' : 'border-ink-100 bg-ink-50 text-ink-400'
                       }`}
                     >
-                      {icon ? <img src={icon} alt="" className="size-5 rounded object-cover" /> : <Gamepad2 className="size-4 text-brand-600" />}
+                      {icon ? <img src={icon} alt="" className="size-5 rounded object-cover" /> : <Gamepad2 className="size-4 text-accent-ink" />}
                       <span>{g.gameName}</span>
                     </div>
                   );
@@ -208,16 +217,16 @@ export function ClubDetailPage() {
           {/* Интерактивная схема зала с цветовой индикацией (ТЗ 3.11.2) */}
           <Card>
             <CardHeader
-              title="Схема зала и выбор ПК"
-              subtitle="Нажмите на свободный ПК (зелёный), чтобы добавить его в бронь"
+              title={tr('Схема зала и выбор ПК')}
+              subtitle={tr('Нажмите на свободный ПК (зелёный), чтобы добавить его в бронь')}
               action={
                 <Select
-                  aria-label="Фильтр по типу места"
+                  aria-label={tr('Фильтр по типу места')}
                   className="w-36"
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
                 >
-                  <option value="">Все зоны</option>
+                  <option value="">{tr('Все зоны')}</option>
                   {Object.entries(workstationTypes).map(([k, v]) => (
                     <option key={k} value={k}>
                       {v}
@@ -228,14 +237,18 @@ export function ClubDetailPage() {
             />
             <CardBody className="space-y-4">
               <div className="flex flex-wrap gap-4 text-xs text-ink-600">
+                {/* DS 3.15: статус места передаётся формой и текстом, не только цветом */}
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-3 rounded-full bg-emerald-500" /> Свободно
+                  <span className="seat !min-h-0 size-4 !p-0" aria-hidden /> {tr('Свободно')}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-3 rounded-full bg-red-500" /> Занято / заблокировано
+                  <span className="seat !min-h-0 h-4 !px-1 !py-0 text-[10px]" data-state="busy" aria-hidden>00</span> {tr('Занято')}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-3 rounded-full bg-amber-400" /> Выбрано вами
+                  <span className="seat !min-h-0 size-4 !p-0" data-state="maintenance" aria-hidden /> {tr('Недоступно / ремонт')}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="seat !min-h-0 size-4 !p-0" data-state="selected" aria-hidden /> {tr('Выбрано вами')}
                 </span>
               </div>
 
@@ -244,10 +257,10 @@ export function ClubDetailPage() {
                   <Spinner />
                 </div>
               ) : availability.length === 0 ? (
-                <p className="text-sm text-ink-500">Рабочие места ещё не настроены.</p>
+                <p className="text-sm text-ink-500">{tr('Рабочие места ещё не настроены.')}</p>
               ) : (
                 <div
-                  className="grid gap-2 overflow-x-auto rounded-xl border border-ink-100 bg-ink-50 p-4"
+                  className="grid gap-2 overflow-x-auto rounded-xl bg-surface-2 p-4"
                   style={{ gridTemplateColumns: `repeat(${Math.min(maxCol, 10)}, minmax(68px, 1fr))` }}
                 >
                   {availability.map((pc) => {
@@ -259,13 +272,10 @@ export function ClubDetailPage() {
                         type="button"
                         disabled={!isFree || bookingMode === 'full_venue'}
                         onClick={() => togglePc(pc)}
-                        className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all ${
-                          isSelected
-                            ? 'border-amber-500 bg-amber-100 text-amber-900 shadow-card'
-                            : isFree
-                              ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
-                              : 'cursor-not-allowed border-red-200 bg-red-50 text-red-700 opacity-75'
-                        }`}
+                        className="seat text-center"
+                        data-state={isSelected ? 'selected' : isFree ? 'free' : pc.status === 'unavailable' ? 'maintenance' : 'busy'}
+                        aria-pressed={isFree ? isSelected : undefined}
+                        aria-label={tr('ПК #{0}, {1}', pc.workstationNumber, isSelected ? 'выбрано' : isFree ? 'свободно' : pc.status === 'unavailable' ? 'недоступно' : 'занято')}
                       >
                         <Monitor className="size-4" />
                         <span className="mt-1 text-xs font-bold">#{pc.workstationNumber}</span>
@@ -280,15 +290,15 @@ export function ClubDetailPage() {
 
           {allWorkstations.length > 0 && (
             <Card>
-              <CardHeader title="Характеристики рабочих мест" />
+              <CardHeader title={tr('Характеристики рабочих мест')} />
               <CardBody className="grid gap-3 sm:grid-cols-2">
                 {allWorkstations.map((pc) => (
                   <div key={pc.id} className="rounded-xl border border-ink-100 p-3 text-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-ink-900">
-                        ПК #{pc.workstationNumber} ({workstationTypes[pc.workstationType] ?? pc.workstationType})
+                        {tr('ПК #')}{pc.workstationNumber} ({workstationTypes[pc.workstationType] ?? pc.workstationType})
                       </span>
-                      <span className="font-semibold text-brand-700">{formatMoney(pc.pricePerHour)}/ч</span>
+                      <span className="font-semibold text-brand-700">{formatMoney(pc.pricePerHour)}{tr('/ч')}</span>
                     </div>
                     <div className="mt-2 space-y-1 text-xs text-ink-600">
                       {pc.cpu && (
@@ -300,12 +310,12 @@ export function ClubDetailPage() {
                       {pc.gpu && <p>GPU: {pc.gpu}</p>}
                       {(pc.ramGb || pc.monitorSize || pc.monitorHz) && (
                         <p>
-                          {pc.ramGb ? `RAM ${pc.ramGb} ГБ` : ''}
+                          {pc.ramGb ? tr('RAM {0} ГБ', pc.ramGb) : ''}
                           {pc.monitorSize ? ` • ${pc.monitorSize}"` : ''}
-                          {pc.monitorHz ? ` ${pc.monitorHz} Гц` : ''}
+                          {pc.monitorHz ? tr(' {0} Гц', pc.monitorHz) : ''}
                         </p>
                       )}
-                      {pc.peripherals && <p className="text-ink-500">Периферия: {pc.peripherals}</p>}
+                      {pc.peripherals && <p className="text-ink-500">{tr('Периферия:')}{' '}{pc.peripherals}</p>}
                     </div>
                   </div>
                 ))}
@@ -315,7 +325,7 @@ export function ClubDetailPage() {
 
           {club.schedules.length > 0 && (
             <Card>
-              <CardHeader title="Расписание работы" />
+              <CardHeader title={tr('Расписание работы')} />
               <CardBody className="grid gap-2 sm:grid-cols-2">
                 {club.schedules
                   .slice()
@@ -338,7 +348,7 @@ export function ClubDetailPage() {
 
         <div className="lg:sticky lg:top-24 lg:self-start">
           <Card>
-            <CardHeader title="Бронирование клуба" />
+            <CardHeader title={tr('Бронирование клуба')} />
             <CardBody className="space-y-4">
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -348,7 +358,7 @@ export function ClubDetailPage() {
                     bookingMode === 'specific_pcs' ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-ink-200 text-ink-600'
                   }`}
                 >
-                  Конкретные ПК
+                  {tr('Конкретные ПК')}
                 </button>
                 <button
                   type="button"
@@ -357,24 +367,24 @@ export function ClubDetailPage() {
                     bookingMode === 'full_venue' ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-ink-200 text-ink-600'
                   }`}
                 >
-                  Весь зал
+                  {tr('Весь зал')}
                 </button>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <Field label="Дата">
+                <Field label={tr('Дата')}>
                   <Input type="date" min={toLocalDateParam(new Date())} value={date} onChange={(e) => setDate(e.target.value)} />
                 </Field>
-                <Field label="Начало">
+                <Field label={tr('Начало')}>
                   <Input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
                 </Field>
               </div>
 
-              <Field label="Длительность (часов)">
+              <Field label={tr('Длительность (часов)')}>
                 <Select value={String(hours)} onChange={(e) => setHours(Number(e.target.value))}>
                   {[1, 2, 3, 4, 5, 6, 8, 12].map((h) => (
                     <option key={h} value={h}>
-                      {h} ч.
+                      {h} {tr('ч.')}
                     </option>
                   ))}
                 </Select>
@@ -382,14 +392,14 @@ export function ClubDetailPage() {
 
               {bookingMode === 'specific_pcs' && (
                 <div className="rounded-lg bg-ink-50 p-3 text-sm">
-                  <p className="font-medium text-ink-700">Выбранные ПК ({selectedPcs.length}):</p>
+                  <p className="font-medium text-ink-700">{tr('Выбранные ПК (')}{selectedPcs.length}):</p>
                   {selectedPcs.length === 0 ? (
-                    <p className="mt-1 text-xs text-ink-500">Выберите один или несколько зелёных ПК на схеме зала.</p>
+                    <p className="mt-1 text-xs text-ink-500">{tr('Выберите один или несколько зелёных ПК на схеме зала.')}</p>
                   ) : (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {selectedPcs.map((pc) => (
                         <Badge key={pc.workstationId} tone="warning">
-                          ПК #{pc.workstationNumber}
+                          {tr('ПК #')}{pc.workstationNumber}
                         </Badge>
                       ))}
                     </div>
@@ -399,7 +409,7 @@ export function ClubDetailPage() {
 
               {club.amenities.length > 0 && (
                 <div className="space-y-2 border-t border-ink-100 pt-3">
-                  <p className="text-sm font-medium text-ink-700">Дополнительные услуги</p>
+                  <p className="text-sm font-medium text-ink-700">{tr('Дополнительные услуги')}</p>
                   {club.amenities.map((a) => (
                     <Checkbox
                       key={a.id}
@@ -414,7 +424,7 @@ export function ClubDetailPage() {
               )}
 
               <div className="flex justify-between border-t border-ink-100 pt-3 text-base font-bold text-ink-900">
-                <span>Итого</span>
+                <span>{tr('Итого')}</span>
                 <span>{formatMoney(totalPrice)}</span>
               </div>
 
@@ -431,14 +441,14 @@ export function ClubDetailPage() {
                   bookMutation.mutate();
                 }}
               >
-                Забронировать
+                {tr('Забронировать')}
               </Button>
             </CardBody>
           </Card>
         </div>
       </div>
 
-      <ReportModal open={reportOpen} onClose={() => setReportOpen(false)} entityType="stadium" entityId={club.id} title="Пожаловаться на клуб" />
+      <ReportModal open={reportOpen} onClose={() => setReportOpen(false)} entityType="stadium" entityId={club.id} title={tr('Пожаловаться на клуб')} />
     </Container>
   );
 }

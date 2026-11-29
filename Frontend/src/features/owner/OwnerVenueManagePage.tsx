@@ -32,6 +32,8 @@ import {
   useToast,
 } from '@/shared/ui';
 import { ReviewSection } from '@/features/shared/ReviewSection';
+import { tr } from '@/shared/i18n/tr';
+import { venueCover } from '@/shared/lib/photos';
 
 type Tab = 'general' | 'photos' | 'schedule' | 'amenities' | 'blocked' | 'bookings' | 'stats' | 'workstations' | 'games' | 'reviews';
 
@@ -57,30 +59,32 @@ export function OwnerVenueManagePage() {
   const isClub = venue.venueType === 'computer_club';
 
   const tabItems: { value: Tab; label: string }[] = [
-    { value: 'general', label: 'Основное' },
-    { value: 'photos', label: 'Фото' },
-    { value: 'schedule', label: 'Расписание' },
-    { value: 'amenities', label: 'Услуги' },
-    { value: 'blocked', label: 'Блокировки' },
-    { value: 'bookings', label: 'Бронирования' },
-    { value: 'stats', label: 'Статистика' },
+    { value: 'general', label: tr('Основное') },
+    { value: 'photos', label: tr('Фото') },
+    { value: 'schedule', label: tr('Расписание') },
+    { value: 'amenities', label: tr('Услуги') },
+    { value: 'blocked', label: tr('Блокировки') },
+    { value: 'bookings', label: tr('Бронирования') },
+    { value: 'stats', label: tr('Статистика') },
     ...(isClub
       ? ([
-          { value: 'workstations', label: 'ПК и схема' },
-          { value: 'games', label: 'Игры' },
+          { value: 'workstations', label: tr('ПК и схема') },
+          { value: 'games', label: tr('Игры') },
         ] as { value: Tab; label: string }[])
       : []),
-    { value: 'reviews', label: 'Отзывы' },
+    { value: 'reviews', label: tr('Отзывы') },
   ];
 
   return (
     <Container className="pb-16">
       <PageHeader
         title={venue.name}
+        eyebrow={tr('Управление объектом')}
+        image={venueCover(venue).src}
         subtitle={`${venue.city}, ${venue.address}`}
         actions={
-          <Link to={isClub ? `/clubs/${venue.id}` : `/stadiums/${venue.id}`} className="text-sm font-medium text-brand-600 hover:underline">
-            Открыть публичную страницу →
+          <Link to={isClub ? `/clubs/${venue.id}` : `/stadiums/${venue.id}`} className="btn btn-ghost btn-sm">
+            {tr('Открыть публичную страницу →')}
           </Link>
         }
       />
@@ -161,7 +165,7 @@ function GeneralTab({ venue, isClub }: { venue: GetStadiumDTOs; isClub: boolean 
             refundPercentage: Number(refundPercentage),
           }),
     onSuccess: () => {
-      toast.success('Изменения сохранены');
+      toast.success(tr('Изменения сохранены'));
       queryClient.invalidateQueries({ queryKey: queryKeys.stadium(venue.id) });
       queryClient.invalidateQueries({ queryKey: queryKeys.club(venue.id) });
       queryClient.invalidateQueries({ queryKey: queryKeys.myStadiums });
@@ -170,7 +174,7 @@ function GeneralTab({ venue, isClub }: { venue: GetStadiumDTOs; isClub: boolean 
 
   return (
     <Card className="max-w-3xl">
-      <CardHeader title="Основные настройки, цены и правила отмены" />
+      <CardHeader title={tr('Основные настройки, цены и правила отмены')} />
       <CardBody>
         <form
           onSubmit={(e) => {
@@ -179,53 +183,53 @@ function GeneralTab({ venue, isClub }: { venue: GetStadiumDTOs; isClub: boolean 
           }}
           className="space-y-4"
         >
-          <Field label="Название" required>
+          <Field label={tr('Название')} required>
             <Input required value={name} onChange={(e) => setName(e.target.value)} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Город" required>
+            <Field label={tr('Город')} required>
               <Input required value={city} onChange={(e) => setCity(e.target.value)} />
             </Field>
-            <Field label="Адрес" required>
+            <Field label={tr('Адрес')} required>
               <Input required value={address} onChange={(e) => setAddress(e.target.value)} />
             </Field>
           </div>
-          <Field label="Описание">
+          <Field label={tr('Описание')}>
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Field label="Цена / час (сум)">
+            <Field label={tr('Цена / час (сум)')}>
               <Input type="number" min={0} value={pricePerHour} onChange={(e) => setPricePerHour(e.target.value)} />
             </Field>
-            <Field label="Скидка (%)">
+            <Field label={tr('Скидка (%)')}>
               <Input type="number" min={0} max={90} value={discountPercentage} onChange={(e) => setDiscountPercentage(e.target.value)} />
             </Field>
-            <Field label="Беспл. отмена (ч)">
+            <Field label={tr('Беспл. отмена (ч)')}>
               <Input type="number" min={0} value={freeCancellationHours} onChange={(e) => setFreeCancellationHours(e.target.value)} />
             </Field>
-            <Field label="Возврат (%)">
+            <Field label={tr('Возврат (%)')}>
               <Input type="number" min={0} max={100} value={refundPercentage} onChange={(e) => setRefundPercentage(e.target.value)} />
             </Field>
           </div>
           {isClub && (
             <div className="space-y-4 rounded-xl border border-ink-100 bg-ink-50 p-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Аренда всего зала / час (сум)">
+                <Field label={tr('Аренда всего зала / час (сум)')}>
                   <Input type="number" min={0} value={fullVenuePricePerHour} onChange={(e) => setFullVenuePricePerHour(e.target.value)} />
                 </Field>
-                <Field label="Общее количество ПК">
+                <Field label={tr('Общее количество ПК')}>
                   <Input type="number" min={1} value={totalPCs} onChange={(e) => setTotalPCs(e.target.value)} />
                 </Field>
               </div>
               <div className="flex flex-wrap gap-6">
-                <Checkbox label="Есть VIP-зона" checked={vipZoneAvailable} onChange={(e) => setVipZoneAvailable(e.target.checked)} />
-                <Checkbox label="Есть консольная зона" checked={consoleZoneAvailable} onChange={(e) => setConsoleZoneAvailable(e.target.checked)} />
+                <Checkbox label={tr('Есть VIP-зона')} checked={vipZoneAvailable} onChange={(e) => setVipZoneAvailable(e.target.checked)} />
+                <Checkbox label={tr('Есть консольная зона')} checked={consoleZoneAvailable} onChange={(e) => setConsoleZoneAvailable(e.target.checked)} />
               </div>
             </div>
           )}
           <div className="flex justify-end">
             <Button type="submit" loading={save.isPending}>
-              Сохранить
+              {tr('Сохранить')}
             </Button>
           </div>
         </form>
@@ -246,7 +250,7 @@ function PhotosTab({ stadiumId }: { stadiumId: string }) {
   const upload = useMutation({
     mutationFn: (files: File[]) => stadiumsApi.uploadPhotos(stadiumId, files),
     onSuccess: () => {
-      toast.success('Фотографии загружены');
+      toast.success(tr('Фотографии загружены'));
       queryClient.invalidateQueries({ queryKey: ['owner', 'photos', stadiumId] });
       queryClient.invalidateQueries({ queryKey: queryKeys.stadium(stadiumId) });
     },
@@ -255,7 +259,7 @@ function PhotosTab({ stadiumId }: { stadiumId: string }) {
   const setPrimary = useMutation({
     mutationFn: (photoId: string) => stadiumsApi.setPrimaryPhoto(stadiumId, photoId),
     onSuccess: () => {
-      toast.success('Главное фото обновлено');
+      toast.success(tr('Главное фото обновлено'));
       queryClient.invalidateQueries({ queryKey: ['owner', 'photos', stadiumId] });
     },
   });
@@ -263,7 +267,7 @@ function PhotosTab({ stadiumId }: { stadiumId: string }) {
   const remove = useMutation({
     mutationFn: (photoId: string) => stadiumsApi.removePhoto(stadiumId, photoId),
     onSuccess: () => {
-      toast.success('Фото удалено');
+      toast.success(tr('Фото удалено'));
       queryClient.invalidateQueries({ queryKey: ['owner', 'photos', stadiumId] });
     },
   });
@@ -271,11 +275,11 @@ function PhotosTab({ stadiumId }: { stadiumId: string }) {
   return (
     <Card>
       <CardHeader
-        title="Фотографии (до 10 шт)"
+        title={tr('Фотографии (до 10 шт)')}
         action={
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700">
+          <label className="btn btn-primary btn-sm cursor-pointer">
             <ImagePlus className="size-4" />
-            {upload.isPending ? 'Загрузка…' : 'Загрузить фото'}
+            {upload.isPending ? tr('Загрузка…') : tr('Загрузить фото')}
             <input
               type="file"
               accept="image/*"
@@ -294,7 +298,7 @@ function PhotosTab({ stadiumId }: { stadiumId: string }) {
         {isLoading ? (
           <Spinner />
         ) : photos.length === 0 ? (
-          <EmptyState title="Фотографий нет" />
+          <EmptyState title={tr('Фотографий нет')} />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {photos.map((p) => {
@@ -306,13 +310,13 @@ function PhotosTab({ stadiumId }: { stadiumId: string }) {
                   </div>
                   <div className="flex items-center justify-between p-2">
                     {p.isPrimary ? (
-                      <Badge tone="success">Главное</Badge>
+                      <Badge tone="success">{tr('Главное')}</Badge>
                     ) : (
                       <Button size="sm" variant="ghost" icon={<Star className="size-3.5" />} onClick={() => setPrimary.mutate(p.id)}>
-                        Сделать главным
+                        {tr('Сделать главным')}
                       </Button>
                     )}
-                    <Button size="sm" variant="ghost" aria-label="Удалить" onClick={() => remove.mutate(p.id)}>
+                    <Button size="sm" variant="ghost" aria-label={tr('Удалить')} onClick={() => remove.mutate(p.id)}>
                       <Trash2 className="size-4 text-red-600" />
                     </Button>
                   </div>
@@ -359,14 +363,14 @@ function ScheduleTab({ stadiumId }: { stadiumId: string }) {
           .map((r) => ({ dayOfWeek: r.dayOfWeek, openTime: `${r.openTime}:00`, closeTime: `${r.closeTime}:00` })),
       ),
     onSuccess: () => {
-      toast.success('Расписание сохранено');
+      toast.success(tr('Расписание сохранено'));
       queryClient.invalidateQueries({ queryKey: queryKeys.stadium(stadiumId) });
     },
   });
 
   return (
     <Card className="max-w-2xl">
-      <CardHeader title="Расписание работы по дням недели" />
+      <CardHeader title={tr('Расписание работы по дням недели')} />
       <CardBody className="space-y-3">
         {rows.map((r, i) => (
           <div key={r.dayOfWeek} className="flex flex-wrap items-center gap-3 rounded-lg border border-ink-100 p-3">
@@ -396,7 +400,7 @@ function ScheduleTab({ stadiumId }: { stadiumId: string }) {
         ))}
         <div className="flex justify-end pt-2">
           <Button loading={save.isPending} onClick={() => save.mutate()}>
-            Сохранить расписание
+            {tr('Сохранить расписание')}
           </Button>
         </div>
       </CardBody>
@@ -424,7 +428,7 @@ function AmenitiesTab({ stadiumId }: { stadiumId: string }) {
         additionalPrice: Number(additionalPrice),
       }),
     onSuccess: () => {
-      toast.success('Услуга добавлена');
+      toast.success(tr('Услуга добавлена'));
       setDescription('');
       setAdditionalPrice('0');
       queryClient.invalidateQueries({ queryKey: ['owner', 'amenities', stadiumId] });
@@ -441,9 +445,9 @@ function AmenitiesTab({ stadiumId }: { stadiumId: string }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader title="Добавить услугу" />
+        <CardHeader title={tr('Добавить услугу')} />
         <CardBody className="space-y-4">
-          <Field label="Тип услуги">
+          <Field label={tr('Тип услуги')}>
             <Select value={amenityType} onChange={(e) => setAmenityType(e.target.value)}>
               {Object.entries(amenityTypes).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -452,30 +456,30 @@ function AmenitiesTab({ stadiumId }: { stadiumId: string }) {
               ))}
             </Select>
           </Field>
-          <Field label="Описание">
-            <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Например: мячи и манишки" />
+          <Field label={tr('Описание')}>
+            <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('Например: мячи и манишки')} />
           </Field>
-          <Field label="Доплата (сум)">
+          <Field label={tr('Доплата (сум)')}>
             <Input type="number" min={0} value={additionalPrice} onChange={(e) => setAdditionalPrice(e.target.value)} />
           </Field>
           <Button icon={<Plus className="size-4" />} loading={add.isPending} onClick={() => add.mutate()}>
-            Добавить
+            {tr('Добавить')}
           </Button>
         </CardBody>
       </Card>
 
       <Card>
-        <CardHeader title="Текущие услуги" />
+        <CardHeader title={tr('Текущие услуги')} />
         <CardBody className="divide-y divide-ink-100">
           {items.length === 0 ? (
-            <EmptyState title="Услуги не добавлены" />
+            <EmptyState title={tr('Услуги не добавлены')} />
           ) : (
             items.map((a) => (
               <div key={a.id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
                 <div>
                   <p className="text-sm font-medium text-ink-900">{amenityTypes[a.amenityType] ?? a.amenityType}</p>
                   <p className="text-xs text-ink-500">
-                    {a.description || '—'} • {a.additionalPrice > 0 ? `+${formatMoney(a.additionalPrice)}` : 'Бесплатно'}
+                    {a.description || '—'} • {a.additionalPrice > 0 ? `+${formatMoney(a.additionalPrice)}` : tr('Бесплатно')}
                   </p>
                 </div>
                 <Button size="sm" variant="ghost" onClick={() => remove.mutate(a.id)}>
@@ -518,7 +522,7 @@ function BlockedTimesTab({ stadiumId, isClub }: { stadiumId: string; isClub: boo
         reason: reason.trim() || null,
       }),
     onSuccess: () => {
-      toast.success('Время заблокировано');
+      toast.success(tr('Время заблокировано'));
       setReason('');
       queryClient.invalidateQueries({ queryKey: queryKeys.blockedTimes(stadiumId) });
     },
@@ -532,40 +536,40 @@ function BlockedTimesTab({ stadiumId, isClub }: { stadiumId: string; isClub: boo
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader title="Заблокировать время" subtitle="Техобслуживание, ремонт или личные нужды" />
+        <CardHeader title={tr('Заблокировать время')} subtitle={tr('Техобслуживание, ремонт или личные нужды')} />
         <CardBody className="space-y-4">
           {isClub && pcs.length > 0 && (
-            <Field label="Рабочее место (опционально)">
+            <Field label={tr('Рабочее место (опционально)')}>
               <Select value={workstationId} onChange={(e) => setWorkstationId(e.target.value)}>
-                <option value="">Весь клуб целиком</option>
+                <option value="">{tr('Весь клуб целиком')}</option>
                 {pcs.map((pc) => (
                   <option key={pc.id} value={pc.id}>
-                    ПК #{pc.workstationNumber} ({workstationTypes[pc.workstationType] ?? pc.workstationType})
+                    {tr('ПК #')}{pc.workstationNumber} ({workstationTypes[pc.workstationType] ?? pc.workstationType})
                   </option>
                 ))}
               </Select>
             </Field>
           )}
-          <Field label="Начало" required>
+          <Field label={tr('Начало')} required>
             <Input type="datetime-local" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
           </Field>
-          <Field label="Конец" required>
+          <Field label={tr('Конец')} required>
             <Input type="datetime-local" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
           </Field>
-          <Field label="Причина">
-            <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Профилактика покрытия / ремонт" />
+          <Field label={tr('Причина')}>
+            <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={tr('Профилактика покрытия / ремонт')} />
           </Field>
           <Button disabled={!startTime || !endTime} loading={add.isPending} onClick={() => add.mutate()}>
-            Заблокировать
+            {tr('Заблокировать')}
           </Button>
         </CardBody>
       </Card>
 
       <Card>
-        <CardHeader title="Активные блокировки" />
+        <CardHeader title={tr('Активные блокировки')} />
         <CardBody className="divide-y divide-ink-100">
           {items.length === 0 ? (
-            <EmptyState title="Блокировок нет" />
+            <EmptyState title={tr('Блокировок нет')} />
           ) : (
             items.map((b) => (
               <div key={b.id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
@@ -615,15 +619,15 @@ function OwnerBookingsTab({ stadiumId, isClub }: { stadiumId: string; isClub: bo
   const confirmBooking = useMutation({
     mutationFn: (id: string) => bookingsApi.confirm(id),
     onSuccess: () => {
-      toast.success('Бронирование подтверждено');
+      toast.success(tr('Бронирование подтверждено'));
       queryClient.invalidateQueries({ queryKey: ['owner', 'bookings', stadiumId] });
     },
   });
 
   const cancelBooking = useMutation({
-    mutationFn: (id: string) => bookingsApi.cancel(id, 'Отменено владельцем'),
+    mutationFn: (id: string) => bookingsApi.cancel(id, tr('Отменено владельцем')),
     onSuccess: () => {
-      toast.info('Бронирование отменено');
+      toast.info(tr('Бронирование отменено'));
       queryClient.invalidateQueries({ queryKey: ['owner', 'bookings', stadiumId] });
     },
   });
@@ -631,25 +635,25 @@ function OwnerBookingsTab({ stadiumId, isClub }: { stadiumId: string; isClub: bo
   return (
     <Card>
       <CardHeader
-        title="Бронирования объекта"
+        title={tr('Бронирования объекта')}
         action={
           <div className="flex flex-wrap gap-2">
             {isClub && pcs.length > 0 && (
               <Select className="w-36" value={workstationId} onChange={(e) => { setWorkstationId(e.target.value); setPage(1); }}>
-                <option value="">Все ПК</option>
+                <option value="">{tr('Все ПК')}</option>
                 {pcs.map((pc) => (
                   <option key={pc.id} value={pc.id}>
-                    ПК #{pc.workstationNumber}
+                    {tr('ПК #')}{pc.workstationNumber}
                   </option>
                 ))}
               </Select>
             )}
             <Select className="w-44" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}>
-              <option value="">Все статусы</option>
-              <option value="pending">Ожидает оплаты</option>
-              <option value="confirmed">Оплачено</option>
-              <option value="completed">Завершено</option>
-              <option value="cancelled">Отменено</option>
+              <option value="">{tr('Все статусы')}</option>
+              <option value="pending">{tr('Ожидает оплаты')}</option>
+              <option value="confirmed">{tr('Оплачено')}</option>
+              <option value="completed">{tr('Завершено')}</option>
+              <option value="cancelled">{tr('Отменено')}</option>
             </Select>
           </div>
         }
@@ -658,7 +662,7 @@ function OwnerBookingsTab({ stadiumId, isClub }: { stadiumId: string; isClub: bo
         {isLoading ? (
           <Spinner />
         ) : !data || data.items.length === 0 ? (
-          <EmptyState title="Бронирований пока нет" />
+          <EmptyState title={tr('Бронирований пока нет')} />
         ) : (
           <div className="space-y-4">
             <div className="divide-y divide-ink-100">
@@ -671,18 +675,18 @@ function OwnerBookingsTab({ stadiumId, isClub }: { stadiumId: string; isClub: bo
                     </div>
                     <p className="text-xs text-ink-500">
                       {formatDateTime(b.startTime)} — {formatDateTime(b.endTime)} • {formatMoney(b.totalPrice)}
-                      {b.workstationNumbers.length > 0 && ` • ПК: ${b.workstationNumbers.map((n) => `#${n}`).join(', ')}`}
+                      {b.workstationNumbers.length > 0 && tr(' • ПК: {0}', b.workstationNumbers.map((n) => `#${n}`).join(', '))}
                     </p>
                   </div>
                   <div className="flex gap-2">
                     {b.status === 'pending' && (
                       <Button size="sm" icon={<Check className="size-4" />} onClick={() => confirmBooking.mutate(b.id)}>
-                        Подтвердить
+                        {tr('Подтвердить')}
                       </Button>
                     )}
                     {(b.status === 'pending' || b.status === 'confirmed') && (
                       <Button size="sm" variant="outline" icon={<X className="size-4" />} onClick={() => cancelBooking.mutate(b.id)}>
-                        Отменить
+                        {tr('Отменить')}
                       </Button>
                     )}
                   </div>
@@ -712,23 +716,23 @@ function OwnerStatsTab({ stadiumId }: { stadiumId: string }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Общий доход" value={formatMoney(stats.totalRevenue)} />
-        <Stat label="Всего бронирований" value={stats.totalBookings} hint={`Завершено: ${stats.completedBookings}, отмен: ${stats.cancelledBookings}`} />
-        <Stat label="Загруженность" value={formatPercent(stats.occupancyRate)} hint={`Забронировано ${stats.bookedHours} ч.`} />
-        <Stat label="Средний рейтинг" value={stats.averageRating.toFixed(1)} hint={`Отзывов: ${stats.totalReviews}`} />
+        <Stat label={tr('Общий доход')} value={formatMoney(stats.totalRevenue)} />
+        <Stat label={tr('Всего бронирований')} value={stats.totalBookings} hint={tr('Завершено: {0}, отмен: {1}', stats.completedBookings, stats.cancelledBookings)} />
+        <Stat label={tr('Загруженность')} value={formatPercent(stats.occupancyRate)} hint={tr('Забронировано {0} ч.', stats.bookedHours)} />
+        <Stat label={tr('Средний рейтинг')} value={stats.averageRating.toFixed(1)} hint={tr('Отзывов: {0}', stats.totalReviews)} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader
-            title={periodMode === 'day' ? 'Доход по дням' : 'Доход по месяцам'}
+            title={periodMode === 'day' ? tr('Доход по дням') : tr('Доход по месяцам')}
             action={
               <div className="flex gap-1">
                 <Button size="sm" variant={periodMode === 'day' ? 'primary' : 'outline'} onClick={() => setPeriodMode('day')}>
-                  Дни
+                  {tr('Дни')}
                 </Button>
                 <Button size="sm" variant={periodMode === 'month' ? 'primary' : 'outline'} onClick={() => setPeriodMode('month')}>
-                  Месяцы
+                  {tr('Месяцы')}
                 </Button>
               </div>
             }
@@ -736,26 +740,26 @@ function OwnerStatsTab({ stadiumId }: { stadiumId: string }) {
           <CardBody className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={revenueSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e4e7ec" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--rule-soft)" />
                 <XAxis dataKey="period" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar dataKey="revenue" fill="#039855" radius={[6, 6, 0, 0]} name="Доход (сум)" />
+                <Tooltip contentStyle={{ background: 'var(--surface)', border: '1px solid var(--rule)', color: 'var(--ink)' }} cursor={{ fill: 'var(--surface-2)' }} />
+                <Bar dataKey="revenue" fill="var(--primary)" radius={0} name={tr('Доход (сум)')} />
               </BarChart>
             </ResponsiveContainer>
           </CardBody>
         </Card>
 
         <Card>
-          <CardHeader title="Загруженность по часам" />
+          <CardHeader title={tr('Загруженность по часам')} />
           <CardBody className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.loadByHour}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e4e7ec" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--rule-soft)" />
                 <XAxis dataKey="hour" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar dataKey="bookings" fill="#4f46e5" radius={[6, 6, 0, 0]} name="Бронирований" />
+                <Tooltip contentStyle={{ background: 'var(--surface)', border: '1px solid var(--rule)', color: 'var(--ink)' }} cursor={{ fill: 'var(--surface-2)' }} />
+                <Bar dataKey="bookings" fill="var(--accent-ink)" radius={0} name={tr('Бронирований')} />
               </BarChart>
             </ResponsiveContainer>
           </CardBody>
@@ -764,7 +768,7 @@ function OwnerStatsTab({ stadiumId }: { stadiumId: string }) {
 
       {stats.revenueByWorkstationType.length > 0 && (
         <Card>
-          <CardHeader title="Доход по типам мест (Standard / VIP / Console)" />
+          <CardHeader title={tr('Доход по типам мест (Standard / VIP / Console)')} />
           <CardBody className="grid gap-3 sm:grid-cols-3">
             {stats.revenueByWorkstationType.map((r) => (
               <Stat key={r.workstationType} label={workstationTypes[r.workstationType] ?? r.workstationType} value={formatMoney(r.revenue)} />
@@ -775,17 +779,17 @@ function OwnerStatsTab({ stadiumId }: { stadiumId: string }) {
 
       {stats.workstations.length > 0 && (
         <Card>
-          <CardHeader title="Статистика по каждому ПК" />
+          <CardHeader title={tr('Статистика по каждому ПК')} />
           <CardBody className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-ink-100 bg-ink-50 text-xs uppercase text-ink-500">
                   <tr>
-                    <th className="px-4 py-2.5">ПК</th>
-                    <th className="px-4 py-2.5">Тип</th>
-                    <th className="px-4 py-2.5">Броней</th>
-                    <th className="px-4 py-2.5">Часов</th>
-                    <th className="px-4 py-2.5">Доход</th>
+                    <th className="px-4 py-2.5">{tr('ПК')}</th>
+                    <th className="px-4 py-2.5">{tr('Тип')}</th>
+                    <th className="px-4 py-2.5">{tr('Броней')}</th>
+                    <th className="px-4 py-2.5">{tr('Часов')}</th>
+                    <th className="px-4 py-2.5">{tr('Доход')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ink-100">
@@ -794,7 +798,7 @@ function OwnerStatsTab({ stadiumId }: { stadiumId: string }) {
                       <td className="px-4 py-2.5 font-medium text-ink-900">#{w.workstationNumber}</td>
                       <td className="px-4 py-2.5">{workstationTypes[w.workstationType] ?? w.workstationType}</td>
                       <td className="px-4 py-2.5">{w.bookings}</td>
-                      <td className="px-4 py-2.5">{w.bookedHours} ч.</td>
+                      <td className="px-4 py-2.5">{w.bookedHours} {tr('ч.')}</td>
                       <td className="px-4 py-2.5 font-medium text-brand-700">{formatMoney(w.revenue)}</td>
                     </tr>
                   ))}
@@ -845,7 +849,7 @@ function WorkstationsTab({ clubId }: { clubId: string }) {
         positionY: Number(positionY),
       }),
     onSuccess: () => {
-      toast.success('Рабочее место добавлено');
+      toast.success(tr('Рабочее место добавлено'));
       setWorkstationNumber(String(Number(workstationNumber) + 1));
       setPositionX(String((Number(positionX) + 1) % 6));
       queryClient.invalidateQueries({ queryKey: queryKeys.workstations(clubId) });
@@ -856,7 +860,7 @@ function WorkstationsTab({ clubId }: { clubId: string }) {
     mutationFn: ({ pcId, isAvailable }: { pcId: string; isAvailable: boolean }) =>
       clubsApi.updateWorkstation(clubId, pcId, { isAvailable }),
     onSuccess: () => {
-      toast.success('Доступность ПК обновлена');
+      toast.success(tr('Доступность ПК обновлена'));
       queryClient.invalidateQueries({ queryKey: queryKeys.workstations(clubId) });
     },
   });
@@ -869,13 +873,13 @@ function WorkstationsTab({ clubId }: { clubId: string }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader title="Добавить ПК / консоль" />
+        <CardHeader title={tr('Добавить ПК / консоль')} />
         <CardBody className="space-y-3">
           <div className="grid grid-cols-3 gap-3">
-            <Field label="Номер">
+            <Field label={tr('Номер')}>
               <Input type="number" min={1} value={workstationNumber} onChange={(e) => setWorkstationNumber(e.target.value)} />
             </Field>
-            <Field label="Тип">
+            <Field label={tr('Тип')}>
               <Select value={workstationType} onChange={(e) => setWorkstationType(e.target.value)}>
                 {Object.entries(workstationTypes).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -884,7 +888,7 @@ function WorkstationsTab({ clubId }: { clubId: string }) {
                 ))}
               </Select>
             </Field>
-            <Field label="Цена / ч">
+            <Field label={tr('Цена / ч')}>
               <Input type="number" min={0} value={pricePerHour} onChange={(e) => setPricePerHour(e.target.value)} />
             </Field>
           </div>
@@ -897,47 +901,47 @@ function WorkstationsTab({ clubId }: { clubId: string }) {
             </Field>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <Field label="RAM (ГБ)">
+            <Field label={tr('RAM (ГБ)')}>
               <Input type="number" value={ramGb} onChange={(e) => setRamGb(e.target.value)} />
             </Field>
-            <Field label='Монитор (")'>
+            <Field label={tr('Монитор (")')}>
               <Input type="number" value={monitorSize} onChange={(e) => setMonitorSize(e.target.value)} />
             </Field>
-            <Field label="Гц">
+            <Field label={tr('Гц')}>
               <Input type="number" value={monitorHz} onChange={(e) => setMonitorHz(e.target.value)} />
             </Field>
           </div>
-          <Field label="Периферия">
+          <Field label={tr('Периферия')}>
             <Input placeholder="Logitech G Pro X, HyperX Cloud" value={peripherals} onChange={(e) => setPeripherals(e.target.value)} />
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Позиция X на схеме">
+            <Field label={tr('Позиция X на схеме')}>
               <Input type="number" min={0} value={positionX} onChange={(e) => setPositionX(e.target.value)} />
             </Field>
-            <Field label="Позиция Y на схеме">
+            <Field label={tr('Позиция Y на схеме')}>
               <Input type="number" min={0} value={positionY} onChange={(e) => setPositionY(e.target.value)} />
             </Field>
           </div>
           <Button icon={<Plus className="size-4" />} loading={add.isPending} onClick={() => add.mutate()}>
-            Добавить место
+            {tr('Добавить место')}
           </Button>
         </CardBody>
       </Card>
 
       <Card>
-        <CardHeader title={`Рабочие места (${pcs.length})`} />
+        <CardHeader title={tr('Рабочие места ({0})', pcs.length)} />
         <CardBody className="divide-y divide-ink-100">
           {pcs.length === 0 ? (
-            <EmptyState title="ПК ещё не добавлены" />
+            <EmptyState title={tr('ПК ещё не добавлены')} />
           ) : (
             pcs.map((pc) => (
               <div key={pc.id} className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0 text-sm">
                 <div>
                   <p className="font-medium text-ink-900">
-                    ПК #{pc.workstationNumber} ({workstationTypes[pc.workstationType] ?? pc.workstationType}) — {formatMoney(pc.pricePerHour)}/ч
+                    {tr('ПК #')}{pc.workstationNumber} ({workstationTypes[pc.workstationType] ?? pc.workstationType}) — {formatMoney(pc.pricePerHour)}{tr('/ч')}
                   </p>
                   <p className="text-xs text-ink-500">
-                    {[pc.cpu, pc.gpu, pc.ramGb ? `${pc.ramGb}GB` : null].filter(Boolean).join(' • ') || 'Без описания'}
+                    {[pc.cpu, pc.gpu, pc.ramGb ? `${pc.ramGb}GB` : null].filter(Boolean).join(' • ') || tr('Без описания')}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -946,7 +950,7 @@ function WorkstationsTab({ clubId }: { clubId: string }) {
                     variant="outline"
                     onClick={() => toggleAvailable.mutate({ pcId: pc.id, isAvailable: !pc.isAvailable })}
                   >
-                    {pc.isAvailable ? 'Отключить' : 'Включить'}
+                    {pc.isAvailable ? tr('Отключить') : tr('Включить')}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => remove.mutate(pc.id)}>
                     <Trash2 className="size-4 text-red-600" />
@@ -975,7 +979,7 @@ function GamesTab({ clubId }: { clubId: string }) {
   const add = useMutation({
     mutationFn: () => clubsApi.addGame(clubId, { gameName: gameName.trim(), isInstalled }),
     onSuccess: () => {
-      toast.success('Игра добавлена');
+      toast.success(tr('Игра добавлена'));
       setGameName('');
       queryClient.invalidateQueries({ queryKey: queryKeys.games(clubId) });
     },
@@ -990,7 +994,7 @@ function GamesTab({ clubId }: { clubId: string }) {
   const uploadIcon = useMutation({
     mutationFn: ({ gameId, file }: { gameId: string; file: File }) => clubsApi.uploadGameIcon(clubId, gameId, file),
     onSuccess: () => {
-      toast.success('Иконка игры загружена');
+      toast.success(tr('Иконка игры загружена'));
       queryClient.invalidateQueries({ queryKey: queryKeys.games(clubId) });
     },
   });
@@ -1003,23 +1007,23 @@ function GamesTab({ clubId }: { clubId: string }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader title="Добавить игру" />
+        <CardHeader title={tr('Добавить игру')} />
         <CardBody className="space-y-4">
-          <Field label="Название игры" required>
+          <Field label={tr('Название игры')} required>
             <Input value={gameName} onChange={(e) => setGameName(e.target.value)} placeholder="CS2, Dota 2, Valorant..." />
           </Field>
-          <Checkbox label="Игра установлена на ПК" checked={isInstalled} onChange={(e) => setIsInstalled(e.target.checked)} />
+          <Checkbox label={tr('Игра установлена на ПК')} checked={isInstalled} onChange={(e) => setIsInstalled(e.target.checked)} />
           <Button disabled={!gameName.trim()} loading={add.isPending} onClick={() => add.mutate()}>
-            Добавить игру
+            {tr('Добавить игру')}
           </Button>
         </CardBody>
       </Card>
 
       <Card>
-        <CardHeader title={`Игры клуба (${games.length})`} />
+        <CardHeader title={tr('Игры клуба ({0})', games.length)} />
         <CardBody className="divide-y divide-ink-100">
           {games.length === 0 ? (
-            <EmptyState title="Игры не добавлены" />
+            <EmptyState title={tr('Игры не добавлены')} />
           ) : (
             games.map((g) => {
               const iconUrl = safeMediaUrl(g.gameIcon);
@@ -1032,13 +1036,13 @@ function GamesTab({ clubId }: { clubId: string }) {
                       type="button"
                       onClick={() => toggleInstalled.mutate({ gameId: g.id, gameName: g.gameName, isInstalled: !g.isInstalled })}
                     >
-                      <Badge tone={g.isInstalled ? 'success' : 'neutral'}>{g.isInstalled ? 'Установлена' : 'Не установлена'}</Badge>
+                      <Badge tone={g.isInstalled ? 'success' : 'neutral'}>{g.isInstalled ? tr('Установлена') : tr('Не установлена')}</Badge>
                     </button>
                   </div>
                   <div className="flex items-center gap-1">
                     <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-ink-200 px-2 py-1 text-xs text-ink-700 hover:bg-ink-50">
                       <ImagePlus className="size-3.5" />
-                      Иконка
+                      {tr('Иконка')}
                       <input
                         type="file"
                         accept="image/*"

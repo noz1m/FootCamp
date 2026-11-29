@@ -32,7 +32,8 @@ public class BookingService(
     INotificationService notificationService,
     IHttpContextAccessor httpContextAccessor,
     ILogger<BookingService> logger,
-    IMapper mapper) : IBookingService
+    IMapper mapper,
+    IVenueBookingLock venueLock) : IBookingService
 {
     private string? GetCurrentUserId()
     {
@@ -248,6 +249,10 @@ public class BookingService(
             if (amenities.Count != amenityIds.Count)
                 return Response<GetBookingDTOs>.Fail("One or more amenities were not found for this stadium.", HttpStatusCode.BadRequest);
 
+            // Проверка свободного времени и вставка — под блокировкой объекта, иначе параллельные запросы
+            // на один слот оба проходят проверку (двойная бронь). Без Commit блокировка снимается откатом.
+            await using var venueLockHandle = await venueLock.AcquireAsync(stadium.Id);
+
             var (error, status, basePrice) = await ValidateAndCalculateAsync(
                 stadium, startTime, endTime, bookingType, workstations, null);
             if (error != null)
@@ -288,6 +293,7 @@ public class BookingService(
             }).ToList();
 
             await bookingRepository.CreateAsync(booking);
+            await venueLockHandle.CommitAsync();
 
             var result = await bookingRepository.GetByIdAsync(booking.Id);
             var resultDto = mapper.MapOrDefault<GetBookingDTOs>(result);
@@ -310,6 +316,7 @@ public class BookingService(
 
     public async Task<Response<GetBookingDTOs>> UpdateBookingAsync(Guid id, UpdateBookingDTOs dto)
     {
+        IVenueLockHandle? venueLockHandle = null; // берётся только при переносе времени
         try
         {
             var booking = await bookingRepository.GetByIdAsync(id);
@@ -341,6 +348,7 @@ public class BookingService(
                     return Response<GetBookingDTOs>.Fail("Stadium not found.", HttpStatusCode.NotFound);
 
                 var workstations = booking.BookingPCs.Select(bp => bp.Workstation).ToList();
+                venueLockHandle = await venueLock.AcquireAsync(booking.StadiumId);
                 var (error, status, basePrice) = await ValidateAndCalculateAsync(
                     stadium, startTime, endTime, booking.BookingType, workstations, booking.Id);
                 if (error != null)
@@ -358,6 +366,8 @@ public class BookingService(
 
             mapper.Map(dto, booking);
             await bookingRepository.UpdateAsync(booking);
+            if (venueLockHandle != null)
+                await venueLockHandle.CommitAsync();
 
             var result = await bookingRepository.GetByIdAsync(id);
             var resultDto = mapper.MapOrDefault<GetBookingDTOs>(result);
@@ -368,6 +378,11 @@ public class BookingService(
         {
             logger.LogError(ex, "Error occurred while updating booking with id: {Id}", id);
             return Response<GetBookingDTOs>.Fail("Failed to update booking.", HttpStatusCode.InternalServerError);
+        }
+        finally
+        {
+            if (venueLockHandle != null)
+                await venueLockHandle.DisposeAsync();
         }
     }
 

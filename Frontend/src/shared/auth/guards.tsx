@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router';
+import { Navigate, useLocation, useSearchParams } from 'react-router';
+import { safeInternalPath } from '../lib/url';
 import { PageLoader } from '../ui/Spinner';
 import { ForbiddenPage } from '../../app/ErrorPages';
 import { useAuth } from './AuthProvider';
@@ -20,9 +21,12 @@ export function RequireAuth({ children, roles }: { children: ReactNode; roles?: 
 }
 
 // Страницы входа/регистрации для уже вошедшего пользователя не нужны
+// После входа ведём на returnUrl: иначе этот редирект на «/» срабатывает раньше navigate(returnUrl) в LoginPage
+// и пользователь теряет страницу, с которой его отправили на вход.
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { status } = useAuth();
+  const [params] = useSearchParams();
   if (status === 'loading') return <PageLoader />;
-  if (status === 'authenticated') return <Navigate to="/" replace />;
+  if (status === 'authenticated') return <Navigate to={safeInternalPath(params.get('returnUrl'), '/')} replace />;
   return <>{children}</>;
 }

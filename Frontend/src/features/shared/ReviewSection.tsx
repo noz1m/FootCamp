@@ -27,6 +27,7 @@ import {
   useToast,
 } from '@/shared/ui';
 import { ReportModal } from './ReportModal';
+import { tr } from '@/shared/i18n/tr';
 
 export function ReviewSection({
   stadiumId,
@@ -76,7 +77,7 @@ export function ReviewSection({
   const removeMutation = useMutation({
     mutationFn: (id: string) => reviewsApi.remove(id),
     onSuccess: () => {
-      toast.success('Отзыв удалён');
+      toast.success(tr('Отзыв удалён'));
       queryClient.invalidateQueries({ queryKey: ['public', 'stadium-reviews', stadiumId] });
       queryClient.invalidateQueries({ queryKey: queryKeys.stadium(stadiumId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.club(stadiumId) });
@@ -86,12 +87,12 @@ export function ReviewSection({
   return (
     <Card>
       <CardHeader
-        title="Отзывы"
-        subtitle={data ? `Всего: ${data.totalRecords}` : undefined}
+        title={tr('Отзывы')}
+        subtitle={data ? tr('Всего: {0}', data.totalRecords) : undefined}
         action={
           status === 'authenticated' && (
             <Button size="sm" onClick={() => setCreateOpen(true)}>
-              Написать отзыв
+              {tr('Написать отзыв')}
             </Button>
           )
         }
@@ -99,7 +100,7 @@ export function ReviewSection({
       <CardBody className="space-y-4">
         <div className="flex flex-wrap gap-3">
           <Select
-            aria-label="Фильтр по рейтингу"
+            aria-label={tr('Фильтр по рейтингу')}
             className="w-44"
             value={minRating}
             onChange={(e) => {
@@ -107,13 +108,13 @@ export function ReviewSection({
               setPage(1);
             }}
           >
-            <option value="">Любая оценка</option>
-            <option value="5">Только 5 звёзд</option>
-            <option value="4">От 4 звёзд</option>
-            <option value="3">От 3 звёзд</option>
+            <option value="">{tr('Любая оценка')}</option>
+            <option value="5">{tr('Только 5 звёзд')}</option>
+            <option value="4">{tr('От 4 звёзд')}</option>
+            <option value="3">{tr('От 3 звёзд')}</option>
           </Select>
           <Select
-            aria-label="Сортировка отзывов"
+            aria-label={tr('Сортировка отзывов')}
             className="w-48"
             value={sortBy}
             onChange={(e) => {
@@ -121,8 +122,8 @@ export function ReviewSection({
               setPage(1);
             }}
           >
-            <option value="date">Сначала новые</option>
-            <option value="rating">Сначала с высоким рейтингом</option>
+            <option value="date">{tr('Сначала новые')}</option>
+            <option value="rating">{tr('Сначала с высоким рейтингом')}</option>
           </Select>
         </div>
 
@@ -133,7 +134,7 @@ export function ReviewSection({
         ) : error ? (
           <ErrorState error={error} onRetry={refetch} />
         ) : !data || data.items.length === 0 ? (
-          <EmptyState title="Отзывов пока нет" description="Станьте первым, кто поделится впечатлениями после посещения." />
+          <EmptyState title={tr('Отзывов пока нет')} description={tr('Станьте первым, кто поделится впечатлениями после посещения.')} />
         ) : (
           <div className="divide-y divide-ink-100">
             {data.items.map((review) => {
@@ -154,15 +155,15 @@ export function ReviewSection({
                     <div className="flex items-center gap-1">
                       {isAuthor && (
                         <>
-                          <Button variant="ghost" size="sm" onClick={() => setEditing(review)} aria-label="Редактировать отзыв">
+                          <Button variant="ghost" size="sm" onClick={() => setEditing(review)} aria-label={tr('Редактировать отзыв')}>
                             <Pencil className="size-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
-                            aria-label="Удалить отзыв"
+                            aria-label={tr('Удалить отзыв')}
                             onClick={async () => {
-                              const ok = await confirm({ title: 'Удалить отзыв?', danger: true, confirmText: 'Удалить' });
+                              const ok = await confirm({ title: tr('Удалить отзыв?'), danger: true, confirmText: tr('Удалить') });
                               if (ok) removeMutation.mutate(review.id);
                             }}
                           >
@@ -172,11 +173,11 @@ export function ReviewSection({
                       )}
                       {isOwner && !review.ownerResponse && (
                         <Button variant="outline" size="sm" onClick={() => setRespondingTo(review)} icon={<MessageSquareReply className="size-3.5" />}>
-                          Ответить
+                          {tr('Ответить')}
                         </Button>
                       )}
                       {status === 'authenticated' && !isAuthor && (
-                        <Button variant="ghost" size="sm" onClick={() => setReportingId(review.id)} aria-label="Пожаловаться на отзыв">
+                        <Button variant="ghost" size="sm" onClick={() => setReportingId(review.id)} aria-label={tr('Пожаловаться на отзыв')}>
                           <Flag className="size-4 text-ink-500" />
                         </Button>
                       )}
@@ -185,8 +186,8 @@ export function ReviewSection({
 
                   {(review.pcQualityRating || review.atmosphereRating) && (
                     <div className="flex flex-wrap gap-2">
-                      {review.pcQualityRating && <Badge tone="info">Качество ПК: {review.pcQualityRating}/5</Badge>}
-                      {review.atmosphereRating && <Badge tone="info">Атмосфера: {review.atmosphereRating}/5</Badge>}
+                      {review.pcQualityRating && <Badge tone="info">{tr('Качество ПК:')}{' '}{review.pcQualityRating}/5</Badge>}
+                      {review.atmosphereRating && <Badge tone="info">{tr('Атмосфера:')}{' '}{review.atmosphereRating}/5</Badge>}
                     </div>
                   )}
 
@@ -198,7 +199,7 @@ export function ReviewSection({
                         const safe = safeMediaUrl(u);
                         return safe ? (
                           <a key={idx} href={safe} target="_blank" rel="noreferrer" className="overflow-hidden rounded-lg border border-ink-100">
-                            <img src={safe} alt="Фото к отзыву" loading="lazy" className="h-20 w-24 object-cover" />
+                            <img src={safe} alt={tr('Фото к отзыву')} loading="lazy" className="h-20 w-24 object-cover" />
                           </a>
                         ) : null;
                       })}
@@ -207,7 +208,7 @@ export function ReviewSection({
 
                   {review.ownerResponse && (
                     <div className="rounded-lg border border-brand-100 bg-brand-50/50 p-3 text-sm">
-                      <p className="text-xs font-semibold text-brand-800">Ответ владельца</p>
+                      <p className="text-xs font-semibold text-brand-800">{tr('Ответ владельца')}</p>
                       <p className="mt-1 text-ink-700">{review.ownerResponse}</p>
                     </div>
                   )}
@@ -246,7 +247,7 @@ export function ReviewSection({
           onClose={() => setReportingId(null)}
           entityType="review"
           entityId={reportingId}
-          title="Пожаловаться на отзыв"
+          title={tr('Пожаловаться на отзыв')}
         />
       )}
     </Card>
@@ -301,7 +302,7 @@ function ReviewFormModal({
       return created;
     },
     onSuccess: () => {
-      toast.success(editing ? 'Отзыв обновлён' : 'Отзыв опубликован');
+      toast.success(editing ? tr('Отзыв обновлён') : tr('Отзыв опубликован'));
       queryClient.invalidateQueries({ queryKey: ['public', 'stadium-reviews', stadiumId] });
       queryClient.invalidateQueries({ queryKey: queryKeys.stadium(stadiumId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.club(stadiumId) });
@@ -315,54 +316,54 @@ function ReviewFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={editing ? 'Редактировать отзыв' : 'Новый отзыв'}
+      title={editing ? tr('Редактировать отзыв') : tr('Новый отзыв')}
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={save.isPending} onClick={() => save.mutate()}>
-            {editing ? 'Сохранить' : 'Опубликовать'}
+            {editing ? tr('Сохранить') : tr('Опубликовать')}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
         {!editing && bookings.length > 0 && (
-          <Field label="Бронирование">
+          <Field label={tr('Бронирование')}>
             <Select value={bookingId || bookings[0]?.id || ''} onChange={(e) => setBookingId(e.target.value)}>
               {bookings.map((b) => (
                 <option key={b.id} value={b.id}>
-                  Посещение от {formatDate(b.startTime)}
+                  {tr('Посещение от')}{' '}{formatDate(b.startTime)}
                 </option>
               ))}
             </Select>
           </Field>
         )}
         <div className="space-y-1.5">
-          <span className="block text-sm font-medium text-ink-700">Общая оценка</span>
-          <StarInput value={rating} onChange={setRating} label="Общая оценка" />
+          <span className="block text-sm font-medium text-ink-700">{tr('Общая оценка')}</span>
+          <StarInput value={rating} onChange={setRating} label={tr('Общая оценка')} />
         </div>
         {isClub && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <span className="block text-sm font-medium text-ink-700">Качество ПК</span>
-              <StarInput value={pcQualityRating} onChange={setPcQualityRating} label="Качество ПК" />
+              <span className="block text-sm font-medium text-ink-700">{tr('Качество ПК')}</span>
+              <StarInput value={pcQualityRating} onChange={setPcQualityRating} label={tr('Качество ПК')} />
             </div>
             <div className="space-y-1.5">
-              <span className="block text-sm font-medium text-ink-700">Атмосфера</span>
-              <StarInput value={atmosphereRating} onChange={setAtmosphereRating} label="Атмосфера" />
+              <span className="block text-sm font-medium text-ink-700">{tr('Атмосфера')}</span>
+              <StarInput value={atmosphereRating} onChange={setAtmosphereRating} label={tr('Атмосфера')} />
             </div>
           </div>
         )}
-        <Field label="Комментарий">
-          <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Поделитесь впечатлениями..." />
+        <Field label={tr('Комментарий')}>
+          <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder={tr('Поделитесь впечатлениями...')} />
         </Field>
         {!editing && (
           <div className="space-y-1.5">
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-ink-300 px-3 py-2 text-sm text-ink-700 hover:bg-ink-50">
               <ImagePlus className="size-4" />
-              Прикрепить фото ({files.length})
+              {tr('Прикрепить фото (')}{files.length})
               <input
                 type="file"
                 accept="image/*"
@@ -394,7 +395,7 @@ function OwnerResponseModal({
   const submit = useMutation({
     mutationFn: () => reviewsApi.respond(review.id, { response: response.trim() }),
     onSuccess: () => {
-      toast.success('Ответ опубликован');
+      toast.success(tr('Ответ опубликован'));
       queryClient.invalidateQueries({ queryKey: ['public', 'stadium-reviews', stadiumId] });
       onClose();
     },
@@ -404,21 +405,21 @@ function OwnerResponseModal({
     <Modal
       open
       onClose={onClose}
-      title="Ответ владельца на отзыв"
+      title={tr('Ответ владельца на отзыв')}
       size="sm"
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button loading={submit.isPending} disabled={!response.trim()} onClick={() => submit.mutate()}>
-            Опубликовать ответ
+            {tr('Опубликовать ответ')}
           </Button>
         </>
       }
     >
-      <Field label="Ваш ответ" required>
-        <Textarea value={response} onChange={(e) => setResponse(e.target.value)} placeholder="Поблагодарите гостя или поясните ситуацию..." />
+      <Field label={tr('Ваш ответ')} required>
+        <Textarea value={response} onChange={(e) => setResponse(e.target.value)} placeholder={tr('Поблагодарите гостя или поясните ситуацию...')} />
       </Field>
     </Modal>
   );

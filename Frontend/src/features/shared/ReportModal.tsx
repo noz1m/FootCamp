@@ -3,13 +3,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { reportsApi } from '@/shared/api';
 import { reportReasons } from '@/shared/lib/labels';
 import { Button, Field, Modal, Select, Textarea, useToast } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function ReportModal({
   open,
   onClose,
   entityType,
   entityId,
-  title = 'Пожаловаться',
+  title = tr('Пожаловаться'),
 }: {
   open: boolean;
   onClose: () => void;
@@ -25,7 +26,7 @@ export function ReportModal({
   const submit = useMutation({
     mutationFn: () => reportsApi.create({ entityType, entityId, reason, description: description.trim() || null }),
     onSuccess: () => {
-      toast.success('Жалоба отправлена на рассмотрение модераторам');
+      toast.success(tr('Жалоба отправлена на рассмотрение модераторам'));
       queryClient.invalidateQueries({ queryKey: ['my-reports'] });
       setDescription('');
       onClose();
@@ -41,16 +42,16 @@ export function ReportModal({
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Отмена
+            {tr('Отмена')}
           </Button>
           <Button variant="danger" loading={submit.isPending} onClick={() => submit.mutate()}>
-            Отправить жалобу
+            {tr('Отправить жалобу')}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <Field label="Причина жалобы" required>
+        <Field label={tr('Причина жалобы')} required>
           <Select value={reason} onChange={(e) => setReason(e.target.value)}>
             {Object.entries(reportReasons).map(([k, label]) => (
               <option key={k} value={k}>
@@ -59,8 +60,8 @@ export function ReportModal({
             ))}
           </Select>
         </Field>
-        <Field label="Комментарий" hint="Опишите проблему подробнее (необязательно)">
-          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Что именно нарушено?" />
+        <Field label={tr('Комментарий')} hint={tr('Опишите проблему подробнее (необязательно)')}>
+          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr('Что именно нарушено?')} />
         </Field>
       </div>
     </Modal>

@@ -4,7 +4,8 @@ import { Building2, Gamepad2, Plus, Power, Settings, Trash2 } from 'lucide-react
 import { stadiumsApi } from '@/shared/api';
 import { queryKeys } from '@/shared/api/queryKeys';
 import { formatMoney } from '@/shared/lib/format';
-import { safeMediaUrl } from '@/shared/lib/url';
+import { venueCover } from '@/shared/lib/photos';
+import { VenueMedia } from '@/features/shared/VenueMedia';
 import {
   Badge,
   Button,
@@ -20,6 +21,7 @@ import {
   useConfirm,
   useToast,
 } from '@/shared/ui';
+import { tr } from '@/shared/i18n/tr';
 
 export function OwnerDashboardPage() {
   const queryClient = useQueryClient();
@@ -35,7 +37,7 @@ export function OwnerDashboardPage() {
     mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>
       isActive ? stadiumsApi.deactivate(id) : stadiumsApi.activate(id),
     onSuccess: () => {
-      toast.success('Статус объекта обновлён');
+      toast.success(tr('Статус объекта обновлён'));
       queryClient.invalidateQueries({ queryKey: queryKeys.myStadiums });
     },
   });
@@ -43,7 +45,7 @@ export function OwnerDashboardPage() {
   const remove = useMutation({
     mutationFn: (id: string) => stadiumsApi.remove(id),
     onSuccess: () => {
-      toast.success('Объект удалён');
+      toast.success(tr('Объект удалён'));
       queryClient.invalidateQueries({ queryKey: queryKeys.myStadiums });
     },
   });
@@ -51,15 +53,15 @@ export function OwnerDashboardPage() {
   return (
     <Container className="pb-12">
       <PageHeader
-        title="Панель владельца"
-        subtitle="Управляйте своими стадионами, компьютерными клубами, бронированиями и доходами"
+        title={tr('Панель владельца')}
+        subtitle={tr('Управляйте своими стадионами, компьютерными клубами, бронированиями и доходами')}
         actions={
           <>
             <ButtonLink to="/owner/stadiums/new" icon={<Plus className="size-4" />}>
-              Добавить стадион
+              {tr('Добавить стадион')}
             </ButtonLink>
             <ButtonLink to="/owner/clubs/new" variant="secondary" icon={<Gamepad2 className="size-4" />}>
-              Добавить ПК-клуб
+              {tr('Добавить ПК-клуб')}
             </ButtonLink>
           </>
         }
@@ -73,32 +75,26 @@ export function OwnerDashboardPage() {
         <ErrorState error={error} onRetry={refetch} />
       ) : !venues || venues.length === 0 ? (
         <EmptyState
-          title="У вас пока нет объектов"
-          description="Добавьте свой первый стадион или компьютерный клуб, чтобы принимать онлайн-бронирования."
+          title={tr('У вас пока нет объектов')}
+          description={tr('Добавьте свой первый стадион или компьютерный клуб, чтобы принимать онлайн-бронирования.')}
           icon={<Building2 className="size-6" />}
         />
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {venues.map((v) => {
-            const cover = safeMediaUrl(v.photoUrls[0]);
             const isClub = v.venueType === 'computer_club';
             return (
-              <Card key={v.id} className="flex flex-col overflow-hidden">
-                <div className="relative aspect-[16/9] bg-ink-100">
-                  {cover ? (
-                    <img src={cover} alt={v.name} className="h-full w-full object-cover" loading="lazy" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-ink-400">Нет фото</div>
-                  )}
+              <Card key={v.id} className="lift group flex flex-col overflow-hidden">
+                <VenueMedia cover={venueCover(v)} className="aspect-[16/9]">
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                    <Badge tone={isClub ? 'info' : 'success'}>{isClub ? 'ПК-клуб' : 'Стадион'}</Badge>
-                    <Badge tone={v.isApproved ? 'success' : 'warning'}>{v.isApproved ? 'Одобрен' : 'На модерации'}</Badge>
-                    {!v.isActive && <Badge tone="danger">Отключён</Badge>}
+                    <Badge tone={isClub ? 'info' : 'success'}>{isClub ? tr('ПК-клуб') : tr('Стадион')}</Badge>
+                    <Badge tone={v.isApproved ? 'success' : 'warning'}>{v.isApproved ? tr('Одобрен') : tr('На модерации')}</Badge>
+                    {!v.isActive && <Badge tone="danger">{tr('Отключён')}</Badge>}
                   </div>
-                </div>
+                </VenueMedia>
                 <CardBody className="flex flex-1 flex-col gap-3">
                   <div>
-                    <Link to={`/owner/venues/${v.id}`} className="text-base font-semibold text-ink-900 hover:text-brand-600">
+                    <Link to={`/owner/venues/${v.id}`} className="text-base font-semibold text-ink-900 hover:text-accent-ink">
                       {v.name}
                     </Link>
                     <p className="truncate text-xs text-ink-500">
@@ -107,21 +103,21 @@ export function OwnerDashboardPage() {
                   </div>
                   {v.moderationComment && (
                     <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-800">
-                      Модерация: {v.moderationComment}
+                      {tr('Модерация:')}{' '}{v.moderationComment}
                     </p>
                   )}
                   <div className="flex items-center justify-between text-sm">
                     <Stars value={v.averageRating} />
-                    <span className="font-semibold text-brand-700">{formatMoney(v.pricePerHour)}/ч</span>
+                    <span className="font-semibold text-brand-700">{formatMoney(v.pricePerHour)}{tr('/ч')}</span>
                   </div>
                   <div className="mt-auto flex flex-wrap gap-2 border-t border-ink-100 pt-3">
                     <ButtonLink to={`/owner/venues/${v.id}`} size="sm" icon={<Settings className="size-3.5" />} className="flex-1">
-                      Управлять
+                      {tr('Управлять')}
                     </ButtonLink>
                     <Button
                       size="sm"
                       variant="outline"
-                      aria-label={v.isActive ? 'Отключить' : 'Включить'}
+                      aria-label={v.isActive ? tr('Отключить') : tr('Включить')}
                       onClick={() => toggleActive.mutate({ id: v.id, isActive: v.isActive })}
                     >
                       <Power className="size-4" />
@@ -129,9 +125,9 @@ export function OwnerDashboardPage() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      aria-label="Удалить объект"
+                      aria-label={tr('Удалить объект')}
                       onClick={async () => {
-                        const ok = await confirm({ title: `Удалить «${v.name}»?`, danger: true, confirmText: 'Удалить' });
+                        const ok = await confirm({ title: tr('Удалить «{0}»?', v.name), danger: true, confirmText: tr('Удалить') });
                         if (ok) remove.mutate(v.id);
                       }}
                     >

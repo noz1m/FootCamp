@@ -29,7 +29,14 @@ public class AutoCancelUnpaidBookingsTask(
             }
 
             // Запускаем каждые 5 минут
-            await Task.Delay(TimeSpan.FromMinutes(5), stoppingToken);
+            try
+            {
+                await Task.Delay(TimeSpan.FromMinutes(5), stoppingToken);
+            }
+            catch (OperationCanceledException)
+            {
+                break; // штатная остановка приложения — не ошибка (иначе хост пишет «BackgroundService failed»)
+            }
         }
     }
 

@@ -1,0 +1,1 @@
+import{j as s}from"./query-CXiruJID.js";import{d as n,g as m}from"./index-4bx70HJs.js";function d({cover:a,className:e,children:r,eager:i}){return s.jsxs("div",{className:m("media",e),children:[s.jsx("img",{src:a.src,alt:"",loading:i?"eager":"lazy",decoding:"async"}),a.sample&&s.jsx("span",{className:"sample-tag",children:n("Фото для примера")}),r]})}export{d as V};

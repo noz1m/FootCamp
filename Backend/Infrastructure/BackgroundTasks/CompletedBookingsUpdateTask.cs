@@ -26,7 +26,14 @@ public class CompletedBookingsUpdateTask(
             }
 
             // Запускаем каждые 15 минут
-            await Task.Delay(TimeSpan.FromMinutes(15), stoppingToken);
+            try
+            {
+                await Task.Delay(TimeSpan.FromMinutes(15), stoppingToken);
+            }
+            catch (OperationCanceledException)
+            {
+                break; // штатная остановка приложения — не ошибка (иначе хост пишет «BackgroundService failed»)
+            }
         }
     }
 

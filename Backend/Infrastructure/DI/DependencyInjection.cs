@@ -101,7 +101,10 @@ public static class DependencyInjection
     {
         // ===== DATABASE =====
         services.AddDbContext<DataContext>(options =>
-            options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
+            // SplitQuery по умолчанию: несколько Include коллекций одним SQL дают декартово произведение строк
+            // (предупреждение EF 20504). Репозитории и так почти везде вызывали AsSplitQuery() вручную.
+            options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"),
+                npgsql => npgsql.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 
         // ===== AUTOMAPPER =====
         // Mapster: конфигурация компилируется при старте — ошибка в правилах маппинга видна сразу
@@ -166,6 +169,7 @@ public static class DependencyInjection
         services.AddScoped<IReviewService, ReviewService>();
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IBookingService, BookingService>();
+        services.AddScoped<Infrastructure.Helpers.IVenueBookingLock, Infrastructure.Helpers.PostgresVenueBookingLock>();
         services.AddScoped<IMatchService, MatchService>();
         services.AddScoped<IMatchRequestService, MatchRequestService>();
         services.AddScoped<ISportTypeService, SportTypeService>();
