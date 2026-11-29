@@ -26,6 +26,34 @@ var timeZoneId = builder.Configuration["App:TimeZone"] ?? "Asia/Tashkent";
 Infrastructure.Helpers.ScheduleHelper.TimeZone = TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
 
 // ================= SECRETS =================
+// Поддержка DATABASE_URL (Render / Railway) и URI-формата postgres://...
+var rawConn = builder.Configuration["ConnectionStrings:DefaultConnection"];
+if (string.IsNullOrWhiteSpace(rawConn))
+    rawConn = Environment.GetEnvironmentVariable("DATABASE_URL");
+if (!string.IsNullOrWhiteSpace(rawConn))
+{
+    if (rawConn.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) ||
+        rawConn.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
+    {
+        var uri = new Uri(rawConn);
+        var userInfo = uri.UserInfo.Split(':', 2);
+        var npgsqlBuilder = new Npgsql.NpgsqlConnectionStringBuilder
+        {
+            Host = uri.Host,
+            Port = uri.Port > 0 ? uri.Port : 5432,
+            Database = uri.AbsolutePath.TrimStart('/'),
+            Username = Uri.UnescapeDataString(userInfo[0]),
+            Password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : "",
+            SslMode = Npgsql.SslMode.Prefer,
+        };
+        builder.Configuration["ConnectionStrings:DefaultConnection"] = npgsqlBuilder.ConnectionString;
+    }
+    else
+    {
+        builder.Configuration["ConnectionStrings:DefaultConnection"] = rawConn;
+    }
+}
+
 // Секреты не хранятся в appsettings.json. Локально — user-secrets (dotnet user-secrets set "Jwt:Key" "..."),
 // на сервере — переменные окружения (Jwt__Key, ConnectionStrings__DefaultConnection, EmailSettings__Password).
 string[] requiredSecrets = ["ConnectionStrings:DefaultConnection", "Jwt:Key"];
@@ -129,7 +157,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Frontend", policy =>
     {
         if (allowedOrigins.Length > 0)
-            policy.WithOrigins(allowedOrigins).AllowAnyMethod().AllowAnyHeader();
+            policy.WithOrigins(allowedOrigins).AllowAnyMethod().AllowAnyHeader().AllowCredentials();
         else if (builder.Environment.IsDevelopment())
             policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
         // иначе политика пустая — кросс-доменные запросы из браузера запрещены

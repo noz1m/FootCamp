@@ -20,4 +20,4 @@ EXPOSE 8080
 COPY --from=build /app/publish .
 RUN mkdir -p /app/wwwroot/uploads
 
-ENTRYPOINT ["dotnet", "WebApi.dll"]
+ENTRYPOINT ["sh", "-c", "exec dotnet WebApi.dll --urls http://0.0.0.0:${PORT:-8080}"]
