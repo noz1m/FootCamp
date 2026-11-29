@@ -21,6 +21,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://stadiumhub-api-5biq.onrender.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://stadiumhub-api-5biq.onrender.com/uploads/:path*" },
     { "source": "/((?!api/|uploads/|hubs/).*)", "destination": "/index.html" }
   ]
 }
