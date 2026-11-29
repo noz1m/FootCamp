@@ -4,6 +4,7 @@ import { useI18n } from '@/shared/i18n/I18nProvider';
 import { themeFromLocation } from '@/shared/theme/useRouteTheme';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { Header } from './shell/Header';
+import { PhoneTabBar } from './shell/PhoneTabBar';
 import { Ticker } from './shell/Ticker';
 
 /** Корневой маршрут: синхронизирует тему URL → cookie/<html> и скроллит вверх при переходах. */
@@ -28,7 +29,7 @@ export function RootRoute() {
 function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="mt-16 border-t border-rule-soft bg-surface">
+    <footer className="mt-16 border-t border-rule-soft bg-surface pb-20 sm:pb-0">
       <div className="sh-container flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} StadiumHub — {t('footer.rights')}</p>
         <div className="flex flex-wrap gap-5">
@@ -62,6 +63,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <PhoneTabBar />
     </div>
   );
 }

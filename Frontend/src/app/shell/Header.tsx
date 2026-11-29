@@ -190,7 +190,7 @@ function HeaderSearch({ theme }: { theme: Theme }) {
         <Search className="size-5" aria-hidden />
       </button>
       {open && (
-        <form onSubmit={submit} role="search" className={cn(menuPanel, 'right-0 w-80 p-2')}>
+        <form onSubmit={submit} role="search" className={cn(menuPanel, 'right-0 w-[min(calc(100vw-2rem),20rem)] p-2')}>
           <input
             autoFocus
             type="search"
@@ -373,7 +373,7 @@ export function Header() {
             <UniverseSwitch theme={theme} />
           </div>
           <HeaderSearch theme={theme} />
-          <ModeToggle className="hidden sm:grid" />
+          <ModeToggle />
           <LangSwitch className="hidden lg:inline-flex" />
           <div className="hidden items-center gap-1 sm:flex">
             <AuthArea />
@@ -393,19 +393,38 @@ export function Header() {
         <ThemeTabs theme={theme} className="sh-container" />
       </div>
       {mobileOpen && (
-        <div className="border-t border-rule-soft lg:hidden">
-          <div className="sh-container flex flex-col gap-4 py-4">
-            <SectionNav theme={theme} vertical />
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule-soft pt-3">
-              <UniverseSwitch theme={theme} />
-              <div className="flex items-center gap-2">
-                <ModeToggle className="sm:hidden" />
-                <LangSwitch />
-              </div>
-            </div>
-            <div className="flex items-center gap-1 sm:hidden">
-              <AuthArea compact />
-            </div>
+        <div role="dialog" aria-modal="true" aria-label={t('nav.menu')} className="mobile-drawer lg:hidden">
+          <div className="flex min-h-12 items-center justify-between">
+            <Logo theme={theme} />
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setMobileOpen(false)}
+              aria-label={tr('Закрыть')}
+            >
+              <X className="size-5" />
+            </button>
+          </div>
+          <nav aria-label={t('nav.main')} className="mobile-drawer-nav">
+            {NAV_SLOTS[universeOf(theme)].map((slot) => (
+              <NavLink
+                key={slot.sub}
+                to={slotPath(theme, slot.sub)}
+                end
+                onClick={() => setMobileOpen(false)}
+                className="mobile-drawer-link"
+              >
+                <span>{t(slot.label)}</span>
+                <span aria-hidden className="text-muted">→</span>
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-3 py-2">
+            <UniverseSwitch theme={theme} />
+            <LangSwitch />
+          </div>
+          <div className="mt-auto flex flex-col gap-2.5 pt-4">
+            <AuthArea compact />
           </div>
         </div>
       )}
