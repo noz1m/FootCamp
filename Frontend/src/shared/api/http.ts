@@ -88,13 +88,13 @@ async function send(method: string, path: string, options: RequestOptions): Prom
   return fetch(path + buildQuery(options.query), { method, headers, body, signal, credentials: 'same-origin' });
 }
 
-async function readBody(response: Response): Promise<unknown> {
+async function readBody(response: Response): Promise<{ data: unknown; invalidJson: boolean }> {
   const text = await response.text();
-  if (!text) return null;
+  if (!text) return { data: null, invalidJson: false };
   try {
-    return JSON.parse(text);
+    return { data: JSON.parse(text), invalidJson: false };
   } catch {
-    return null;
+    return { data: null, invalidJson: true };
   }
 }
 
@@ -120,8 +120,9 @@ async function execute(method: string, path: string, options: RequestOptions): P
     throw new ApiError(0, defaultMessage(0));
   }
 
-  const body = await readBody(response);
+  const { data: body, invalidJson } = await readBody(response);
   if (!response.ok) throw toError(response.status, body);
+  if (invalidJson) throw new ApiError(503, defaultMessage(503));
   return body;
 }
 
@@ -149,7 +150,10 @@ export const http = {
     return unwrap<T>(await execute('POST', path, { ...options, form }));
   },
   async page<T>(path: string, options: RequestOptions = {}): Promise<Paged<T>> {
-    const envelope = (await execute('GET', path, options)) as PagedEnvelope<T>;
+    const envelope = (await execute('GET', path, options)) as PagedEnvelope<T> | null;
+    if (!envelope || typeof envelope !== 'object' || !('isSuccess' in envelope)) {
+      throw new ApiError(503, defaultMessage(503));
+    }
     if (!envelope.isSuccess) throw new ApiError(envelope.statusCode, envelope.message || defaultMessage(envelope.statusCode));
     return {
       items: envelope.data ?? [],
@@ -162,7 +166,7 @@ export const http = {
   /** Бинарный ответ (например, PNG с QR-кодом) */
   async blob(path: string, options: RequestOptions = {}) {
     const response = await send('GET', path, options);
-    if (!response.ok) throw toError(response.status, await readBody(response));
+    if (!response.ok) throw toError(response.status, (await readBody(response)).data);
     return response.blob();
   },
 };
